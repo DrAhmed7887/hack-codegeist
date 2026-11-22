@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "seed": 20261122,
+    "planted_count": 40,
+    "description": "Gold truth: planted assets derived from data/recalls_200.json, with the match key each is intended to exercise (udi_di_exact / catalog_or_model_exact / product_code_and_firm).",
+    "generated_at": "2026-11-22T18:29:46.476Z"
+  },
+  "planted": [
+    {
+      "asset_id": "AST-00001",
+      "recall_id": "Z-0195-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00085412046327",
+      "model": null,
+      "catalog": null,
+      "product_code": "FMG",
+      "manufacturer": "Baxter Healthcare Corporation"
+    },
+    {
+      "asset_id": "AST-00002",
+      "recall_id": "Z-2169-2025",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "D00U003",
+      "catalog": null,
+      "product_code": "NVZ",
+      "manufacturer": "Medtronic, Inc."
+    },
+    {
+      "asset_id": "AST-00003",
+      "recall_id": "Z-1815-2026",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "CAW",
+      "manufacturer": "3B Medical, Inc."
+    },
+    {
+      "asset_id": "AST-00004",
+      "recall_id": "Z-1837-2025",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "CDN",
+      "manufacturer": "Mckesson Medical-Surgical Inc. Corporate Office"
+    },
+    {
+      "asset_id": "AST-00005",
+      "recall_id": "Z-1150-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "MFM-CMS",
+      "catalog": "MFM-CMS",
+      "product_code": "MHX",
+      "manufacturer": "Edan Diagnostics"
+    },
+    {
+      "asset_id": "AST-00006",
+      "recall_id": "Z-1756-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "C8F17",
+      "catalog": null,
+      "product_code": "IWO",
+      "manufacturer": "Burlington Medical, LLC"
+    },
+    {
+      "asset_id": "AST-00007",
+      "recall_id": "Z-0158-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": null,
+      "catalog": "PT101US",
+      "product_code": "BTT",
+      "manufacturer": "Fisher & Paykel Healthcare, Ltd."
+    },
+    {
+      "asset_id": "AST-00008",
+      "recall_id": "Z-2316-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00195278719720",
+      "model": null,
+      "catalog": null,
+      "product_code": "OWB",
+      "manufacturer": "GE Medical Systems, LLC"
+    },
+    {
+      "asset_id": "AST-00009",
+      "recall_id": "Z-2070-2025",
+      "intended_key": "udi_di_exact",
+      "udi_di": "07311091107060",
+      "model": null,
+      "catalog": null,
+      "product_code": "CGA",
+      "manufacturer": "HemoCue AB"
+    },
+    {
+      "asset_id": "AST-00010",
+      "recall_id": "Z-2217-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "94665",
+      "catalog": null,
+      "product_code": "DWF",
+      "manufacturer": "Medtronic Perfusion Systems"
+    },
+    {
+      "asset_id": "AST-00011",
+      "recall_id": "Z-1913-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "10801902209853",
+      "model": null,
+      "catalog": null,
+      "product_code": "BSO",
+      "manufacturer": "ARROW INTERNATIONAL, LLC"
+    },
+    {
+      "asset_id": "AST-00012",
+      "recall_id": "Z-2628-2025",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "OWB",
+      "manufacturer": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "asset_id": "AST-00013",
+      "recall_id": "Z-2282-2026",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "JCX",
+      "manufacturer": "Stryker Corporation"
+    },
+    {
+      "asset_id": "AST-00014",
+      "recall_id": "Z-1224-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00085412954073",
+      "model": null,
+      "catalog": null,
+      "product_code": "KDI",
+      "manufacturer": "VANTIVE US HEALTHCARE LLC"
+    },
+    {
+      "asset_id": "AST-00015",
+      "recall_id": "Z-3152-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "10809160455128",
+      "model": "BMCN001-05",
+      "catalog": null,
+      "product_code": "OGD",
+      "manufacturer": "AVID Medical, Inc."
+    },
+    {
+      "asset_id": "AST-00016",
+      "recall_id": "Z-0236-2027",
+      "intended_key": "udi_di_exact",
+      "udi_di": "08714729839446",
+      "model": null,
+      "catalog": null,
+      "product_code": "KRA",
+      "manufacturer": "Boston Scientific Cork, Ltd."
+    },
+    {
+      "asset_id": "AST-00017",
+      "recall_id": "Z-2932-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00884838116757",
+      "model": "722229",
+      "catalog": null,
+      "product_code": "OWB",
+      "manufacturer": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "asset_id": "AST-00018",
+      "recall_id": "Z-0062-2027",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "DT-7112-01Q",
+      "catalog": "DT-7112-01Q",
+      "product_code": "KCY",
+      "manufacturer": "ASP Global, LLC."
+    },
+    {
+      "asset_id": "AST-00019",
+      "recall_id": "Z-1683-2026",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "LCJ",
+      "manufacturer": "Mentor Texas, LP."
+    },
+    {
+      "asset_id": "AST-00020",
+      "recall_id": "Z-0672-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "04046955185238",
+      "model": null,
+      "catalog": "490519",
+      "product_code": "FPA",
+      "manufacturer": "B Braun Medical Inc"
+    },
+    {
+      "asset_id": "AST-00021",
+      "recall_id": "Z-1088-2025",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "OWB",
+      "manufacturer": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "asset_id": "AST-00022",
+      "recall_id": "Z-2005-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00809708121860",
+      "model": null,
+      "catalog": null,
+      "product_code": "CHL",
+      "manufacturer": "Siemens Healthcare Diagnostics Inc"
+    },
+    {
+      "asset_id": "AST-00023",
+      "recall_id": "Z-1314-2025",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "252109",
+      "catalog": null,
+      "product_code": "LXH",
+      "manufacturer": "DePuy Mitek, Inc., a Johnson & Johnson Co."
+    },
+    {
+      "asset_id": "AST-00024",
+      "recall_id": "Z-2248-2025",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "NAFB082-04",
+      "catalog": null,
+      "product_code": "OKV",
+      "manufacturer": "AVID Medical, Inc."
+    },
+    {
+      "asset_id": "AST-00025",
+      "recall_id": "Z-2699-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "10850061082029",
+      "model": "CIAS-800033",
+      "catalog": null,
+      "product_code": "QJJ",
+      "manufacturer": "Klowen Braces"
+    },
+    {
+      "asset_id": "AST-00026",
+      "recall_id": "Z-1345-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "722064",
+      "catalog": null,
+      "product_code": "OWB",
+      "manufacturer": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "asset_id": "AST-00027",
+      "recall_id": "Z-1941-2025",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "RCE",
+      "manufacturer": "Spectral Instruments Inc"
+    },
+    {
+      "asset_id": "AST-00028",
+      "recall_id": "Z-2480-2025",
+      "intended_key": "udi_di_exact",
+      "udi_di": "20643169881338",
+      "model": "12113",
+      "catalog": null,
+      "product_code": "DWF",
+      "manufacturer": "Medtronic Perfusion Systems"
+    },
+    {
+      "asset_id": "AST-00029",
+      "recall_id": "Z-1628-2025",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "BSZ",
+      "manufacturer": "GE Medical Systems China Co., Ltd."
+    },
+    {
+      "asset_id": "AST-00030",
+      "recall_id": "Z-0052-2027",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "DT-7018-01Q",
+      "catalog": "DT-7018-01Q",
+      "product_code": "KCY",
+      "manufacturer": "ASP Global, LLC."
+    },
+    {
+      "asset_id": "AST-00031",
+      "recall_id": "Z-0956-2026",
+      "intended_key": "product_code_and_firm",
+      "udi_di": null,
+      "model": null,
+      "catalog": null,
+      "product_code": "LRK",
+      "manufacturer": "Myofunctional Research Company USA"
+    },
+    {
+      "asset_id": "AST-00032",
+      "recall_id": "Z-2110-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "10195327278014",
+      "model": "CDS820080N",
+      "catalog": null,
+      "product_code": "OHM",
+      "manufacturer": "Medline Industries, LP"
+    },
+    {
+      "asset_id": "AST-00033",
+      "recall_id": "Z-2956-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00884838094833",
+      "model": null,
+      "catalog": null,
+      "product_code": "DPS",
+      "manufacturer": "Philips North America Llc"
+    },
+    {
+      "asset_id": "AST-00034",
+      "recall_id": "Z-3205-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "07613327366006",
+      "model": null,
+      "catalog": null,
+      "product_code": "N/A",
+      "manufacturer": "Howmedica Osteonics Corp."
+    },
+    {
+      "asset_id": "AST-00035",
+      "recall_id": "Z-1148-2025",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00884838054219",
+      "model": null,
+      "catalog": "722029",
+      "product_code": "OWB",
+      "manufacturer": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "asset_id": "AST-00036",
+      "recall_id": "Z-2323-2025",
+      "intended_key": "udi_di_exact",
+      "udi_di": "08426950472490",
+      "model": null,
+      "catalog": "0020300200",
+      "product_code": "KFF",
+      "manufacturer": "Instrumentation Laboratory"
+    },
+    {
+      "asset_id": "AST-00037",
+      "recall_id": "Z-1314-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "BREVDISP09",
+      "catalog": null,
+      "product_code": "KNW",
+      "manufacturer": "Hologic, Inc"
+    },
+    {
+      "asset_id": "AST-00038",
+      "recall_id": "Z-2214-2025",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "782120",
+      "catalog": null,
+      "product_code": "LNH",
+      "manufacturer": "Philips North America"
+    },
+    {
+      "asset_id": "AST-00039",
+      "recall_id": "Z-0482-2026",
+      "intended_key": "catalog_or_model_exact",
+      "udi_di": null,
+      "model": "SD-400U-10",
+      "catalog": "SD-400U-10",
+      "product_code": "FDI",
+      "manufacturer": "Olympus Corporation of the Americas"
+    },
+    {
+      "asset_id": "AST-00040",
+      "recall_id": "Z-1781-2026",
+      "intended_key": "udi_di_exact",
+      "udi_di": "00827002320925",
+      "model": null,
+      "catalog": null,
+      "product_code": "JOH",
+      "manufacturer": "Cook Incorporated"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "recallrouter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "eval": "node eval/run_eval.mjs",
+    "fetch:recalls": "node scripts/fetch_recalls.mjs",
+    "make:inventory": "node scripts/make_inventory.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.4"
+  }
+}
