@@ -1,0 +1,1948 @@
+{
+ "meta": {
+  "labelling_method": "Each of the 30 openFDA records in research/sample30_seed42.json was read in full (code_info + product_description) and labelled by hand; every labelled identifier was then checked to occur literally in the raw text. The labelling did NOT call src/extract.js. Long lot lists were split with a naive comma/space split between literal text markers.",
+  "independence": "Independent of scripts/make_inventory.mjs and data/planted.json: the matching cases use small hand-built assets (T-* targets, D-*/N-* distractors) written for this file.",
+  "labelling_rules": "identifiers are labelled per what the text says, not per what the matcher can do: Z-0127-2026 catalog 'NRT-05055-I' (written 'REF E NRT-05055-I') is a labelled identifier the extractor is expected to miss.",
+  "definitions": {
+   "has_real_udi_di": "true when the text carries at least one UDI-DI/GTIN/HIBC value. 'UDI-DI: None' and a bare 12-digit EAN do not count.",
+   "gs1_13_digit": "Z-3064-2026 DIs are 13 digits as printed and kept as printed (no zero padding)."
+  },
+  "dev_set_disclosure": "The extractor was tuned on these same 30 records, so extraction scores are development-set scores, not held-out.",
+  "source": "research/sample30_seed42.json (30 random openFDA device recalls, seed 42)",
+  "labelled_on": "2026-12-01"
+ },
+ "records": [
+  {
+   "product_res_number": "Z-0027-2027",
+   "recalling_firm": "ASP Global, LLC.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00885914035504"
+   ],
+   "expected_models": [
+    "A70107006"
+   ],
+   "expected_catalogs": [
+    "A70107006"
+   ],
+   "expected_lots": [
+    "S0823STY",
+    "S0922STY",
+    "S1214STY",
+    "R0601STY",
+    "R1101STY",
+    "Q0930STY",
+    "Q1115STY",
+    "P0325STY",
+    "P1015STY",
+    "O0815STY",
+    "N0330STY",
+    "N0730STY",
+    "M0130STY",
+    "M0730STY",
+    "M0930STY"
+   ],
+   "notes": "GS1 '(01) ' with space after AI; 'Lot Code:' label is empty, real lots follow 'All Lots produced from..to..:' after a blank line."
+  },
+  {
+   "product_res_number": "Z-0107-2026",
+   "recalling_firm": "Inpeco S.A.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "07640172344002"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "FLX-056-40"
+   ],
+   "expected_lots": [],
+   "notes": "'UDI:' plain label; PN: is the catalog; 'Serial No.' is not a lot."
+  },
+  {
+   "product_res_number": "Z-0113-2027",
+   "recalling_firm": "Mindray DS USA, Inc.",
+   "has_real_udi_di": false,
+   "expected_udi_dis": [],
+   "expected_models": [],
+   "expected_catalogs": [
+    "6802-20-66856",
+    "6800-20-50710"
+   ],
+   "expected_lots": [],
+   "notes": "No UDI. Only operator-manual part numbers ('Part No.')."
+  },
+  {
+   "product_res_number": "Z-0127-2026",
+   "recalling_firm": "Applied Medical Technology Inc",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00842071149628",
+    "00842071149505"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "NRT-05055-I"
+   ],
+   "expected_lots": [],
+   "notes": "Box/Pouch GS1 '(01)' strings. Catalog is written 'REF E NRT-05055-I' (stray letter). Lots only appear as GS1 AI (10) inside UDI strings; not labelled as lots by design."
+  },
+  {
+   "product_res_number": "Z-0135-2026",
+   "recalling_firm": "Iantrek Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "+B962CRX1200"
+   ],
+   "expected_models": [
+    "CRX-120"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [
+    "351729",
+    "351759"
+   ],
+   "notes": "HIBC UDI '+B962CRX1200/$$.../16D.../14D.../Q1$'; the date/lot fields after '/' are not DIs."
+  },
+  {
+   "product_res_number": "Z-0374-2026",
+   "recalling_firm": "Integra LifeSciences Corp. (NeuroSciences)",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "10381780513605"
+   ],
+   "expected_models": [
+    "261223"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [
+    "5828553",
+    "6264478",
+    "6264481",
+    "6264482",
+    "7230672",
+    "7230673",
+    "7230674",
+    "7230675",
+    "7261971",
+    "7268008",
+    "7268009",
+    "7268010",
+    "7268011",
+    "7268012",
+    "7268013",
+    "7268014",
+    "7268015",
+    "7268016",
+    "7268017",
+    "7268018",
+    "7268019",
+    "7282954",
+    "7282955",
+    "7293422",
+    "7293423",
+    "7293424",
+    "7293425",
+    "7293426",
+    "7293427",
+    "7293428",
+    "7300667",
+    "7300668",
+    "7300669",
+    "7300670",
+    "7300672",
+    "7300673",
+    "7300674",
+    "7371082",
+    "7371083",
+    "7379652",
+    "7379922",
+    "7379923",
+    "7379924",
+    "7379926",
+    "7379928",
+    "7379660",
+    "7379925",
+    "7379927",
+    "7450559",
+    "7450560",
+    "7450561",
+    "7450562",
+    "7450563",
+    "7450564",
+    "7450565",
+    "7450566",
+    "7451273",
+    "7451274",
+    "7451275",
+    "7451276",
+    "7451277",
+    "7451278",
+    "7451279"
+   ],
+   "notes": "'Model No.' + 'UDI:' + long 'Lot No.' list ended by ';'."
+  },
+  {
+   "product_res_number": "Z-0429-2026",
+   "recalling_firm": "Beckman Coulter, Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "15099590265373",
+    "16954701000412"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "973100",
+    "A71456"
+   ],
+   "expected_lots": [],
+   "notes": "'UDI/DI' with plant name in parentheses; serial numbers are not lots. Part numbers in description."
+  },
+  {
+   "product_res_number": "Z-0502-2026",
+   "recalling_firm": "TECHNO-PATH MANUFACTURING LTD.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "05391523442312"
+   ],
+   "expected_models": [
+    "SR103B"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [
+    "SB161024P"
+   ],
+   "notes": "GS1 (01) with AI (240)/(17)/(10) tail."
+  },
+  {
+   "product_res_number": "Z-0579-2026",
+   "recalling_firm": "Olympus Corporation of the Americas",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "04953170405563",
+    "04953170452024"
+   ],
+   "expected_models": [
+    "TJF-Q190V"
+   ],
+   "expected_catalogs": [
+    "TJF-Q190V"
+   ],
+   "expected_lots": [],
+   "notes": "Two UDIs separated by ' / '. Model/Catalog Number combined label."
+  },
+  {
+   "product_res_number": "Z-0811-2026",
+   "recalling_firm": "GET TESTED INTERNATIONAL AB",
+   "has_real_udi_di": false,
+   "expected_udi_dis": [],
+   "expected_models": [],
+   "expected_catalogs": [
+    "1FE"
+   ],
+   "expected_lots": [],
+   "notes": "'UDI-DI: None' -> no real UDI-DI. EAN 616612785589 is a 12-digit EAN, not a UDI-DI. SKU 1FE treated as catalog."
+  },
+  {
+   "product_res_number": "Z-1003-2026",
+   "recalling_firm": "Philips Healthcare (Suzhou) Co., Ltd.",
+   "has_real_udi_di": false,
+   "expected_udi_dis": [],
+   "expected_models": [],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "code_info is 'N/A'; description is a product name only. No identifiers."
+  },
+  {
+   "product_res_number": "Z-1216-2025",
+   "recalling_firm": "Tyber Medical",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00196449015597"
+   ],
+   "expected_models": [
+    "770708102"
+   ],
+   "expected_catalogs": [
+    "770708102"
+   ],
+   "expected_lots": [
+    "265810",
+    "260892",
+    "262559"
+   ],
+   "notes": "'UDI-DI ' with no colon."
+  },
+  {
+   "product_res_number": "Z-1300-2025",
+   "recalling_firm": "GE Medical Systems, LLC",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00195278460271",
+    "00840682118552",
+    "00840682146616"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "'UDI (01)...(11)...(21)serial'; 'Lot/Serial Number' values are serials, not labelled lots. System IDs are not models."
+  },
+  {
+   "product_res_number": "Z-1307-2025",
+   "recalling_firm": "CardioFocus, Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00859373007433"
+   ],
+   "expected_models": [
+    "18-5000"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "'Model: 18-5000' in description; ~700 serials; 'Lots shipped from January 2024' has no lot values."
+  },
+  {
+   "product_res_number": "Z-1319-2025",
+   "recalling_firm": "ZOLL Medical Corporation",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00812394021161",
+    "00812394021208",
+    "00812394021215"
+   ],
+   "expected_models": [
+    "G5A-01C",
+    "G5A-02C",
+    "G5A-05C",
+    "G5A-08C",
+    "G5A-10C",
+    "G5A-13C",
+    "G5A-15C",
+    "G5A-22C",
+    "G5A-41C",
+    "G5A-85C",
+    "G5A-90C",
+    "G5A-80-L"
+   ],
+   "expected_catalogs": [
+    "G5A-01C",
+    "G5A-02C",
+    "G5A-05C",
+    "G5A-08C",
+    "G5A-10C",
+    "G5A-13C",
+    "G5A-15C",
+    "G5A-22C",
+    "G5A-41C",
+    "G5A-85C",
+    "G5A-90C",
+    "G5A-80-L"
+   ],
+   "expected_lots": [],
+   "notes": "Numbered lists '(1) X, (2) Y'; 9 of 12 models say 'no UDI' so only 3 UDI-DIs. Prose 'models available' is not a model."
+  },
+  {
+   "product_res_number": "Z-1360-2025",
+   "recalling_firm": "American Contract Systems Inc",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00191072179753"
+   ],
+   "expected_models": [
+    "UTSL72AA",
+    "UTSL72AB"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [
+    "939241",
+    "88241",
+    "70-052063",
+    "70-052618A",
+    "70-053157"
+   ],
+   "notes": "'Model No UTSL72AA' + second model on next line; 'Lots' list one per line, no colon."
+  },
+  {
+   "product_res_number": "Z-1411-2025",
+   "recalling_firm": "Baxter Healthcare Corporation",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00887761974401"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "1717021"
+   ],
+   "expected_lots": [],
+   "notes": "'UID/DI' (FDA typo for UDI/DI). 'Product Code 1717021' is the manufacturer product number."
+  },
+  {
+   "product_res_number": "Z-1535-2026",
+   "recalling_firm": "Instrumentation Laboratory",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "08426950807698"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "00055415010"
+   ],
+   "expected_lots": [
+    "251114J",
+    "251114K",
+    "251114L",
+    "251117AA",
+    "251117F",
+    "251117I",
+    "251117L",
+    "251117T",
+    "251118A",
+    "251118B",
+    "251118C",
+    "251119A",
+    "251119B",
+    "251124K",
+    "251126D",
+    "251126M",
+    "251126N",
+    "251126U",
+    "251201V",
+    "251202E",
+    "251202F",
+    "251203L",
+    "251204N",
+    "251204R",
+    "251205L",
+    "251208J",
+    "251211V",
+    "251211W",
+    "251215D",
+    "251215W",
+    "251216O",
+    "251216W",
+    "251217V",
+    "251219A",
+    "251219B",
+    "251219N",
+    "251219O",
+    "251219P",
+    "251219Q",
+    "251219S",
+    "251222AD",
+    "251222AF",
+    "251223D",
+    "251229AL",
+    "251229I",
+    "251229K",
+    "251229U",
+    "251230A",
+    "251230S",
+    "251231B",
+    "251231E",
+    "251231I",
+    "260102D",
+    "260105A"
+   ],
+   "notes": "'Part number:' catalog; multi-line 'Lots No.:' list."
+  },
+  {
+   "product_res_number": "Z-1548-2025",
+   "recalling_firm": "MEDLINE INDUSTRIES, LP - Northfield",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "10888277395374"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "EICA88720R"
+   ],
+   "expected_lots": [
+    "506894",
+    "509420",
+    "512983",
+    "513469",
+    "514448",
+    "514549",
+    "515557",
+    "515860",
+    "515903",
+    "516550",
+    "517359",
+    "517626",
+    "519259",
+    "519413",
+    "519966",
+    "520277",
+    "521360",
+    "522144",
+    "522145",
+    "525472",
+    "527111",
+    "527115",
+    "527121",
+    "528456",
+    "528457",
+    "528582",
+    "529483",
+    "529485",
+    "529487",
+    "529489",
+    "529930",
+    "530432",
+    "530433",
+    "530434",
+    "531020",
+    "531024",
+    "531676"
+   ],
+   "notes": "'UDI/DI' label; catalog in description 'Item Number REF EICA88720R'."
+  },
+  {
+   "product_res_number": "Z-2154-2026",
+   "recalling_firm": "GE Medical Systems, LLC",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00840682146616"
+   ],
+   "expected_models": [
+    "5590000-20"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "Serial numbers (REV2A...) are not lots."
+  },
+  {
+   "product_res_number": "Z-2164-2026",
+   "recalling_firm": "Dexcom, Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00386270005168"
+   ],
+   "expected_models": [
+    "SW13355"
+   ],
+   "expected_catalogs": [
+    "SW13355"
+   ],
+   "expected_lots": [],
+   "notes": "'Lot Code:' field carries the software model SW13355, so no lot is labelled. UDI-DI comes after ' - '."
+  },
+  {
+   "product_res_number": "Z-2167-2026",
+   "recalling_firm": "Hologic, Inc",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "15420045510616",
+    "15420045517783",
+    "15420045510753",
+    "15420045510760",
+    "15420045510623",
+    "15420045510630",
+    "15420045510647",
+    "15420045510654",
+    "15420045510661",
+    "15420045510678",
+    "15420045510685",
+    "15420045510692",
+    "15420045510708",
+    "15420045510715",
+    "15420045510722",
+    "15420045510739",
+    "15420045510746",
+    "15420045510777",
+    "15420045510784"
+   ],
+   "expected_models": [
+    "SDA-SYS-3000-2D-HTC",
+    "SDA-SYS-3000-3D",
+    "SDM-SYS-6000-2D",
+    "SDM-SYS-6000-3D",
+    "SDM-00001-2D",
+    "SDM-00001-3D",
+    "SDM-00001-M2D",
+    "SDM-00001-M3D",
+    "SDM-05000-2A2",
+    "SDM-05000-2A3",
+    "SDM-05000-2AC",
+    "SDM-05000-2D2",
+    "SDM-05000-2D3",
+    "SDM-05000-2DC",
+    "SDM-05000-3D2",
+    "SDM-05000-3D3",
+    "SDM-05000-3DC",
+    "SDM-SYS-9000-2D",
+    "SDM-SYS-9000-3D"
+   ],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "Bracketed '[MODEL;GTIN]' pairs under a quoted '\"Model No.; UDI\":' header."
+  },
+  {
+   "product_res_number": "Z-2277-2025",
+   "recalling_firm": "Stryker Corporation",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "07613154599257",
+    "07613154599295",
+    "07613154599370"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "5921-018-135",
+    "5921-018-235",
+    "5921-024-235"
+   ],
+   "expected_lots": [],
+   "notes": "'<catalog> GTIN <gtin>' lines; no UDI label."
+  },
+  {
+   "product_res_number": "Z-2513-2026",
+   "recalling_firm": "Beta Bionics, Inc.",
+   "has_real_udi_di": false,
+   "expected_udi_dis": [],
+   "expected_models": [],
+   "expected_catalogs": [
+    "BB1001"
+   ],
+   "expected_lots": [],
+   "notes": "No UDI. 'REF: BB1001'. Firmware BOM000072 is not a model."
+  },
+  {
+   "product_res_number": "Z-2698-2026",
+   "recalling_firm": "Medtronic MiniMed, Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "A7630006392701",
+    "00763000521554",
+    "00763000639273",
+    "A7630006392301",
+    "00199150035687",
+    "A7630007325603",
+    "A7630007325601",
+    "00763000639235",
+    "A7630007325604",
+    "00763000384289",
+    "00763000521530",
+    "A7630007325401",
+    "00763000521547",
+    "A7630006392601",
+    "A7630006392201",
+    "00763000639228",
+    "00199150035663",
+    "00763000639266",
+    "A7630007325404",
+    "00199150035694",
+    "00763000442194",
+    "A7630007325403",
+    "00763000521523"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "MMT-1885",
+    "MMT-1886",
+    "MMT-1895",
+    "MMT-1896"
+   ],
+   "expected_lots": [],
+   "notes": "'UDI-DI/GTIN:' list of 23 mixed numeric and alphanumeric DIs; 'REF:' list in description."
+  },
+  {
+   "product_res_number": "Z-2701-2026",
+   "recalling_firm": "Encore Medical, LP",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00888912167086"
+   ],
+   "expected_models": [
+    "341-14-711"
+   ],
+   "expected_catalogs": [
+    "341-14-711"
+   ],
+   "expected_lots": [
+    "145T1067",
+    "135T1060"
+   ],
+   "notes": "'GTIN:' label; 'Lot Code: Lot: A and B'."
+  },
+  {
+   "product_res_number": "Z-2833-2026",
+   "recalling_firm": "Stryker GmbH",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "04546540389954"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "50796150"
+   ],
+   "expected_lots": [],
+   "notes": "Catalog ends with a sentence period which is not part of the value."
+  },
+  {
+   "product_res_number": "Z-3064-2026",
+   "recalling_firm": "Johnson & Johnson Surgical Vision, Inc.",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "5050474755093",
+    "5050474755116",
+    "5050474755109",
+    "5050474755123"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "10300012",
+    "10300016",
+    "10301012",
+    "10301016"
+   ],
+   "expected_lots": [
+    "UA32232",
+    "UA32250",
+    "UA32268",
+    "UA32290",
+    "UA32292",
+    "UA32303",
+    "UA32371",
+    "UP31203",
+    "UP31205",
+    "UA32447",
+    "UA32448",
+    "UA32449",
+    "UB33008",
+    "UB33026",
+    "UB33082",
+    "UB33083",
+    "UB33175",
+    "UB33014",
+    "UB33041",
+    "UB33057",
+    "UB33060",
+    "UB33100",
+    "UB33190",
+    "UB33084",
+    "UB33194"
+   ],
+   "notes": "'REF/UDI-DI/Lot:' slash rows; the 13-digit DIs are kept as printed."
+  },
+  {
+   "product_res_number": "Z-3074-2026",
+   "recalling_firm": "Medline Industries, LP",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "10198459188480",
+    "10198459146633",
+    "10198459362668",
+    "10198459413827"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [
+    "DYKS2018",
+    "DYKS1584A",
+    "DYKS1216I",
+    "DYKM1398B"
+   ],
+   "expected_lots": [
+    "25GMI043",
+    "24JBA740",
+    "25ABF244",
+    "25GBP888",
+    "25JBD789",
+    "26ABL474",
+    "26CBF334",
+    "26DBD640",
+    "26EBB855",
+    "26FBC632",
+    "25HBI183",
+    "25JBK222",
+    "25KBA990",
+    "25LBJ990",
+    "26BBI525",
+    "26CBJ249",
+    "26EBQ630",
+    "26FMF189"
+   ],
+   "notes": "Tab-separated blocks: kit code on its own line, then 'UDI-DI', then 'Lots'."
+  },
+  {
+   "product_res_number": "Z-3168-2026",
+   "recalling_firm": "GE Healthcare",
+   "has_real_udi_di": true,
+   "expected_udi_dis": [
+    "00840682124430",
+    "00840682104807",
+    "00840682145572"
+   ],
+   "expected_models": [],
+   "expected_catalogs": [],
+   "expected_lots": [],
+   "notes": "Version-prefixed 'V4 - <di>' list. System IDs and software versions are not models or lots."
+  }
+ ],
+ "matching_cases": [
+  {
+   "case_id": "U01",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: GS1 (01) box/pouch strings",
+   "recall_id": "Z-0127-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00842071149505",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U01"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U02",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: HIBC +B962CRX1200",
+   "recall_id": "Z-0135-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U02",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "+B962CRX1200",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U02",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U02"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U03",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: GS1 (01) with AI tail",
+   "recall_id": "Z-0502-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U03",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "05391523442312",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U03",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U03"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U04",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: 'UID/DI' typo label",
+   "recall_id": "Z-1411-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U04",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00887761974401",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U04",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U04"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U05",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: 'UDI (01)..(11)..(21)'",
+   "recall_id": "Z-1300-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U05",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00840682146616",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U05",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U05"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U06",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: 'UDI-DI/GTIN:' alphanumeric DI",
+   "recall_id": "Z-2698-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U06",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "A7630007325603",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U06",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U06"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U07",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: version-prefixed 'V6 - <di>'",
+   "recall_id": "Z-3168-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U07",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00840682104807",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U07",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U07"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U08",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: bracketed [MODEL;GTIN] pair",
+   "recall_id": "Z-2167-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U08",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "15420045510746",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U08",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U08"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U09",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: 'REF/UDI-DI/Lot' slash row (13-digit DI)",
+   "recall_id": "Z-3064-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U09",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "5050474755116",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U09",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U09"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U10",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: '<catalog> GTIN <gtin>' lines",
+   "recall_id": "Z-2277-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U10",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "07613154599295",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U10",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U10"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U11",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: 'GTIN:' label",
+   "recall_id": "Z-2833-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U11",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "04546540389954",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U11",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U11"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U12",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: numbered '(10) <di>' list",
+   "recall_id": "Z-1319-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U12",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00812394021208",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U12",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U12"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U13",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: tab-separated UDI-DI block",
+   "recall_id": "Z-3074-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U13",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "10198459362668",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U13",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U13"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U14",
+   "type": "udi_di_exact",
+   "description": "UDI-DI match on real openFDA format: two UDIs separated by ' / '",
+   "recall_id": "Z-0579-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U14",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "04953170452024",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U14",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "99999999999999",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U14"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "U15",
+   "type": "udi_di_exact",
+   "description": "UDI-DI wins over a catalog hit on a different asset (key order)",
+   "recall_id": "Z-2701-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-U15",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "00888912167086",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-U15",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "341-14-711",
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "udi_di_exact",
+   "expected_hit_asset_ids": [
+    "T-U15"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C01",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: 'REF: BB1001', recall has no UDI",
+   "recall_id": "Z-2513-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "BB1001",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C01"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C02",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: model 341-14-711 on an asset with an unrelated UDI-DI",
+   "recall_id": "Z-2701-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C02",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "341-14-711",
+     "catalog": null,
+     "udi_di": "00000000000001",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C02",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C02"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C03",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: 'Item Number REF EICA88720R'",
+   "recall_id": "Z-1548-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C03",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "EICA88720R",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C03",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C03"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C04",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: 'PN: FLX-056-40' when UDI is absent from the asset",
+   "recall_id": "Z-0107-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C04",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "FLX-056-40",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C04",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C04"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C05",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: catalog 50796150 (trailing sentence period in source)",
+   "recall_id": "Z-2833-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C05",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "50796150",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C05",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C05"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C06",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: model from numbered list, asset without UDI",
+   "recall_id": "Z-1319-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C06",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "G5A-85C",
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C06",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C06"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C07",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: second model on the next line",
+   "recall_id": "Z-1360-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C07",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "UTSL72AB",
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C07",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C07"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "C08",
+   "type": "catalog_or_model_exact",
+   "description": "Catalog/model match: catalog from REF/UDI-DI/Lot row, asset without UDI",
+   "recall_id": "Z-3064-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-C08",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "10301012",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-C08",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "NOPE-111",
+     "catalog": "NOPE-000",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "catalog_or_model_exact",
+   "expected_hit_asset_ids": [
+    "T-C08"
+   ],
+   "expected_review_needed": false,
+   "expected_auto_routed": true
+  },
+  {
+   "case_id": "P01",
+   "type": "product_code_and_firm",
+   "description": "Recall with no identifiers falls back to product code + firm: review needed, never auto-routed",
+   "recall_id": "Z-1003-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-P01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Philips Healthcare (Suzhou) Co., Ltd.",
+     "model": null,
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "JAK",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "D-P01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "product_code_and_firm",
+   "expected_hit_asset_ids": [
+    "T-P01"
+   ],
+   "expected_review_needed": true,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "P02",
+   "type": "product_code_and_firm",
+   "description": "'UDI-DI: None' recall falls back to product code + firm",
+   "recall_id": "Z-0811-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "T-P02",
+     "device_name": "Synthetic device",
+     "manufacturer": "GET TESTED INTERNATIONAL AB",
+     "model": null,
+     "catalog": null,
+     "udi_di": "NONE",
+     "product_code": "LMG",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": "product_code_and_firm",
+   "expected_hit_asset_ids": [
+    "T-P02"
+   ],
+   "expected_review_needed": true,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N01",
+   "type": "hard_negative",
+   "description": "same firm, different product code",
+   "recall_id": "Z-1003-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N01",
+     "device_name": "Synthetic device",
+     "manufacturer": "Philips Healthcare (Suzhou) Co., Ltd.",
+     "model": null,
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "XYZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N02",
+   "type": "hard_negative",
+   "description": "same product code, different firm",
+   "recall_id": "Z-1003-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N02",
+     "device_name": "Synthetic device",
+     "manufacturer": "Another Imaging Vendor GmbH",
+     "model": null,
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "JAK",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N03",
+   "type": "hard_negative",
+   "description": "'UDI-DI: None' must never match an asset UDI of NONE or N/A",
+   "recall_id": "Z-0811-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N03",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "NONE",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    },
+    {
+     "asset_id": "N-N03b",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "N/A",
+     "catalog": "NONE",
+     "udi_di": "N/A",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N04",
+   "type": "hard_negative",
+   "description": "near-miss UDI-DI (last digit differs)",
+   "recall_id": "Z-0502-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N04",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "05391523442313",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N05",
+   "type": "hard_negative",
+   "description": "near-miss model number",
+   "recall_id": "Z-2701-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N05",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "341-14-712",
+     "catalog": "341-14-71",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N06",
+   "type": "hard_negative",
+   "description": "UDI-DI differs by one leading digit",
+   "recall_id": "Z-1411-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N06",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": null,
+     "udi_di": "10887761974401",
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N07",
+   "type": "hard_negative",
+   "description": "model token from prose ('models available') must not match",
+   "recall_id": "Z-1319-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N07",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "AVAILABLE",
+     "catalog": "HAVE",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N08",
+   "type": "hard_negative",
+   "description": "word 'None' in an asset catalog field vs 'UDI-DI: None' recall",
+   "recall_id": "Z-0811-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N08",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": null,
+     "catalog": "NONE",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N09",
+   "type": "hard_negative",
+   "description": "firm-name near-miss with a recall that has no identifiers",
+   "recall_id": "Z-1003-2026",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N09",
+     "device_name": "Synthetic device",
+     "manufacturer": "Philips Healthcare (Suzhou) Co.",
+     "model": null,
+     "catalog": null,
+     "udi_di": null,
+     "product_code": "JAK",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  },
+  {
+   "case_id": "N10",
+   "type": "hard_negative",
+   "description": "lot number only (a lot is never an asset identifier)",
+   "recall_id": "Z-1216-2025",
+   "recall_overrides": {},
+   "assets": [
+    {
+     "asset_id": "N-N10",
+     "device_name": "Synthetic device",
+     "manufacturer": "Synthetic Hospital Supply Co",
+     "model": "265810",
+     "catalog": "260892",
+     "udi_di": null,
+     "product_code": "ZZZ",
+     "location": "Ward 3 / Bay 2",
+     "department": "Biomedical Engineering"
+    }
+   ],
+   "expected_key": null,
+   "expected_hit_asset_ids": [],
+   "expected_review_needed": false,
+   "expected_auto_routed": false
+  }
+ ]
+}

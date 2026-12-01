@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "eval_version": "v1",
+    "network_calls": 0,
+    "inputs": {
+      "independent_gold": "eval/independent_gold.json",
+      "extraction_sample": "research/sample30_seed42.json",
+      "legacy_recalls": "data/recalls_200.json",
+      "legacy_inventory": "data/inventory.json",
+      "legacy_planted": "data/planted.json",
+      "baseline_v0": "eval/results/match_v0.json (committed, not rewritten)"
+    },
+    "match_rules_status": "pending_signoff (rules/match_rules.json)"
+  },
+  "extraction_sample30": {
+    "total": 30,
+    "gold_records": 30,
+    "gold_has_real_udi_di": 26,
+    "extracted_counts": {
+      "with_udi_di": 26,
+      "with_model": 13,
+      "with_catalog": 19,
+      "with_lot": 11,
+      "with_model_or_catalog": 26,
+      "with_any_id": 29
+    },
+    "udi_di_record_level": {
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "identifier_level_micro": {
+      "udi_dis": {
+        "tp": 83,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "models": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "catalogs": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9773,
+        "f1": 0.9885
+      },
+      "lots": {
+        "tp": 225,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "model_or_catalog": {
+        "tp": 69,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9857,
+        "f1": 0.9928
+      }
+    },
+    "records_exactly_matching_gold": 29,
+    "records_with_any_diff": [
+      {
+        "product_res_number": "Z-0127-2026",
+        "catalogs": {
+          "missing": [
+            "NRT-05055-I"
+          ],
+          "unexpected": []
+        }
+      }
+    ],
+    "note": "Dev-set scores: the extractor was tuned on these same 30 records (see eval/independent_gold.json meta.dev_set_disclosure)."
+  },
+  "matching_independent": {
+    "cases_total": 35,
+    "cases_passed": 35,
+    "by_type": {
+      "udi_di_exact": {
+        "cases": 15,
+        "passed": 15
+      },
+      "catalog_or_model_exact": {
+        "cases": 8,
+        "passed": 8
+      },
+      "product_code_and_firm": {
+        "cases": 2,
+        "passed": 2
+      },
+      "hard_negative": {
+        "cases": 10,
+        "passed": 10
+      }
+    },
+    "hit_level": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "false_matches": 0,
+    "key_accuracy": 1,
+    "positives": 25,
+    "negatives": 10,
+    "hard_negatives_with_zero_hits": 10,
+    "drafts_checked": 25,
+    "review_needed_flag_correct": 25,
+    "auto_routed_flag_correct": 25,
+    "product_code_only_auto_routed_count": 0,
+    "failures": []
+  },
+  "safety": {
+    "poll_1": {
+      "last_poll_at": "2026-12-01T04:06:17.670Z",
+      "last_poll_date": "2026-12-01",
+      "recalls_fetched": 200,
+      "recalls_with_match": 63,
+      "drafts_created": 216,
+      "duplicates_skipped": 0,
+      "jira_issues_created": 0
+    },
+    "poll_2_drafts_created": 0,
+    "poll_2_duplicates_skipped": 216,
+    "drafts_after_polls": 216,
+    "drafts_not_awaiting_approval_after_polls": 0,
+    "unapproved_auto_escalations": 0,
+    "safety_gate_missing_approver_blocked": true,
+    "safety_gate_unverified_product_code_blocked": true,
+    "real_weak_draft_escalation_without_verification_blocked": true,
+    "safety_blocks_in_audit_log": 3,
+    "jira_issues_created_total": 0
+  },
+  "baseline_v0": {
+    "source": "eval/results/match_v0.json",
+    "with_udi_di": 12,
+    "of": 30,
+    "udi_di_record_level_vs_gold": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 14,
+      "tn": 4,
+      "precision": 1,
+      "recall": 0.4615,
+      "f1": 0.6315
+    },
+    "udi_di_identifier_level_vs_gold": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 64,
+      "precision": 1,
+      "recall": 0.2289,
+      "f1": 0.3725
+    }
+  },
+  "legacy_circular_sanity_check": {
+    "LABEL": "legacy_circular_sanity_check",
+    "warning": "NOT independent validation: data/planted.json was generated with the same extractor it is scored against. It only shows the pipeline runs end to end.",
+    "planted_total": 40,
+    "found_planted": 40,
+    "false_matches": 8,
+    "per_key_counts": {
+      "udi_di_exact": 18,
+      "catalog_or_model_exact": 12,
+      "product_code_and_firm": 10,
+      "none": 0
+    }
+  }
+}

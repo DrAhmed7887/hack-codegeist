@@ -190,6 +190,24 @@ export function matchRecallsToInventory(recalls, assets) {
   return { index, perRecall, drafts };
 }
 
+/**
+ * Which extracted recall tokens matched which asset fields, for evidence in
+ * drafts, Jira tickets and Rovo explanations. Pure; does not affect matching.
+ * @returns {Array<{field: string, value: string}>}
+ */
+export function describeMatch(extracted, asset, key) {
+  const out = [];
+  if (key === "udi_di_exact") {
+    for (const u of extracted.udi_dis) if (upper(asset.udi_di) === upper(u)) out.push({ field: "udi_di", value: u });
+  } else if (key === "catalog_or_model_exact") {
+    for (const m of extracted.models) if (upper(asset.model) === upper(m)) out.push({ field: "model", value: m });
+    for (const c of extracted.catalogs) if (upper(asset.catalog) === upper(c)) out.push({ field: "catalog", value: c });
+  } else if (key === "product_code_and_firm") {
+    out.push({ field: "product_code", value: asset.product_code }, { field: "manufacturer", value: asset.manufacturer });
+  }
+  return out;
+}
+
 export const _internal = {
   MATCH_KEYS_IN_ORDER,
   PRIORITY_BY_FDA_CLASS,

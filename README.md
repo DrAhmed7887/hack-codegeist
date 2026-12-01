@@ -1,0 +1,76 @@
+# RecallRouter
+
+**Buyer & stake:** A **hospital biomedical engineering manager** risks missed Class I/II FDA device recalls—and burns manual search hours per recall—because openFDA embeds UDI-DI, model, and catalog numbers inside unstructured free text (`code_info`) while the hospital fleet sits in a separate asset register.
+
+RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI Kit 2, Forge KVS, and `rovo:agent`) that polls openFDA device recalls, matches them deterministically against a hospital asset inventory, explains each match via Rovo actions, and enforces a **hard human-in-the-loop approval gate** before creating a Jira work-order ticket.
+
+## Measured Results (Reproducible Offline)
+
+| Benchmark | Measured Result | Baseline / Reference | Source |
+|---|---|---|---|
+| **UDI-DI extraction** (30 real openFDA recalls, `sample30_seed42.json`, hand-labelled gold — *dev-set disclosure below*) | **26/26** UDI-bearing recalls (**83/83** UDI-DIs, P=1.00, R=1.00); **4/4** UDI-absent recalls left blank | v0 baseline: **12/26** recalls (**19/83** UDI-DIs, R=0.229) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
+| **Independent non-circular matching** (35 hand-built cases incl. 10 hard negatives) | **35/35** passed (P=1.00, R=1.00, **0** false matches, **0** auto-routed `product_code_and_firm` hits) | Built independently of `scripts/make_inventory.mjs` | [`eval/independent_gold.json`](eval/independent_gold.json) |
+| **Offline safety gate** (200 real openFDA recalls × 500-asset synthetic fleet) | **216** drafts queued, **0** auto-created Jira tickets, **3/3** unsafe escalation probes blocked & logged | Repeat poll creates **0** duplicate drafts (216 skipped) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
+| **Untuned blind holdout** (15 records, never used to tune `src/extract.js`) | UDI-DI record level **10/11** (P=1.00, R=0.9091); blind matching **13/15** (hit P=1.00, R=0.8462, F1=0.9167, **0** false matches, **2/2** hard negatives clean, **0** auto-routed weak matches) | Real misses disclosed: `Device Identifier (DI):`, `Cat. No.`, `Order No.`, 7 lot substring FPs | [`eval/results/holdout_v1.json`](eval/results/holdout_v1.json) |
+| **Offline test suite** (zero network calls) | **65/65** Vitest tests passing (6 files) | Extractor, matcher, Forge handlers, holdout, manual-baseline timer, manifest/JSX integrity | `npm test` |
+
+## Try It in 30 Seconds (Logged Out, Zero Setup)
+
+1. Open [`web/demo.html`](web/demo.html) directly in any browser (or run `npx serve web`) — **zero API keys, zero network calls, zero external CDNs**.
+2. Inspect matched openFDA recalls against the 500-asset synthetic fleet, or paste custom FDA `code_info` text for live extraction.
+3. Click **Explain with Rovo action** to inspect the deterministic match rationale and biomed inspection checklist.
+4. Click **Attempt Unapproved Escalation (Safety Test)** (or try escalating a `product_code_and_firm` match without confirming manual identity verification) to watch the safety gate **BLOCK** the Jira write and append to the immutable audit log.
+5. Enter a named biomedical engineer or pharmacist and click **Approve & Create Jira Ticket** to inspect the generated Jira REST v3 ADF payload.
+
+## Reproduce Locally (Offline)
+
+```bash
+npm ci
+npm test        # 65/65 offline Vitest tests, 6 files (0 network calls)
+npm run validate:manifest  # offline Forge Node 22 schema check of manifest.yml (scripts/validate_manifest.mjs)
+npm run eval    # Regenerates eval/results/eval_v1.json (dev set + matching + safety, 0 network calls)
+node eval/run_holdout.mjs  # Regenerates eval/results/holdout_v1.json (untuned blind holdout)
+npm run build:demo  # Rebuilds web/demo_core.js + web/demo_data.js
+```
+
+## Architecture (Code Decides, Rovo Explains, Human Approves)
+
+```text
+openFDA Device Recall API (public domain)
+   │
+   ▼  Forge scheduledTrigger (hourly, src/forge/trigger.js)
+Deterministic Extractor + Matcher (src/extract.js, src/match.js)
+   │  Rules: rules/match_rules.json (udi_di_exact > catalog_or_model_exact > product_code_and_firm)
+   ▼
+Forge KVS Draft Queue (src/forge/storage.js) — status: draft_awaiting_approval (0 auto Jira tickets)
+   ├──► Atlassian Rovo Agent (rovo:agent + 3 GET actions, src/forge/rovo.js) -> explains match & checklist
+   └──► Jira UI Kit 2 Queue (jira:globalPage, src/forge/dashboard.jsx + resolver.js)
+           │
+           ▼  HARD HUMAN-IN-THE-LOOP GATE (src/forge/jira.js — blocks blank approver & unverified weak matches)
+        Jira REST v3 Work-Order Ticket (POST /rest/api/3/issue) + Immutable Audit Log
+```
+
+## Atlassian Forge Primitives Used
+
+| Forge Primitive | Key (`manifest.yml`) | Implementation | Role |
+|---|---|---|---|
+| `scheduledTrigger` | `recall-poll-trigger` (`interval: hour`) | [`src/forge/trigger.js`](src/forge/trigger.js) | Polls openFDA, matches fleet, queues deduplicated drafts (never auto-creates tickets) |
+| `jira:globalPage` (UI Kit 2) | `recall-router-dashboard` (`render: native`) | [`src/forge/dashboard.jsx`](src/forge/dashboard.jsx), [`src/forge/resolver.js`](src/forge/resolver.js) | Biomed review queue, named approval gate, breakable safety test controls, audit log |
+| `rovo:agent` + 3 `action`s | `recall-router-agent`, `explain-recall-match`, `list-pending-drafts`, `check-asset-recall-status` | [`src/forge/rovo.js`](src/forge/rovo.js) | Deterministic match rationale, priority rules, and biomed inspection checklists (no Forge LLM calls) |
+| Forge KVS (`@forge/kvs`) | `storage:app` scope | [`src/forge/storage.js`](src/forge/storage.js) | Stores fleet inventory, deduplicated drafts (`recall_id::asset_id`), poll state, append-only audit log |
+| Jira REST v3 (`@forge/api`) | `read:jira-work`, `write:jira-work` | [`src/forge/jira.js`](src/forge/jira.js) | Creates ADF work-order issues strictly after passing named-approver and weak-match gates |
+
+## Limits
+
+- **Synthetic hospital fleet (no PHI):** `data/inventory.json` is a 500-asset synthetic test fixture derived from openFDA product names; no real hospital or patient data is included.
+- **openFDA disclaimer:** openFDA device recall records are public-domain US government data and must not be relied on to make medical-care decisions; engineers must verify physical labels and manufacturer notices.
+- **Rules pending clinical sign-off:** `rules/match_rules.json` (`status: "pending_signoff"`) contains engineering defaults untouched by agent code until the clinical lead signs off.
+- **Dev-set disclosure on `sample30`:** Extraction patterns in `src/extract.js` were tuned on the 30 hand-labelled recalls in `eval/independent_gold.json` (1 known catalog miss remains: `Z-0127-2026` `REF E NRT-05055-I`); matching precision/recall is verified on 35 independent cases.
+- **Forge deployment awaiting HITL login:** `manifest.yml` carries a placeholder `app.id` until `forge login`, `forge register`, and `forge deploy` are executed on an Atlassian Cloud developer site.
+- **Zero Forge LLM calls:** All matching and priority routing are deterministic JS; Rovo uses read-only `action` handlers so no paid Forge LLM quota is consumed.
+
+CI (`.github/workflows/ci.yml`, Node 22) runs all of the above plus a `rules/match_rules.json` unmodified check and a gitleaks scan. Demo video plan: [`video/DEMO_SCRIPT_3M.md`](video/DEMO_SCRIPT_3M.md). Manual-lookup baseline (human-timed, not yet run): `node scripts/time_manual_baseline.mjs`.
+
+## Author
+
+Built by **Dr. Ahmed Zayed** (MB BCh, University of Alexandria; 12+ years as a physician; M.Sc. candidate in Applied Health Informatics & Digital Medicine, RWTH Aachen · GitHub `@DrAhmed7887`). License: Apache-2.0.

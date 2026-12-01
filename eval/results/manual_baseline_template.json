@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "schema_version": "manual_baseline_v1",
+    "status": "pending_manual_run",
+    "operator": null,
+    "inventory_source": "data/inventory.json",
+    "inventory_asset_count": 500,
+    "recalls_source": "data/recalls_200.json",
+    "command": "node scripts/time_manual_baseline.mjs",
+    "started_at": null,
+    "completed_at": null,
+    "note": "Template awaiting a live human-timed baseline run via `node scripts/time_manual_baseline.mjs`."
+  },
+  "summary": {
+    "alerts_total": 3,
+    "alerts_completed": 0,
+    "exact_matches": null,
+    "total_elapsed_seconds": null,
+    "mean_seconds_per_alert": null,
+    "median_seconds_per_alert": null
+  },
+  "trials": [
+    {
+      "alert_number": 1,
+      "recall_id": "Z-0195-2026",
+      "device_class": "Class II",
+      "recalling_firm": "Baxter Healthcare Corporation",
+      "product_code": "FMG",
+      "expected_match_key": "udi_di_exact",
+      "expected_asset_ids": [
+        "AST-00001"
+      ],
+      "entered_asset_ids": null,
+      "elapsed_seconds": null,
+      "started_at": null,
+      "completed_at": null,
+      "score": null
+    },
+    {
+      "alert_number": 2,
+      "recall_id": "Z-1314-2025",
+      "device_class": "Class I",
+      "recalling_firm": "DePuy Mitek, Inc., a Johnson & Johnson Co.",
+      "product_code": "LXH",
+      "expected_match_key": "catalog_or_model_exact",
+      "expected_asset_ids": [
+        "AST-00023"
+      ],
+      "entered_asset_ids": null,
+      "elapsed_seconds": null,
+      "started_at": null,
+      "completed_at": null,
+      "score": null
+    },
+    {
+      "alert_number": 3,
+      "recall_id": "Z-2282-2026",
+      "device_class": "Class II",
+      "recalling_firm": "Stryker Corporation",
+      "product_code": "JCX",
+      "expected_match_key": "product_code_and_firm",
+      "expected_asset_ids": [
+        "AST-00013"
+      ],
+      "entered_asset_ids": null,
+      "elapsed_seconds": null,
+      "started_at": null,
+      "completed_at": null,
+      "score": null
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "eval_version": "holdout_v1",
+    "network_calls": 0,
+    "holdout_source": "eval/blind_holdout.json",
+    "blind_protocol": "src/extract.js and src/match.js were NEVER tuned on these 15 records. Real misses and false positives are reported honestly without post-hoc pattern tuning.",
+    "match_rules_status": "pending_signoff (rules/match_rules.json untouched)"
+  },
+  "integrity": {
+    "record_count": 15,
+    "matching_case_count": 15,
+    "all_expected_ids_occur_verbatim_in_text": true,
+    "missing_from_text": [],
+    "zero_overlap_with_dev_and_sample_recalls": true,
+    "overlapping_recall_ids": []
+  },
+  "extraction_blind_holdout": {
+    "total": 15,
+    "gold_has_real_udi_di": 11,
+    "udi_di_record_level": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 1,
+      "tn": 4,
+      "precision": 1,
+      "recall": 0.9091,
+      "f1": 0.9524
+    },
+    "identifier_level_micro": {
+      "udi_dis": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.8667,
+        "f1": 0.9286
+      },
+      "models": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "catalogs": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      "lots": {
+        "tp": 11,
+        "fp": 7,
+        "fn": 3,
+        "precision": 0.6111,
+        "recall": 0.7857,
+        "f1": 0.6875
+      },
+      "model_or_catalog": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.8947,
+        "f1": 0.9444
+      }
+    },
+    "records_exactly_matching_gold": 10,
+    "real_misses_and_false_positives": [
+      {
+        "product_res_number": "Z-9001-2026",
+        "category": "udi_mixed",
+        "diffs": {
+          "lots": {
+            "missing": [],
+            "unexpected": [
+              "2026JAN",
+              "2501FEB"
+            ]
+          }
+        },
+        "notes": "Standard GS1 (01) 14-digit GTIN with (17)/(10) AI tail, two comma-separated models, and two lots."
+      },
+      {
+        "product_res_number": "Z-9005-2026",
+        "category": "udi_mixed",
+        "diffs": {
+          "udi_dis": {
+            "missing": [
+              "00845678901234",
+              "0088-4521-0987-12"
+            ],
+            "unexpected": []
+          }
+        },
+        "notes": "Hard unseen UDI label format: 'Device Identifier (DI):' and hyphenated secondary DI '0088-4521-0987-12' — intentionally tests blind generalization."
+      },
+      {
+        "product_res_number": "Z-9006-2026",
+        "category": "udi_mixed",
+        "diffs": {
+          "lots": {
+            "missing": [],
+            "unexpected": [
+              "202605A",
+              "202605B",
+              "202605C"
+            ]
+          }
+        },
+        "notes": "Slash-delimited REF/UDI-DI/Lot rows with 13-digit DIs kept verbatim and multi-lot second row."
+      },
+      {
+        "product_res_number": "Z-9007-2026",
+        "category": "edge_case",
+        "diffs": {
+          "catalogs": {
+            "missing": [
+              "BPM-405"
+            ],
+            "unexpected": []
+          },
+          "lots": {
+            "missing": [
+              "BP-2431",
+              "BP-2432",
+              "BP-2433"
+            ],
+            "unexpected": []
+          }
+        },
+        "notes": "Hard European/UK manufacturer format: abbreviated 'Cat. No.' and 'Batch:' instead of 'Catalog No.' / 'Lot:'."
+      },
+      {
+        "product_res_number": "Z-9009-2026",
+        "category": "edge_case",
+        "diffs": {
+          "catalogs": {
+            "missing": [
+              "DBK-4050"
+            ],
+            "unexpected": []
+          },
+          "lots": {
+            "missing": [],
+            "unexpected": [
+              "202601",
+              "202602"
+            ]
+          }
+        },
+        "notes": "Hard edge case: unseen 'Order No.' label alongside 'Part No.' with trailing periods; expiration date must not leak into lots."
+      }
+    ]
+  },
+  "matching_blind_holdout": {
+    "cases_total": 15,
+    "cases_passed": 13,
+    "by_type": {
+      "udi_di_exact": {
+        "cases": 7,
+        "passed": 6
+      },
+      "catalog_or_model_exact": {
+        "cases": 4,
+        "passed": 3
+      },
+      "hard_negative": {
+        "cases": 2,
+        "passed": 2
+      },
+      "product_code_and_firm": {
+        "cases": 2,
+        "passed": 2
+      }
+    },
+    "hit_level": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.8462,
+      "f1": 0.9167
+    },
+    "false_matches": 0,
+    "key_accuracy": 0.8462,
+    "positives": 13,
+    "negatives": 2,
+    "hard_negatives_with_zero_hits": 2,
+    "drafts_checked": 11,
+    "review_needed_flag_correct": 11,
+    "auto_routed_flag_correct": 11,
+    "product_code_only_auto_routed_count": 0,
+    "real_matching_misses": [
+      {
+        "case_id": "BH05",
+        "recall_id": "Z-9005-2026",
+        "type": "udi_di_exact",
+        "description": "Hard blind case: asset only carries the 'Device Identifier (DI):' 14-digit GTIN (no model on asset)",
+        "expected_key": "udi_di_exact",
+        "key_used": null,
+        "expected_hits": [
+          "BH-T05"
+        ],
+        "got_hits": []
+      },
+      {
+        "case_id": "BH07",
+        "recall_id": "Z-9007-2026",
+        "type": "catalog_or_model_exact",
+        "description": "Hard blind case: asset only carries 'Cat. No.' BPM-405 (no UDI stored on legacy asset)",
+        "expected_key": "catalog_or_model_exact",
+        "key_used": null,
+        "expected_hits": [
+          "BH-T07"
+        ],
+        "got_hits": []
+      }
+    ]
+  }
+}

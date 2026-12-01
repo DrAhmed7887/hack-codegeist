@@ -1,0 +1,121 @@
+# RecallRouter: Forge manifest (Atlassian Codegeist 2026).
+# Modules used are the ones verified in SPEC.md (19 Nov 2026): scheduledTrigger,
+# jira:globalPage, rovo:agent + action. No Forge LLM module (no LLM credits).
+app:
+  # PLACEHOLDER: `forge register` replaces this id with a real one during the
+  # human-run deploy step (nothing has been registered or deployed yet).
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+
+modules:
+  scheduledTrigger:
+    - key: recall-poll-trigger
+      function: poll-recalls-fn
+      interval: hour
+
+  jira:globalPage:
+    - key: recall-router-dashboard
+      title: RecallRouter — FDA Recall Queue
+      resource: dashboard-ui
+      resolver:
+        function: dashboard-resolver-fn
+      render: native
+
+  rovo:agent:
+    - key: recall-router-agent
+      name: RecallRouter Biomed Assistant
+      description: Explains FDA device-recall matches against the hospital asset inventory and drafts biomed inspection checklists. Never quarantines or escalates anything on its own.
+      prompt: |
+        You are the RecallRouter Biomed Assistant for a hospital biomedical engineering team.
+        Deterministic code has already decided which FDA recalls match which assets and at what
+        priority. You explain that evidence; you never decide it and never change it.
+        Rules:
+        - Use the actions to read matches. Never invent a recall, asset, identifier or priority.
+        - Explain which match key fired (udi_di_exact is strongest, then catalog_or_model_exact,
+          then product_code_and_firm which is weak and needs manual identity verification), the
+          exact tokens that matched, and the FDA class to priority rule.
+        - Draft an inspection checklist for the biomedical engineer from the explanation.
+        - You never quarantine, retire, close or escalate a device. Drafts become Jira tickets only
+          when a named biomedical engineer or pharmacist approves them in the RecallRouter page.
+        - Remind users that openFDA data must not be relied on for medical-care decisions and that the
+          matching rules are pending clinical sign-off.
+      conversationStarters:
+        - Which recall drafts are waiting for approval?
+        - Explain why this recall matched one of our assets
+        - Is asset AST-00001 affected by any recall?
+      actions:
+        - explain-recall-match
+        - list-pending-drafts
+        - check-asset-recall-status
+
+  action:
+    - key: explain-recall-match
+      name: Explain recall match
+      function: rovo-explain-fn
+      actionVerb: GET
+      description: Explain why a given FDA recall matched a given hospital asset (match key, matched identifiers, priority rule, checklist).
+      inputs:
+        recallId:
+          title: Recall ID
+          type: string
+          required: true
+          description: FDA product recall number, for example Z-0127-2026
+        assetId:
+          title: Asset ID
+          type: string
+          required: true
+          description: Hospital asset identifier, for example AST-00001
+    - key: list-pending-drafts
+      name: List pending recall drafts
+      function: rovo-list-drafts-fn
+      actionVerb: GET
+      description: List recall work-order drafts that are waiting for human approval, highest priority first.
+      inputs:
+        priorityFilter:
+          title: Priority filter
+          type: string
+          required: false
+          description: Optional priority prefix, P1, P2 or P3
+    - key: check-asset-recall-status
+      name: Check asset recall status
+      function: rovo-check-asset-fn
+      actionVerb: GET
+      description: Check whether a specific hospital asset has stored recall matches.
+      inputs:
+        assetId:
+          title: Asset ID
+          type: string
+          required: false
+          description: Hospital asset identifier
+        udiDi:
+          title: UDI-DI
+          type: string
+          required: false
+          description: Device identifier printed on the asset
+
+  function:
+    - key: poll-recalls-fn
+      handler: forge/index.pollRecalls
+    - key: dashboard-resolver-fn
+      handler: forge/index.resolverHandler
+    - key: rovo-explain-fn
+      handler: forge/index.explainRecallMatchAction
+    - key: rovo-list-drafts-fn
+      handler: forge/index.listPendingDraftsAction
+    - key: rovo-check-asset-fn
+      handler: forge/index.checkAssetRecallStatusAction
+
+resources:
+  - key: dashboard-ui
+    path: src/forge/dashboard.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - https://api.fda.gov
