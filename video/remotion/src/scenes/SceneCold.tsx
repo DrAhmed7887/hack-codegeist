@@ -7,7 +7,8 @@ import { Label } from '../lib/Bits';
 import { T } from '../lib/tokens';
 
 // 0-12.5 s: cold open on the stake. One subject: the real code_info text of
-// Class I recall Z-0135-2026 as the live page shows it. No logo, no title.
+// recall Z-0135-2026 (a Class II recall of a device-class I device) as the live
+// page shows it. No logo, no title.
 export const SceneCold: React.FC = () => {
   const f = useCurrentFrame();
   const c = crop('ci_Z-0135-2026');
@@ -20,7 +21,7 @@ export const SceneCold: React.FC = () => {
   const rangeT = rise(f, segAt('b01_cold', 3), 12);
   return (
     <AbsoluteFill style={{ background: T.bg }}>
-      <Label at={4} x={x} y={258} size={32}>openFDA recall Z-0135-2026 · Class I · code_info</Label>
+      <Label at={4} x={x} y={258} size={32}>openFDA recall Z-0135-2026 · device class I · code_info</Label>
       <div style={{ position: 'absolute', left: x, top: 310, boxShadow: '0 18px 50px rgba(15,23,42,0.10)', borderRadius: 18 }}>
         <Panel src="textures/ci_Z-0135-2026.png" tex={c} region={{ x: 0, y: 0, w: c.w, h: c.h }} zoom={zoom} x={0} y={0} />
       </div>

@@ -32,3 +32,7 @@ video/remotion/public/textures/*
 !video/remotion/public/textures/queue.png
 !video/remotion/public/textures/rovo.png
 !video/remotion/public/textures/out_Z-2698-2026.png
+# Mixkit music + SFX: licensed for use in the rendered film, not for raw redistribution;
+# fetched with sha256 check by video/remotion/scripts/fetch_audio.py
+video/remotion/public/audio/bgm-cat-walk.mp3
+video/remotion/public/audio/sfx/

@@ -41,6 +41,36 @@
     "allowed_to_extend_character_limit": false,
     "note": "The counter had not updated 13 s after synthesis; re-read ~38 min later. Billed delta 1018 characters for 2315 requested; no overage possible (extension disabled)."
    }
+  },
+  {
+   "before": {
+    "checked_at": "2026-12-05T22:40:58+00:00",
+    "tier": "creator",
+    "character_count": 5148,
+    "character_limit": 171314,
+    "remaining": 166166,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "after": {
+    "checked_at": "2026-12-05T22:41:03+00:00",
+    "tier": "creator",
+    "character_count": 5148,
+    "character_limit": 171314,
+    "remaining": 166166,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "chars_requested": 517,
+   "beats": [
+    "b01_cold",
+    "b04_rovo"
+   ],
+   "chars_attempted": 517,
+   "beats_completed": [
+    "b01_cold",
+    "b04_rovo"
+   ]
   }
  ]
 }

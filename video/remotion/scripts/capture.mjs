@@ -23,7 +23,7 @@ const LAYOUT = path.join(ROOT, 'src', 'layout.json');
 const VW = 1440;
 const VH = 900;
 const APPROVER = 'J. Doe, biomed eng. (demo)'; // fits the 28-char input without scrolling
-const STRONG_DRAFT = 'Z-2699-2026'; // Class I (P1), udi_di_exact
+const STRONG_DRAFT = 'Z-2699-2026'; // device class I (P1), udi_di_exact; the recall itself is Class II
 const EXTRACT_RECORDS = ['Z-2698-2026', 'Z-1411-2025', 'Z-0135-2026', 'Z-0811-2026'];
 const HOLDOUT_MISSES = ['Z-9005-2026', 'Z-9007-2026'];
 

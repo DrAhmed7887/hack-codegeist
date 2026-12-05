@@ -62,19 +62,22 @@ export const Thumbnail: React.FC = () => (
       FDA device recalls to Jira drafts. <span style={{ color: T.ink, fontWeight: 800 }}>A named engineer approves.</span>
     </div>
     <Crop t={TX.blocked1} x={48} y={306} width={1104} radius={12} />
-    <div style={{ position: 'absolute', left: 48, top: 528, width: 1104, display: 'flex', gap: 24 }}>
+    <div style={{ position: 'absolute', left: 48, top: 512, width: 1104, display: 'flex', gap: 24 }}>
       {[
-        { v: '35/35', l: 'matching cases' },
-        { v: '0', l: 'false matches' },
+        { v: '35/35', l: 'matching cases', scope: 'INDEPENDENT GOLD SET' },
+        { v: '0', l: 'false matches', scope: 'INDEPENDENT + BLIND' },
       ].map((s) => (
-        <div key={s.v} style={{ flex: 1, padding: '14px 28px 18px', background: T.card, border: `3px solid ${T.line}`, borderRadius: 12, boxShadow: SHADOW, display: 'flex', alignItems: 'baseline', gap: 22 }}>
-          <div style={{ fontFamily: T.font, fontSize: 112, fontWeight: 800, color: T.ink, lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}>{s.v}</div>
-          <div style={{ fontFamily: T.font, fontSize: 40, fontWeight: 700, color: T.ink, lineHeight: 1.1 }}>{s.l}</div>
+        <div key={s.v} style={{ flex: 1, padding: '12px 28px 16px', background: T.card, border: `3px solid ${T.line}`, borderRadius: 12, boxShadow: SHADOW }}>
+          <div style={{ display: 'inline-block', fontFamily: T.font, fontWeight: 750, fontSize: 24, letterSpacing: '0.04em', color: T.accent, background: '#e8f0fb', border: `2px solid ${T.accent}`, borderRadius: 6, padding: '1px 10px' }}>{s.scope}</div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 22, marginTop: 4 }}>
+            <div style={{ fontFamily: T.font, fontSize: 112, fontWeight: 800, color: T.ink, lineHeight: 1, fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.02em' }}>{s.v}</div>
+            <div style={{ fontFamily: T.font, fontSize: 40, fontWeight: 700, color: T.ink, lineHeight: 1.1 }}>{s.l}</div>
+          </div>
         </div>
       ))}
     </div>
-    <div style={{ position: 'absolute', left: 52, top: 724, fontFamily: T.font, fontSize: 28, fontWeight: 650, color: T.muted }}>
-      Atlassian Forge app for Jira + Rovo · eval/results/eval_v1.json
+    <div style={{ position: 'absolute', left: 52, top: 750, fontFamily: T.font, fontSize: 26, fontWeight: 650, color: T.muted }}>
+      Atlassian Forge app for Jira + Rovo · eval/results/eval_v1.json, holdout_v1.json
     </div>
   </Page>
 );

@@ -12,7 +12,7 @@ BEATS = [
     {
         "id": "b01_cold",
         "segments": [
-            {"cap": "A Class I device recall arrives.", "tts": "A Class One device recall arrives."},
+            {"cap": "A recall of a Class I device arrives.", "tts": "A recall of a Class One device arrives."},
             {"cap": "Its device identifiers are buried in free text.", "tts": "Its device identifiers are buried in free text."},
             {"cap": "openFDA lists 5,096 device recalls", "tts": "Open F-D-A lists five thousand and ninety-six device recalls"},
             {"cap": "from January 2025 to November 2026.", "tts": "from January 2025 to November 2026."},
@@ -43,8 +43,8 @@ BEATS = [
     {
         "id": "b04_rovo",
         "segments": [
-            {"cap": "Drafts are sorted by FDA class.", "tts": "Drafts are sorted by F-D-A class."},
-            {"cap": "Class I is P1, same day.", "tts": "Class One is P-one, same day."},
+            {"cap": "Drafts are sorted by FDA device class.", "tts": "Drafts are sorted by F-D-A device class."},
+            {"cap": "Device class I is P1, same day.", "tts": "Device class One is P-one, same day."},
             {"cap": "This one matched on the exact UDI-DI, the strongest key.", "tts": "This one matched on the exact U-D-I D-I, the strongest key."},
             {"cap": "Explain with Rovo runs the explain-recall-match action.", "tts": "Explain with Rovo runs the explain recall match action."},
             {"cap": "It returns why it matched, the priority rule,", "tts": "It returns why it matched, the priority rule,"},

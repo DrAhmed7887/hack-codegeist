@@ -88,26 +88,42 @@ def main() -> None:
     if before["remaining"] < 2 * need:
         sys.exit(f"ABORT: remaining {before['remaining']} < 2 x {need}")
 
-    for b in todo:
-        text = beat_tts(b)
-        req = urllib.request.Request(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128",
-            data=json.dumps({"text": text, "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}).encode(),
-            headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            res = json.loads(resp.read().decode())
-        (OUT / f"{b['id']}.mp3").write_bytes(base64.b64decode(res["audio_base64"]))
-        al = res.get("alignment") or res.get("normalized_alignment")
-        words = words_from_alignment(al)
-        (OUT / f"{b['id']}.json").write_text(json.dumps({"id": b["id"], "tts": text, "voice_id": VOICE_ID,
-                                                         "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS,
-                                                         "words": words}, indent=1) + "\n")
-        print(f"[ok] {b['id']} words={len(words)} expected={len(text.split())}")
-
-    after = subscription(key)
-    print(f"quota after: count={after['character_count']} remaining={after['remaining']}")
-    log["runs"].append({"before": before, "after": after, "chars_requested": need, "beats": [b["id"] for b in todo]})
-    QUOTA_LOG.write_text(json.dumps(log, indent=1) + "\n")
+    # Every run is logged, including one that fails partway: requests already
+    # sent may be billed, so the entry records what was attempted and finished.
+    done, attempted, error = [], [], None
+    try:
+        for b in todo:
+            text = beat_tts(b)
+            attempted.append({"id": b["id"], "chars": len(text)})
+            req = urllib.request.Request(
+                f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128",
+                data=json.dumps({"text": text, "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS}).encode(),
+                headers={"xi-api-key": key, "Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                res = json.loads(resp.read().decode())
+            (OUT / f"{b['id']}.mp3").write_bytes(base64.b64decode(res["audio_base64"]))
+            al = res.get("alignment") or res.get("normalized_alignment")
+            words = words_from_alignment(al)
+            (OUT / f"{b['id']}.json").write_text(json.dumps({"id": b["id"], "tts": text, "voice_id": VOICE_ID,
+                                                             "model_id": MODEL_ID, "voice_settings": VOICE_SETTINGS,
+                                                             "words": words}, indent=1) + "\n")
+            done.append(b["id"])
+            print(f"[ok] {b['id']} words={len(words)} expected={len(text.split())}")
+    except Exception as exc:  # recorded by type only; never the request headers
+        error = type(exc).__name__
+        raise
+    finally:
+        try:
+            after = subscription(key)
+            print(f"quota after: count={after['character_count']} remaining={after['remaining']}")
+        except Exception as exc:
+            after = {"error": type(exc).__name__}
+        entry = {"before": before, "after": after, "chars_requested": need, "beats": [b["id"] for b in todo],
+                 "chars_attempted": sum(a["chars"] for a in attempted), "beats_completed": done}
+        if error:
+            entry["error"] = error
+        log["runs"].append(entry)
+        QUOTA_LOG.write_text(json.dumps(log, indent=1) + "\n")
 
 
 if __name__ == "__main__":

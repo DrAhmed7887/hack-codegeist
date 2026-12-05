@@ -8,7 +8,7 @@ import { T } from '../lib/tokens';
 
 const S = 'b04_rovo';
 
-// 53.3-75.3 s: queue sorted by class, the strong udi_di_exact Class I draft,
+// queue sorted by FDA device class, the strong udi_di_exact device-class-I draft,
 // Explain with Rovo Action -> deterministic explain-recall-match + checklist
 // (camera move 2 down to the checklist).
 export const SceneRovo: React.FC = () => {

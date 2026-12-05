@@ -6,9 +6,9 @@ import { T } from '../lib/tokens';
 const S = 'b09_close';
 
 const STATS = [
-  { v: '35/35', l: 'matching cases', w: 1 },
-  { v: '13/15', l: 'untuned blind holdout', w: 5 },
-  { v: '0', l: 'false matches', w: -1 },
+  { v: '35/35', l: 'matching cases', scope: 'INDEPENDENT GOLD', w: 1 },
+  { v: '13/15', l: 'untuned blind holdout', scope: 'BLIND HOLDOUT', w: 5 },
+  { v: '0', l: 'false matches', scope: 'INDEPENDENT + BLIND', w: -1 },
 ];
 
 // 156.7-169.1 s: close on the measurements + something a judge can open now.
@@ -30,6 +30,7 @@ export const SceneEnd: React.FC = () => {
           const t = rise(f, at, 10);
           return (
             <div key={s.v} style={{ width: 460, padding: '20px 28px', background: T.card, border: `3px solid ${T.line}`, borderRadius: 12, opacity: t, transform: `translateY(${(1 - t) * 14}px)` }}>
+              <div style={{ display: 'inline-block', fontFamily: T.font, fontWeight: 750, fontSize: 26, letterSpacing: '0.04em', color: T.accent, background: '#e8f0fb', border: `2px solid ${T.accent}`, borderRadius: 6, padding: '2px 12px' }}>{s.scope}</div>
               <div style={{ fontFamily: T.font, fontSize: 104, fontWeight: 800, color: T.ink, lineHeight: 1.05, fontVariantNumeric: 'tabular-nums' }}>{s.v}</div>
               <div style={{ fontFamily: T.font, fontSize: 38, fontWeight: 650, color: T.ink }}>{s.l}</div>
             </div>
