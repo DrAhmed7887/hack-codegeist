@@ -60,6 +60,29 @@ describe("Repo integrity, Forge manifest, and offline safety checks", () => {
     }
     const html = readFileSync(resolve(ROOT, "web/demo.html"), "utf8");
     expect(html).not.toMatch(/<(script|link)[^>]+https?:\/\//i);
+
+    // Regression: h() must flatten array children (Rovo checklist <ol>) instead of passing an Array to appendChild.
+    const hSrc = html.match(/function h\(tag, attrs\) \{[\s\S]*?\r?\n  \}\r?\n/);
+    expect(hSrc).not.toBeNull();
+    const makeNode = (type, tag) => ({
+      __node: true, nodeType: type, tagName: tag, childNodes: [], attrs: {}, className: "", textContent: "",
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      appendChild(c) {
+        if (!c || c.__node !== true) throw new TypeError("Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'.");
+        this.childNodes.push(c);
+        return c;
+      },
+    });
+    const fakeDocument = {
+      createElement: (tag) => makeNode(1, tag),
+      createTextNode: (t) => Object.assign(makeNode(3, "#text"), { textContent: t }),
+    };
+    const h = new Function("document", `${hSrc[0]}; return h;`)(fakeDocument);
+    const ol = h("ol", {}, ["a", "b"].map((t) => h("li", { text: t })));
+    expect(ol.childNodes.map((n) => [n.tagName, n.textContent])).toEqual([["li", "a"], ["li", "b"]]);
+    const mixed = h("div", { class: "msg" }, "x", null, [h("b", { text: "y" }), [undefined, "z"]], false, 7);
+    expect(mixed.className).toBe("msg");
+    expect(mixed.childNodes.map((n) => n.textContent)).toEqual(["x", "y", "z", "7"]);
   });
 });
 

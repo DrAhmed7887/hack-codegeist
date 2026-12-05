@@ -105,7 +105,12 @@
   function h(tag, attrs) {
     var el = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { if (k === "class") el.className = attrs[k]; else if (k === "text") el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); });
-    for (var i = 2; i < arguments.length; i++) { var c = arguments[i]; if (c != null) el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }
+    function add(c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) { for (var j = 0; j < c.length; j++) add(c[j]); return; }
+      el.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+    }
+    for (var i = 2; i < arguments.length; i++) add(arguments[i]);
     return el;
   }
   function loz(text, cls) { return h("span", { class: "loz " + (cls || ""), text: text }); }
