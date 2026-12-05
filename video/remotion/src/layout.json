@@ -1,0 +1,995 @@
+{
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "pages": {
+    "full_initial": {
+      "w": 1440,
+      "h": 1804,
+      "scale": 2,
+      "elements": {
+        "hero": {
+          "x": 146,
+          "y": 16,
+          "w": 1148,
+          "h": 448.8
+        },
+        "queue": {
+          "x": 162,
+          "y": 680.3,
+          "w": 507,
+          "h": 360
+        },
+        "detail": {
+          "x": 162,
+          "y": 1092.3,
+          "w": 507,
+          "h": 675.2
+        },
+        "sec2": {
+          "x": 701,
+          "y": 496.8,
+          "w": 593,
+          "h": 625.5
+        },
+        "sec3": {
+          "x": 701,
+          "y": 1138.3,
+          "w": 593,
+          "h": 227.8
+        }
+      }
+    },
+    "full_queue": {
+      "w": 1440,
+      "h": 1625,
+      "scale": 2,
+      "elements": {
+        "hero": {
+          "x": 146,
+          "y": 16,
+          "w": 1148,
+          "h": 448.8
+        },
+        "queue": {
+          "x": 162,
+          "y": 680.3,
+          "w": 507,
+          "h": 360
+        },
+        "row": {
+          "x": 164,
+          "y": 842,
+          "w": 503,
+          "h": 37.2
+        },
+        "detail": {
+          "x": 162,
+          "y": 1092.3,
+          "w": 507,
+          "h": 496.2
+        },
+        "sec1": {
+          "x": 146,
+          "y": 496.8,
+          "w": 539,
+          "h": 1111.7
+        }
+      }
+    },
+    "full_rovo": {
+      "w": 1440,
+      "h": 2269,
+      "scale": 2,
+      "elements": {
+        "detail": {
+          "x": 162,
+          "y": 1092.3,
+          "w": 507,
+          "h": 1140.2
+        },
+        "rovo": {
+          "x": 162,
+          "y": 1420.5,
+          "w": 507,
+          "h": 636
+        },
+        "sec1": {
+          "x": 146,
+          "y": 496.8,
+          "w": 539,
+          "h": 1755.7
+        }
+      }
+    },
+    "full_safety": {
+      "w": 1440,
+      "h": 1804,
+      "scale": 2,
+      "elements": {
+        "sec3": {
+          "x": 701,
+          "y": 1138.3,
+          "w": 593,
+          "h": 426.9
+        },
+        "out": {
+          "x": 717,
+          "y": 1285.1,
+          "w": 561,
+          "h": 116
+        },
+        "audit": {
+          "x": 717,
+          "y": 1448.7,
+          "w": 561,
+          "h": 102.6
+        },
+        "buttons": {
+          "x": 717,
+          "y": 1189.1,
+          "w": 370,
+          "h": 40
+        }
+      }
+    },
+    "full_extract": {
+      "w": 1440,
+      "h": 1804,
+      "scale": 2,
+      "elements": {
+        "sec2": {
+          "x": 701,
+          "y": 496.8,
+          "w": 593,
+          "h": 899.5
+        },
+        "ci": {
+          "x": 717,
+          "y": 705.5,
+          "w": 561,
+          "h": 90
+        },
+        "out": {
+          "x": 717,
+          "y": 1114.3,
+          "w": 561,
+          "h": 260
+        }
+      }
+    },
+    "full_jira": {
+      "w": 1440,
+      "h": 2047,
+      "scale": 2,
+      "elements": {
+        "detail": {
+          "x": 162,
+          "y": 1092.3,
+          "w": 507,
+          "h": 917.1
+        },
+        "jira": {
+          "x": 162,
+          "y": 1596.5,
+          "w": 507,
+          "h": 412.9
+        },
+        "audit": {
+          "x": 717,
+          "y": 1324.7,
+          "w": 561,
+          "h": 54.8
+        }
+      }
+    }
+  },
+  "crops": {
+    "hero": {
+      "w": 1148,
+      "h": 448.8,
+      "scale": 4,
+      "sub": {}
+    },
+    "weak_detail": {
+      "w": 507,
+      "h": 675.2,
+      "scale": 4,
+      "sub": {}
+    },
+    "queue": {
+      "w": 507,
+      "h": 360,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec1_top": {
+      "w": 539,
+      "h": 1111.7,
+      "scale": 4,
+      "sub": {
+        "queue": {
+          "x": 16,
+          "y": 183.6,
+          "w": 507,
+          "h": 360
+        },
+        "row": {
+          "x": 18,
+          "y": 345.3,
+          "w": 503,
+          "h": 37.2
+        },
+        "detail": {
+          "x": 16,
+          "y": 595.6,
+          "w": 507,
+          "h": 496.2
+        },
+        "lozenges": {
+          "x": 16,
+          "y": 595.6,
+          "w": 507,
+          "h": 24.2
+        },
+        "ids": {
+          "x": 16,
+          "y": 773.7,
+          "w": 507,
+          "h": 24
+        }
+      }
+    },
+    "detail": {
+      "w": 507,
+      "h": 496.2,
+      "scale": 4,
+      "sub": {}
+    },
+    "rovo": {
+      "w": 507,
+      "h": 636,
+      "scale": 4,
+      "sub": {}
+    },
+    "detail_rovo": {
+      "w": 507,
+      "h": 1140.2,
+      "scale": 4,
+      "sub": {
+        "rovo": {
+          "x": 0,
+          "y": 328.2,
+          "w": 507,
+          "h": 636
+        },
+        "ol": {
+          "x": 14,
+          "y": 650.2,
+          "w": 479,
+          "h": 288
+        },
+        "explain": {
+          "x": 0,
+          "y": 280.2,
+          "w": 213,
+          "h": 40
+        }
+      }
+    },
+    "sec3_b0": {
+      "w": 593,
+      "h": 227.8,
+      "scale": 4,
+      "sub": {
+        "b1": {
+          "x": 16,
+          "y": 50.8,
+          "w": 370,
+          "h": 40
+        },
+        "b2": {
+          "x": 16,
+          "y": 98.8,
+          "w": 365.2,
+          "h": 40
+        },
+        "audit": {
+          "x": 16,
+          "y": 186.4,
+          "w": 561,
+          "h": 27.4
+        }
+      }
+    },
+    "blocked1": {
+      "w": 561,
+      "h": 92,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec3_b1": {
+      "w": 593,
+      "h": 355.2,
+      "scale": 4,
+      "sub": {
+        "msg": {
+          "x": 16,
+          "y": 146.8,
+          "w": 561,
+          "h": 92
+        },
+        "audit": {
+          "x": 16,
+          "y": 286.4,
+          "w": 561,
+          "h": 54.8
+        },
+        "b1": {
+          "x": 16,
+          "y": 50.8,
+          "w": 370,
+          "h": 40
+        },
+        "b2": {
+          "x": 16,
+          "y": 98.8,
+          "w": 365.2,
+          "h": 40
+        }
+      }
+    },
+    "blocked2": {
+      "w": 561,
+      "h": 116,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec3_b2": {
+      "w": 593,
+      "h": 426.9,
+      "scale": 4,
+      "sub": {
+        "msg": {
+          "x": 16,
+          "y": 146.8,
+          "w": 561,
+          "h": 116
+        },
+        "audit": {
+          "x": 16,
+          "y": 310.4,
+          "w": 561,
+          "h": 102.6
+        },
+        "b1": {
+          "x": 16,
+          "y": 50.8,
+          "w": 370,
+          "h": 40
+        },
+        "b2": {
+          "x": 16,
+          "y": 98.8,
+          "w": 365.2,
+          "h": 40
+        }
+      }
+    },
+    "audit_b2": {
+      "w": 561,
+      "h": 102.6,
+      "scale": 4,
+      "sub": {}
+    },
+    "ci_Z-2698-2026": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-2698-2026": {
+      "w": 561,
+      "h": 260,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-2698-2026": {
+      "w": 593,
+      "h": 899.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 260
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 72
+        },
+        "model": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 741.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 765.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "UDI-DI/GTIN:": [
+          {
+            "x": 26,
+            "y": 218.8,
+            "w": 98.3,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "ci_Z-1411-2025": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-1411-2025": {
+      "w": 561,
+      "h": 212,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-1411-2025": {
+      "w": 593,
+      "h": 851.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 212
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 24
+        },
+        "model": {
+          "x": 16,
+          "y": 669.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 693.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "UID/DI": [
+          {
+            "x": 26,
+            "y": 218.8,
+            "w": 49.1,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "ci_Z-0135-2026": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-0135-2026": {
+      "w": 561,
+      "h": 212,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-0135-2026": {
+      "w": 593,
+      "h": 851.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 212
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 24
+        },
+        "model": {
+          "x": 16,
+          "y": 669.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 693.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "+B962CRX1200": [
+          {
+            "x": 26,
+            "y": 239.2,
+            "w": 98.3,
+            "h": 16
+          }
+        ],
+        "UDI:": [
+          {
+            "x": 238.9,
+            "y": 218.8,
+            "w": 32.8,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "ci_Z-0811-2026": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-0811-2026": {
+      "w": 561,
+      "h": 212,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-0811-2026": {
+      "w": 593,
+      "h": 851.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 212
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 24
+        },
+        "model": {
+          "x": 16,
+          "y": 669.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 693.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "UDI-DI: None;": [
+          {
+            "x": 26,
+            "y": 259.6,
+            "w": 106.5,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "ci_Z-9005-2026": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "pd_Z-9005-2026": {
+      "w": 561,
+      "h": 56.8,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-9005-2026": {
+      "w": 561,
+      "h": 212,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-9005-2026": {
+      "w": 593,
+      "h": 851.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 212
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 24
+        },
+        "model": {
+          "x": 16,
+          "y": 669.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 693.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "Device Identifier (DI):": [
+          {
+            "x": 26,
+            "y": 218.8,
+            "w": 188.3,
+            "h": 16
+          }
+        ],
+        "00845678901234": [
+          {
+            "x": 222.5,
+            "y": 218.8,
+            "w": 114.6,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "ci_Z-9007-2026": {
+      "w": 561,
+      "h": 90,
+      "scale": 4,
+      "sub": {}
+    },
+    "pd_Z-9007-2026": {
+      "w": 561,
+      "h": 56.8,
+      "scale": 4,
+      "sub": {}
+    },
+    "out_Z-9007-2026": {
+      "w": 561,
+      "h": 212,
+      "scale": 4,
+      "sub": {}
+    },
+    "sec2_Z-9007-2026": {
+      "w": 593,
+      "h": 851.5,
+      "scale": 4,
+      "sub": {
+        "ci": {
+          "x": 16,
+          "y": 208.8,
+          "w": 561,
+          "h": 90
+        },
+        "pd": {
+          "x": 16,
+          "y": 328.8,
+          "w": 561,
+          "h": 56.8
+        },
+        "out": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 212
+        },
+        "ids": {
+          "x": 16,
+          "y": 617.5,
+          "w": 561,
+          "h": 24
+        },
+        "udi": {
+          "x": 16,
+          "y": 645.5,
+          "w": 561,
+          "h": 24
+        },
+        "model": {
+          "x": 16,
+          "y": 669.5,
+          "w": 561,
+          "h": 24
+        },
+        "catalog": {
+          "x": 16,
+          "y": 693.5,
+          "w": 561,
+          "h": 24
+        },
+        "lot": {
+          "x": 16,
+          "y": 717.5,
+          "w": 561,
+          "h": 24
+        },
+        "run": {
+          "x": 16,
+          "y": 565.5,
+          "w": 149.4,
+          "h": 40
+        }
+      },
+      "marks": {
+        "Cat. No.": [
+          {
+            "x": 107.9,
+            "y": 359.2,
+            "w": 65.5,
+            "h": 16
+          }
+        ],
+        "Cat. No. BPM-405": [
+          {
+            "x": 107.9,
+            "y": 359.2,
+            "w": 131,
+            "h": 16
+          }
+        ]
+      }
+    },
+    "approve_typed": {
+      "w": 507,
+      "h": 496.2,
+      "scale": 4,
+      "sub": {
+        "approver": {
+          "x": 78,
+          "y": 362.2,
+          "w": 262,
+          "h": 40
+        },
+        "approve": {
+          "x": 0,
+          "y": 408.2,
+          "w": 287.1,
+          "h": 40
+        }
+      }
+    },
+    "jira_top": {
+      "w": 507,
+      "h": 412.9,
+      "scale": 4,
+      "sub": {}
+    },
+    "jira_adf": {
+      "w": 479,
+      "h": 320,
+      "scale": 4,
+      "sub": {}
+    },
+    "audit_jira": {
+      "w": 561,
+      "h": 54.8,
+      "scale": 4,
+      "sub": {}
+    }
+  },
+  "rovoChecklistItems": 5,
+  "safetyText": {
+    "audit": "#3 safety_block (manual_identity_verification_required) · Z-0015-2027::AST-00018 · Safety Test\n#2 safety_block (approver_required) · Z-0009-2026::AST-00035\n#1 poll",
+    "last": "BLOCKED (manual_identity_verification_required): BLOCKED: this is a weak product-code + firm match. The approver must confirm manual identity verification of the physical device first. No Jira call was made. Logged below."
+  },
+  "extract": {
+    "Z-2698-2026": {
+      "ci": "UDI-DI/GTIN: A7630006392701, 00763000521554, 00763000639273, A7630006392301, 00199150035687, A7630007325603, A7630007325601, 00763000639235, A7630007325604, 00763000384289, 00763000521530, A7630007325401, 00763000521547, A7630006392601, A7630006392201, 00763000639228, 00199150035663, 00763000639266, A7630007325404, 00199150035694, 00763000442194, A7630007325403, 00763000521523.\n\n\nSoftware version 6.62",
+      "out": "Extracted identifiers\nUDI-DI: A7630006392701, 00763000521554, 00763000639273, A7630006392301, 00199150035687, A7630007325603, A7630007325601, 00763000639235, A7630007325604, 00763000384289 (+13 more)\nModel: none\nCatalog: MMT-1885, MMT-1886, MMT-1895, MMT-1896\nLot: none\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by udi_di_exact: CUSTOM-ASSET"
+    },
+    "Z-1411-2025": {
+      "ci": "UID/DI 00887761974401, All serial numbers manufactured until 11/14/2024.",
+      "out": "Extracted identifiers\nUDI-DI: 00887761974401\nModel: none\nCatalog: 1717021\nLot: none\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by udi_di_exact: CUSTOM-ASSET"
+    },
+    "Z-0135-2026": {
+      "ci": "1. Model Number: CRX-120; UDI: +B962CRX1200/$$7351729/16D20250501/14D20260501/Q1$; Lot Number 351729; Exp date 05/2026. \n\n2. Model Number: CRX-120 UDI: +B962CRX1200/$$7351759/16D20250501/14D20260501/Q1%; Lot Number: 351759; Exp date 05/2026.",
+      "out": "Extracted identifiers\nUDI-DI: +B962CRX1200\nModel: CRX-120\nCatalog: none\nLot: 351729, 351759\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by udi_di_exact: CUSTOM-ASSET"
+    },
+    "Z-0811-2026": {
+      "ci": "EAN: 616612785589;\nSKU: 1FE;\nUDI-DI: None;\nLot/Serial Number: All Lots;",
+      "out": "Extracted identifiers\nUDI-DI: none\nModel: none\nCatalog: 1FE\nLot: none\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by catalog_or_model_exact: CUSTOM-ASSET"
+    },
+    "Z-9005-2026": {
+      "ci": "Device Identifier (DI): 00845678901234; Secondary DI: 0088-4521-0987-12; Lot No.: V-3024AUG.",
+      "pd": "Mechanical ventilator heated circuit module with integrated humidifier. Model No.: VENT-300.",
+      "out": "Extracted identifiers\nUDI-DI: none\nModel: VENT-300\nCatalog: none\nLot: V-3024AUG\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by catalog_or_model_exact: CUSTOM-ASSET"
+    },
+    "Z-9007-2026": {
+      "ci": "UDI-DI: (01)00856789012345; Batch: BP-2431, BP-2432, BP-2433.",
+      "pd": "Non-invasive oscillometric blood pressure monitor for clinical ward use. Cat. No. BPM-405.",
+      "out": "Extracted identifiers\nUDI-DI: 00856789012345\nModel: none\nCatalog: none\nLot: none\nMatch against 500 synthetic assets + 1 temporary asset\n1 asset(s) matched by udi_di_exact: CUSTOM-ASSET"
+    }
+  },
+  "jira": {
+    "text": "Jira DEMO-1 drafted. Request that the Forge app would send: POST /rest/api/3/issue\n{\n  \"fields\": {\n    \"project\": {\n      \"key\": \"DEMO\"\n    },\n    \"issuetype\": {\n      \"name\": \"Task\"\n    },\n    \"summary\": \"[P1-same-day] FDA recall Z-2699-2026: KL Owen Custom Orthodontic Solution, model/catalog number CIAS-800033, AST-00025 (Klowen Braces)\",\n    \"priority\": {\n      \"name\": \"Highest\"\n    },\n    \"labels\": [\n      \"recall-router\",\n      \"fda-recall\",\n      \"P1-same-day\",\n      \"udi_di_exact\"\n    ],\n    \"description\": {\n      \"type\": \"doc\",\n      \"version\": 1,\n      \"content\": [\n        {\n          \"type\": \"paragraph\",\n          \"content\": [\n            {\n              \"type\": \"text\",\n              \"text\": \"Work-order DRAFT created by RecallRouter after human approval. This ticket does NOT quarantine, retire or close the device. Decide that under your facility's recall procedure.\",\n              \"marks\": [\n                {\n                  \"type\": \"strong\"\n                }\n              ]\n            }\n          ]\n        },\n        {\n          \"type\": \"heading\",\n          \"attrs\": {\n            \"level\": 3\n          },\n          \"content\": [\n            {\n              \"type\": \"text\",\n              \"text\": \"FDA recall\"\n            }\n          ]\n        },\n        {\n          \"type\": \"bulletList\",\n          \"content\": [\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Recall ID: Z-2699-2026\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Recalling firm: Klowen Braces\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Device class: Class I  |  Priority rule: P1-same-day\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Product code: QJJ\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Reason for recall: A product error defect may cause incorrect bracket placement.\"\n                    }\n                  ]\n                }\n              ]\n            }\n          ]\n        },\n        {\n          \"type\": \"heading\",\n          \"attrs\": {\n            \"level\": 3\n          },\n          \"content\": [\n            {\n              \"type\": \"text\",\n              \"text\": \"Matched hospital asset\"\n            }\n          ]\n        },\n        {\n          \"type\": \"bulletList\",\n          \"content\": [\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Asset ID: AST-00025  (KL Owen Custom Orthodontic Solution, model/catalog number CIAS-800033,)\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Location: Med/Surg 3W  |  Department: Obstetrics\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Match key: udi_di_exact\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"Matched on: udi_di=10850061082029\"\n                    }\n                  ]\n                }\n              ]\n            }\n          ]\n        },\n        {\n          \"type\": \"heading\",\n          \"attrs\": {\n            \"level\": 3\n          },\n          \"content\": [\n            {\n              \"type\": \"text\",\n              \"text\": \"Identifiers extracted from the recall text\"\n            }\n          ]\n        },\n        {\n          \"type\": \"bulletList\",\n          \"content\": [\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n                {\n                  \"type\": \"paragraph\",\n                  \"content\": [\n                    {\n                      \"type\": \"text\",\n                      \"text\": \"UDI-DI: 10850061082029\"\n                    }\n                  ]\n                }\n              ]\n            },\n            {\n              \"type\": \"listItem\",\n              \"content\": [\n         ",
+    "audit": "#2 approved_and_escalated · Z-2699-2026::AST-00025 · J. Doe, biomed eng. (demo)\n#1 poll"
+  }
+}

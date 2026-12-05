@@ -1,0 +1,240 @@
+{
+ "id": "b07_proof",
+ "tts": "Every number here comes from a committed eval file. Twenty-six of twenty-six U-D-I-bearing recalls, on the dev set it was tuned on. Thirty-five of thirty-five non-circular matching cases. Thirteen of fifteen on an untuned blind holdout. Zero false matches. And sixty-five of sixty-five tests pass.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "Every",
+   "s": 0.0,
+   "e": 0.255
+  },
+  {
+   "w": "number",
+   "s": 0.302,
+   "e": 0.511
+  },
+  {
+   "w": "here",
+   "s": 0.569,
+   "e": 0.755
+  },
+  {
+   "w": "comes",
+   "s": 0.824,
+   "e": 1.057
+  },
+  {
+   "w": "from",
+   "s": 1.091,
+   "e": 1.219
+  },
+  {
+   "w": "a",
+   "s": 1.265,
+   "e": 1.289
+  },
+  {
+   "w": "committed",
+   "s": 1.347,
+   "e": 1.695
+  },
+  {
+   "w": "eval",
+   "s": 1.765,
+   "e": 2.125
+  },
+  {
+   "w": "file.",
+   "s": 2.206,
+   "e": 2.67
+  },
+  {
+   "w": "Twenty-six",
+   "s": 3.053,
+   "e": 3.587
+  },
+  {
+   "w": "of",
+   "s": 3.634,
+   "e": 3.692
+  },
+  {
+   "w": "twenty-six",
+   "s": 3.727,
+   "e": 4.272
+  },
+  {
+   "w": "U-D-I-bearing",
+   "s": 4.389,
+   "e": 5.375
+  },
+  {
+   "w": "recalls,",
+   "s": 5.457,
+   "e": 6.223
+  },
+  {
+   "w": "on",
+   "s": 6.397,
+   "e": 6.56
+  },
+  {
+   "w": "the",
+   "s": 6.606,
+   "e": 6.676
+  },
+  {
+   "w": "dev",
+   "s": 6.722,
+   "e": 6.885
+  },
+  {
+   "w": "set",
+   "s": 6.954,
+   "e": 7.129
+  },
+  {
+   "w": "it",
+   "s": 7.163,
+   "e": 7.21
+  },
+  {
+   "w": "was",
+   "s": 7.245,
+   "e": 7.326
+  },
+  {
+   "w": "tuned",
+   "s": 7.372,
+   "e": 7.663
+  },
+  {
+   "w": "on.",
+   "s": 7.721,
+   "e": 8.034
+  },
+  {
+   "w": "Thirty-five",
+   "s": 8.638,
+   "e": 9.311
+  },
+  {
+   "w": "of",
+   "s": 9.346,
+   "e": 9.404
+  },
+  {
+   "w": "thirty-five",
+   "s": 9.462,
+   "e": 10.019
+  },
+  {
+   "w": "non-circular",
+   "s": 10.077,
+   "e": 10.786
+  },
+  {
+   "w": "matching",
+   "s": 10.844,
+   "e": 11.157
+  },
+  {
+   "w": "cases.",
+   "s": 11.215,
+   "e": 11.807
+  },
+  {
+   "w": "Thirteen",
+   "s": 12.249,
+   "e": 12.701
+  },
+  {
+   "w": "of",
+   "s": 12.736,
+   "e": 12.783
+  },
+  {
+   "w": "fifteen",
+   "s": 12.829,
+   "e": 13.363
+  },
+  {
+   "w": "on",
+   "s": 13.479,
+   "e": 13.642
+  },
+  {
+   "w": "an",
+   "s": 13.7,
+   "e": 13.758
+  },
+  {
+   "w": "untuned",
+   "s": 13.851,
+   "e": 14.362
+  },
+  {
+   "w": "blind",
+   "s": 14.396,
+   "e": 14.675
+  },
+  {
+   "w": "holdout.",
+   "s": 14.733,
+   "e": 15.302
+  },
+  {
+   "w": "Zero",
+   "s": 15.813,
+   "e": 16.184
+  },
+  {
+   "w": "false",
+   "s": 16.277,
+   "e": 16.567
+  },
+  {
+   "w": "matches.",
+   "s": 16.614,
+   "e": 17.183
+  },
+  {
+   "w": "And",
+   "s": 17.786,
+   "e": 17.972
+  },
+  {
+   "w": "sixty-five",
+   "s": 18.088,
+   "e": 18.866
+  },
+  {
+   "w": "of",
+   "s": 18.913,
+   "e": 18.971
+  },
+  {
+   "w": "sixty-five",
+   "s": 19.029,
+   "e": 19.644
+  },
+  {
+   "w": "tests",
+   "s": 19.679,
+   "e": 19.969
+  },
+  {
+   "w": "pass.",
+   "s": 20.039,
+   "e": 20.805
+  }
+ ]
+}

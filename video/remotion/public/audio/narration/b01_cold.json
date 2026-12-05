@@ -1,0 +1,160 @@
+{
+ "id": "b01_cold",
+ "tts": "A Class One device recall arrives. Its device identifiers are buried in free text. Open F-D-A lists five thousand and ninety-six device recalls from January 2025 to November 2026.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "A",
+   "s": 0.0,
+   "e": 0.081
+  },
+  {
+   "w": "Class",
+   "s": 0.174,
+   "e": 0.499
+  },
+  {
+   "w": "One",
+   "s": 0.557,
+   "e": 0.72
+  },
+  {
+   "w": "device",
+   "s": 0.755,
+   "e": 1.126
+  },
+  {
+   "w": "recall",
+   "s": 1.184,
+   "e": 1.544
+  },
+  {
+   "w": "arrives.",
+   "s": 1.602,
+   "e": 2.241
+  },
+  {
+   "w": "Its",
+   "s": 2.519,
+   "e": 2.705
+  },
+  {
+   "w": "device",
+   "s": 2.763,
+   "e": 3.123
+  },
+  {
+   "w": "identifiers",
+   "s": 3.158,
+   "e": 3.762
+  },
+  {
+   "w": "are",
+   "s": 3.796,
+   "e": 3.889
+  },
+  {
+   "w": "buried",
+   "s": 3.913,
+   "e": 4.203
+  },
+  {
+   "w": "in",
+   "s": 4.238,
+   "e": 4.296
+  },
+  {
+   "w": "free",
+   "s": 4.365,
+   "e": 4.563
+  },
+  {
+   "w": "text.",
+   "s": 4.598,
+   "e": 5.108
+  },
+  {
+   "w": "Open",
+   "s": 5.433,
+   "e": 5.724
+  },
+  {
+   "w": "F-D-A",
+   "s": 5.782,
+   "e": 6.269
+  },
+  {
+   "w": "lists",
+   "s": 6.385,
+   "e": 6.629
+  },
+  {
+   "w": "five",
+   "s": 6.687,
+   "e": 6.966
+  },
+  {
+   "w": "thousand",
+   "s": 7.001,
+   "e": 7.384
+  },
+  {
+   "w": "and",
+   "s": 7.454,
+   "e": 7.546
+  },
+  {
+   "w": "ninety-six",
+   "s": 7.616,
+   "e": 8.057
+  },
+  {
+   "w": "device",
+   "s": 8.115,
+   "e": 8.429
+  },
+  {
+   "w": "recalls",
+   "s": 8.487,
+   "e": 8.905
+  },
+  {
+   "w": "from",
+   "s": 8.951,
+   "e": 9.102
+  },
+  {
+   "w": "January",
+   "s": 9.183,
+   "e": 9.625
+  },
+  {
+   "w": "2025",
+   "s": 9.683,
+   "e": 10.495
+  },
+  {
+   "w": "to",
+   "s": 10.553,
+   "e": 10.612
+  },
+  {
+   "w": "November",
+   "s": 10.681,
+   "e": 11.018
+  },
+  {
+   "w": "2026.",
+   "s": 11.088,
+   "e": 12.353
+  }
+ ]
+}
