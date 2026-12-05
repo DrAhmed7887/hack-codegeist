@@ -70,13 +70,12 @@ Full list with STORYBOARD cues: `video/remotion/STORYBOARD.md`.
 - Re-voice (v3): beats b01 and b04 only, after the device-class wording fix; 2 requests, 517 characters requested. Quota before 5,148 / 171,314 (the counter had moved since the first run), `can_extend_character_limit=false`, `allowed_to_extend_character_limit=false`; logged in `quota_log.json`. `gen_voice.py` now writes the log entry in a `finally` block, so a run that fails partway is still recorded.
 - Music: Mixkit "Cat Walk" (Arulo), Mixkit Stock Music Free License.
 - SFX: Mixkit click-camera, transition-soft, swoosh-quick, whoosh-fast, impact-cine (Mixkit SFX Free License). Details: `video/remotion/public/audio/ATTRIBUTION.md`.
-- The Mixkit files are not committed (the licence covers use in the rendered film, not raw redistribution); `scripts/fetch_audio.py` fetches them from the Mixkit URLs and verifies sha256. They are still present in the blobs of local commit `001dff5` on this branch, so pushing the branch publishes them unless the history is rewritten (decision for Ahmed, see below).
+- The Mixkit files are not committed (the licence covers use in the rendered film, not raw redistribution); `scripts/fetch_audio.py` fetches them from the Mixkit URLs and verifies sha256. The clean PR branch `feat/submission-video-v2-clean` has no Mixkit audio blobs anywhere in its git history.
 
 ## Still pending (human)
 
 - Live Forge deploy (`forge login`, `forge register`, `forge deploy`, `forge install`).
 - Clinical sign-off of `rules/match_rules.json`, including whether `priority_by_fda_class` should key on the FDA **device** class (`openfda.device_class`, what the app uses today, where device class I is the lowest-risk class yet gets P1) or on the **recall** classification (Class I = most serious). Agents do not edit the rules file.
-- Mixkit raw files: they are untracked now, but commit `001dff5` still contains them. Before pushing, either accept that risk or rewrite the branch history to drop them (agents do not rewrite history).
 - **Flip the repo public before the YouTube/Devpost upload**: the end card shows `github.com/DrAhmed7887/hack-codegeist`, which returns 404 while the repo is private.
 - Review and YouTube upload of this film.
 
