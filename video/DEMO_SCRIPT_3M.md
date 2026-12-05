@@ -1,5 +1,7 @@
 # RecallRouter: 3:00 Demo Script (Codegeist 2026, Devpost limit 5:00)
 
+> **Status:** the film is now built with the Remotion pipeline in `video/remotion/` (see `video/BUILD_NOTES.md` for the scene table, audio and verification). It follows this structure but uses only offline `web/demo.html` captures, captioned as an offline demo, because the Jira/Rovo shots need the human-run Forge deploy. The blind holdout it cites is the 15-record synthetic, untuned set in `eval/blind_holdout.json`.
+
 Target runtime **3:00 (180 s)**. Public YouTube. No PHI, no copyrighted music, no third-party trademarks beyond the Atlassian/Jira/Rovo product names the app integrates with.
 
 ## Tooling (from `zayed-profile/resources.md`, verified 2026-11-25)
