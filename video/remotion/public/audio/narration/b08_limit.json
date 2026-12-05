@@ -1,0 +1,225 @@
+{
+ "id": "b08_limit",
+ "tts": "And here is what it misses. Labels it had never seen. Device Identifier, D-I, and Cat number, returned none. The holdout and the five-hundred-asset fleet are synthetic, the rules await clinical sign-off, and it runs offline until the live Atlassian Cloud deploy.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "And",
+   "s": 0.0,
+   "e": 0.186
+  },
+  {
+   "w": "here",
+   "s": 0.279,
+   "e": 0.453
+  },
+  {
+   "w": "is",
+   "s": 0.488,
+   "e": 0.557
+  },
+  {
+   "w": "what",
+   "s": 0.592,
+   "e": 0.708
+  },
+  {
+   "w": "it",
+   "s": 0.743,
+   "e": 0.789
+  },
+  {
+   "w": "misses.",
+   "s": 0.824,
+   "e": 1.37
+  },
+  {
+   "w": "Labels",
+   "s": 1.881,
+   "e": 2.264
+  },
+  {
+   "w": "it",
+   "s": 2.322,
+   "e": 2.392
+  },
+  {
+   "w": "had",
+   "s": 2.426,
+   "e": 2.508
+  },
+  {
+   "w": "never",
+   "s": 2.554,
+   "e": 2.752
+  },
+  {
+   "w": "seen.",
+   "s": 2.81,
+   "e": 3.286
+  },
+  {
+   "w": "Device",
+   "s": 3.669,
+   "e": 4.052
+  },
+  {
+   "w": "Identifier,",
+   "s": 4.098,
+   "e": 4.795
+  },
+  {
+   "w": "D-I,",
+   "s": 4.841,
+   "e": 5.48
+  },
+  {
+   "w": "and",
+   "s": 5.515,
+   "e": 5.619
+  },
+  {
+   "w": "Cat",
+   "s": 5.7,
+   "e": 5.956
+  },
+  {
+   "w": "number,",
+   "s": 6.014,
+   "e": 6.374
+  },
+  {
+   "w": "returned",
+   "s": 6.455,
+   "e": 6.908
+  },
+  {
+   "w": "none.",
+   "s": 6.966,
+   "e": 7.465
+  },
+  {
+   "w": "The",
+   "s": 8.069,
+   "e": 8.185
+  },
+  {
+   "w": "holdout",
+   "s": 8.243,
+   "e": 8.626
+  },
+  {
+   "w": "and",
+   "s": 8.684,
+   "e": 8.777
+  },
+  {
+   "w": "the",
+   "s": 8.812,
+   "e": 8.882
+  },
+  {
+   "w": "five-hundred-asset",
+   "s": 8.916,
+   "e": 9.764
+  },
+  {
+   "w": "fleet",
+   "s": 9.834,
+   "e": 10.077
+  },
+  {
+   "w": "are",
+   "s": 10.112,
+   "e": 10.217
+  },
+  {
+   "w": "synthetic,",
+   "s": 10.252,
+   "e": 10.96
+  },
+  {
+   "w": "the",
+   "s": 11.204,
+   "e": 11.296
+  },
+  {
+   "w": "rules",
+   "s": 11.355,
+   "e": 11.645
+  },
+  {
+   "w": "await",
+   "s": 11.691,
+   "e": 11.947
+  },
+  {
+   "w": "clinical",
+   "s": 11.993,
+   "e": 12.353
+  },
+  {
+   "w": "sign-off,",
+   "s": 12.411,
+   "e": 13.061
+  },
+  {
+   "w": "and",
+   "s": 13.27,
+   "e": 13.421
+  },
+  {
+   "w": "it",
+   "s": 13.479,
+   "e": 13.526
+  },
+  {
+   "w": "runs",
+   "s": 13.56,
+   "e": 13.781
+  },
+  {
+   "w": "offline",
+   "s": 13.839,
+   "e": 14.373
+  },
+  {
+   "w": "until",
+   "s": 14.443,
+   "e": 14.721
+  },
+  {
+   "w": "the",
+   "s": 14.768,
+   "e": 14.838
+  },
+  {
+   "w": "live",
+   "s": 14.896,
+   "e": 15.209
+  },
+  {
+   "w": "Atlassian",
+   "s": 15.244,
+   "e": 15.79
+  },
+  {
+   "w": "Cloud",
+   "s": 15.859,
+   "e": 16.149
+  },
+  {
+   "w": "deploy.",
+   "s": 16.196,
+   "e": 16.951
+  }
+ ]
+}

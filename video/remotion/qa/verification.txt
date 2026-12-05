@@ -1,0 +1,48 @@
+# Technical verification of video/RecallRouter_Demo.mp4 (2026-12-05T22:52Z, v3: device-class wording, scoped proof chips)
+
+$ ffprobe -v error -show_entries stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,sample_rate,channels,bit_rate -show_entries format=duration,size -of default=nw=1 video/RecallRouter_Demo.mp4
+codec_name=h264
+profile=High
+width=1920
+height=1080
+pix_fmt=yuv420p
+r_frame_rate=30/1
+bit_rate=728957
+codec_name=aac
+profile=LC
+sample_rate=48000
+channels=2
+r_frame_rate=0/0
+bit_rate=190301
+duration=172.000000
+size=19943919
+
+$ ffmpeg -i video/RecallRouter_Demo.mp4 -vf blackdetect=d=0.1:pix_th=0.10 -an -f null - 2>&1 | grep -c black_start
+0
+
+$ ffmpeg -i video/RecallRouter_Demo.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=summary -f null - 2>&1 | grep -A11 "Input Integrated"
+Input Integrated:    -16.0 LUFS
+Input True Peak:      -1.5 dBTP
+Input LRA:             3.7 LU
+Input Threshold:     -26.9 LUFS
+
+Output Integrated:   -16.0 LUFS
+Output True Peak:     -1.5 dBTP
+Output LRA:            3.4 LU
+Output Threshold:    -26.9 LUFS
+
+Normalization Type:   Dynamic
+Target Offset:        +0.0 LU
+
+$ shasum -a 256 video/RecallRouter_Demo.mp4
+13fc080f2b8f8f6d355933e984ae81f2046722e31d3bcbbd18086b732fe41eb7  video/RecallRouter_Demo.mp4
+
+# no-BGM version (same timeline, same mastering): video/remotion/out/RecallRouter_Demo_noBGM.mp4
+duration=172.000000
+Input Integrated:    -16.0 LUFS
+Input True Peak:      -1.5 dBTP
+blackdetect count: 0
+
+# music bed alone (BGM raw minus no-BGM raw, ebur128): -44.5 LUFS integrated vs -22.9 LUFS voice+SFX mix, about 21.6 LU under (gain 0.022 under voice; 0.05 on title cards and the end-card tail)
+
+# previous film (v2, 169.2 s, sha256 2147c45ebc04f6bba085d7515080bf33fe3bfd620a6b25c8cc9df119aaac7723) archived as video/archive/RecallRouter_Demo_v2_recall_class_label.mp4

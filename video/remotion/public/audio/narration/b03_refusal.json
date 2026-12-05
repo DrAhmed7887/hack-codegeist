@@ -1,0 +1,320 @@
+{
+ "id": "b03_refusal",
+ "tts": "So start with what it refuses to do. Escalate a draft with no approver: blocked. Approver required. No Jira call was made, and the attempt is logged. Now, a weak product-code match that nobody verified by hand: blocked again. Manual identity verification required. Across two hundred and sixteen offline drafts, from two hundred real recalls, zero Jira issues were created automatically.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "So",
+   "s": 0.0,
+   "e": 0.197
+  },
+  {
+   "w": "start",
+   "s": 0.313,
+   "e": 0.673
+  },
+  {
+   "w": "with",
+   "s": 0.731,
+   "e": 0.882
+  },
+  {
+   "w": "what",
+   "s": 0.917,
+   "e": 1.045
+  },
+  {
+   "w": "it",
+   "s": 1.08,
+   "e": 1.138
+  },
+  {
+   "w": "refuses",
+   "s": 1.184,
+   "e": 1.753
+  },
+  {
+   "w": "to",
+   "s": 1.823,
+   "e": 1.904
+  },
+  {
+   "w": "do.",
+   "s": 1.985,
+   "e": 2.334
+  },
+  {
+   "w": "Escalate",
+   "s": 2.717,
+   "e": 3.274
+  },
+  {
+   "w": "a",
+   "s": 3.297,
+   "e": 3.32
+  },
+  {
+   "w": "draft",
+   "s": 3.367,
+   "e": 3.657
+  },
+  {
+   "w": "with",
+   "s": 3.692,
+   "e": 3.82
+  },
+  {
+   "w": "no",
+   "s": 3.901,
+   "e": 4.04
+  },
+  {
+   "w": "approver:",
+   "s": 4.11,
+   "e": 4.667
+  },
+  {
+   "w": "blocked.",
+   "s": 4.841,
+   "e": 5.399
+  },
+  {
+   "w": "Approver",
+   "s": 5.608,
+   "e": 6.142
+  },
+  {
+   "w": "required.",
+   "s": 6.211,
+   "e": 6.85
+  },
+  {
+   "w": "No",
+   "s": 7.291,
+   "e": 7.477
+  },
+  {
+   "w": "Jira",
+   "s": 7.57,
+   "e": 7.825
+  },
+  {
+   "w": "call",
+   "s": 7.872,
+   "e": 8.057
+  },
+  {
+   "w": "was",
+   "s": 8.115,
+   "e": 8.231
+  },
+  {
+   "w": "made,",
+   "s": 8.29,
+   "e": 8.707
+  },
+  {
+   "w": "and",
+   "s": 8.916,
+   "e": 9.149
+  },
+  {
+   "w": "the",
+   "s": 9.195,
+   "e": 9.265
+  },
+  {
+   "w": "attempt",
+   "s": 9.311,
+   "e": 9.636
+  },
+  {
+   "w": "is",
+   "s": 9.683,
+   "e": 9.752
+  },
+  {
+   "w": "logged.",
+   "s": 9.834,
+   "e": 10.286
+  },
+  {
+   "w": "Now,",
+   "s": 10.67,
+   "e": 11.006
+  },
+  {
+   "w": "a",
+   "s": 11.029,
+   "e": 11.099
+  },
+  {
+   "w": "weak",
+   "s": 11.192,
+   "e": 11.378
+  },
+  {
+   "w": "product-code",
+   "s": 11.436,
+   "e": 12.051
+  },
+  {
+   "w": "match",
+   "s": 12.098,
+   "e": 12.365
+  },
+  {
+   "w": "that",
+   "s": 12.411,
+   "e": 12.585
+  },
+  {
+   "w": "nobody",
+   "s": 12.666,
+   "e": 12.98
+  },
+  {
+   "w": "verified",
+   "s": 13.026,
+   "e": 13.456
+  },
+  {
+   "w": "by",
+   "s": 13.491,
+   "e": 13.607
+  },
+  {
+   "w": "hand:",
+   "s": 13.677,
+   "e": 14.048
+  },
+  {
+   "w": "blocked",
+   "s": 14.164,
+   "e": 14.512
+  },
+  {
+   "w": "again.",
+   "s": 14.547,
+   "e": 15.012
+  },
+  {
+   "w": "Manual",
+   "s": 15.523,
+   "e": 15.906
+  },
+  {
+   "w": "identity",
+   "s": 15.964,
+   "e": 16.405
+  },
+  {
+   "w": "verification",
+   "s": 16.463,
+   "e": 17.09
+  },
+  {
+   "w": "required.",
+   "s": 17.148,
+   "e": 17.764
+  },
+  {
+   "w": "Across",
+   "s": 18.576,
+   "e": 18.983
+  },
+  {
+   "w": "two",
+   "s": 19.018,
+   "e": 19.157
+  },
+  {
+   "w": "hundred",
+   "s": 19.203,
+   "e": 19.424
+  },
+  {
+   "w": "and",
+   "s": 19.447,
+   "e": 19.517
+  },
+  {
+   "w": "sixteen",
+   "s": 19.575,
+   "e": 20.016
+  },
+  {
+   "w": "offline",
+   "s": 20.086,
+   "e": 20.48
+  },
+  {
+   "w": "drafts,",
+   "s": 20.515,
+   "e": 21.014
+  },
+  {
+   "w": "from",
+   "s": 21.061,
+   "e": 21.247
+  },
+  {
+   "w": "two",
+   "s": 21.305,
+   "e": 21.456
+  },
+  {
+   "w": "hundred",
+   "s": 21.502,
+   "e": 21.746
+  },
+  {
+   "w": "real",
+   "s": 21.816,
+   "e": 22.036
+  },
+  {
+   "w": "recalls,",
+   "s": 22.129,
+   "e": 22.837
+  },
+  {
+   "w": "zero",
+   "s": 23.162,
+   "e": 23.511
+  },
+  {
+   "w": "Jira",
+   "s": 23.603,
+   "e": 23.894
+  },
+  {
+   "w": "issues",
+   "s": 23.952,
+   "e": 24.335
+  },
+  {
+   "w": "were",
+   "s": 24.381,
+   "e": 24.521
+  },
+  {
+   "w": "created",
+   "s": 24.567,
+   "e": 24.962
+  },
+  {
+   "w": "automatically.",
+   "s": 25.02,
+   "e": 26.007
+  }
+ ]
+}

@@ -3,3 +3,36 @@ node_modules/
 .venv/
 __pycache__/
 .env*
+
+# demo video build outputs
+video/remotion/node_modules/
+video/remotion/out/
+video/archive/
+video/*.mp4
+# narration master is committed as lossless FLAC (identical PCM); the WAV is rebuilt by build_audio.py
+video/remotion/public/audio/narration/narration_master.wav
+# capture.mjs writes every texture; only the ones the composition reads are committed
+video/remotion/public/textures/*
+!video/remotion/public/textures/approve_typed.png
+!video/remotion/public/textures/ci_Z-0135-2026.png
+!video/remotion/public/textures/detail_rovo.png
+!video/remotion/public/textures/full_queue.png
+!video/remotion/public/textures/hero.png
+!video/remotion/public/textures/jira_adf.png
+!video/remotion/public/textures/jira_top.png
+!video/remotion/public/textures/sec1_top.png
+!video/remotion/public/textures/sec2_*.png
+!video/remotion/public/textures/sec3_b0.png
+!video/remotion/public/textures/sec3_b1.png
+!video/remotion/public/textures/sec3_b2.png
+# also read by the Devpost still compositions (src/stills/Stills.tsx)
+!video/remotion/public/textures/blocked1.png
+!video/remotion/public/textures/blocked2.png
+!video/remotion/public/textures/audit_b2.png
+!video/remotion/public/textures/queue.png
+!video/remotion/public/textures/rovo.png
+!video/remotion/public/textures/out_Z-2698-2026.png
+# Mixkit music + SFX: licensed for use in the rendered film, not for raw redistribution;
+# fetched with sha256 check by video/remotion/scripts/fetch_audio.py
+video/remotion/public/audio/bgm-cat-walk.mp3
+video/remotion/public/audio/sfx/
