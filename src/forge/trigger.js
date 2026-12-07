@@ -12,26 +12,40 @@ import { buildEnforcementUrl, joinRecallClassification } from "../classification
 export const OPENFDA_URL = "https://api.fda.gov/device/recall.json";
 
 /** Build the openFDA query URL for recalls posted since a date (YYYY-MM-DD). */
-export function buildOpenFdaUrl(sinceDate, { limit = 100, base = OPENFDA_URL } = {}) {
+export function buildOpenFdaUrl(sinceDate, { limit = 100, skip = 0, base = OPENFDA_URL } = {}) {
   const to = new Date().toISOString().slice(0, 10);
-  return `${base}?search=event_date_posted:[${sinceDate}+TO+${to}]&limit=${limit}`;
+  const page = skip > 0 ? `&skip=${skip}` : "";
+  // Oldest first, so a poll capped at maxPages can resume from the last date it saw.
+  return `${base}?search=event_date_posted:[${sinceDate}+TO+${to}]&sort=event_date_posted:asc&limit=${limit}${page}`;
 }
 
 /**
  * Live openFDA fetcher. `fetchImpl` is injectable; default is Forge's egress-aware fetch.
+ * Pages through every result in the window (openFDA caps one response at
+ * `limit`), up to maxPages so one poll stays inside the Forge time limit.
+ * When the cap cuts the window short, the returned array carries
+ * `truncated: true` and runScheduledPoll resumes from the last date fetched.
  * Recall records carry no classification, so a second lookup against
  * /device/enforcement.json (by recall number) joins the FDA recall class on.
  * If that lookup fails the recalls are returned unclassified, which the matcher
  * turns into priority "review_needed" (never a low tier).
  */
-export function createOpenFdaFetcher({ fetchImpl, limit = 100 } = {}) {
+export function createOpenFdaFetcher({ fetchImpl, limit = 100, maxPages = 5 } = {}) {
   return async function fetchRecalls({ sinceDate }) {
     const f = fetchImpl ?? (await import("@forge/api")).fetch;
-    const res = await f(buildOpenFdaUrl(sinceDate, { limit }));
-    if (res.status === 404) return []; // openFDA answers 404 when there are no results
-    if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
-    const body = await res.json();
-    const recalls = body.results ?? [];
+    const recalls = [];
+    let truncated = false;
+    for (let page = 0; page < maxPages; page++) {
+      const res = await f(buildOpenFdaUrl(sinceDate, { limit, skip: page * limit }));
+      if (res.status === 404) break; // openFDA answers 404 when there are no (more) results
+      if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
+      const body = await res.json();
+      const results = body.results ?? [];
+      recalls.push(...results);
+      const total = body.meta?.results?.total ?? recalls.length;
+      if (results.length < limit || recalls.length >= total) break;
+      if (page === maxPages - 1) truncated = true;
+    }
     const numbers = [...new Set(recalls.map((r) => r.product_res_number).filter(Boolean))];
     const enforcement = [];
     for (let i = 0; i < numbers.length; i += 100) {
@@ -42,7 +56,9 @@ export function createOpenFdaFetcher({ fetchImpl, limit = 100 } = {}) {
         // leave this batch unclassified: handled as review_needed downstream
       }
     }
-    return joinRecallClassification(recalls, enforcement);
+    const joined = joinRecallClassification(recalls, enforcement);
+    if (truncated) Object.defineProperty(joined, "truncated", { value: true });
+    return joined;
   };
 }
 
@@ -92,9 +108,15 @@ export async function runScheduledPoll({ store, fetchRecalls, seedInventory, now
     (await store.saveDraftIfNew(draft)) ? created++ : duplicates++;
   }
 
+  // A capped poll resumes next time from the newest date it fetched (results
+  // are oldest first; saveDraftIfNew makes the overlap harmless).
+  const lastFetchedDate = recalls.truncated
+    ? recalls.map((r) => r.event_date_posted).filter(Boolean).sort().at(-1)
+    : null;
   const metrics = {
     last_poll_at: startedAt,
-    last_poll_date: startedAt.slice(0, 10),
+    last_poll_date: lastFetchedDate ?? startedAt.slice(0, 10),
+    window_truncated: Boolean(recalls.truncated),
     recalls_fetched: recalls.length,
     recalls_with_match: perRecall.filter((p) => p.hits.length > 0).length,
     drafts_created: created,
