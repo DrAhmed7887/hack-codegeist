@@ -1,6 +1,6 @@
 # RecallRouter
 
-**Buyer & stake:** A **hospital biomedical engineering manager** risks missed Class I/II FDA device recalls—and burns manual search hours per recall—because openFDA embeds UDI-DI, model, and catalog numbers inside unstructured free text (`code_info`) while the hospital fleet sits in a separate asset register.
+**Buyer & stake:** A **hospital biomedical engineering manager** risks missing FDA device recalls that affect equipment on the floor—and burns manual search hours per recall—because openFDA embeds UDI-DI, model, and catalog numbers inside unstructured free text (`code_info`) while the hospital fleet sits in a separate asset register.
 
 RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI Kit 2, Forge KVS, and `rovo:agent`) that polls openFDA device recalls, matches them deterministically against a hospital asset inventory, explains each match via Rovo actions, and enforces a **hard human-in-the-loop approval gate** before creating a Jira work-order ticket.
 
@@ -65,6 +65,7 @@ Forge KVS Draft Queue (src/forge/storage.js) — status: draft_awaiting_approval
 - **Synthetic hospital fleet (no PHI):** `data/inventory.json` is a 500-asset synthetic test fixture derived from openFDA product names; no real hospital or patient data is included.
 - **openFDA disclaimer:** openFDA device recall records are public-domain US government data and must not be relied on to make medical-care decisions; engineers must verify physical labels and manufacturer notices.
 - **Rules pending clinical sign-off:** `rules/match_rules.json` (`status: "pending_signoff"`) contains engineering defaults untouched by agent code until the clinical lead signs off.
+- **Priority keys on device class, not recall class:** `priority_by_fda_class` is applied to `openfda.device_class` (device risk class), not to FDA's recall classification (hazard of the recall), which the `/device/recall` records do not carry. Which one should drive P1/P2/P3 is part of the sign-off.
 - **Dev-set disclosure on `sample30`:** Extraction patterns in `src/extract.js` were tuned on the 30 hand-labelled recalls in `eval/independent_gold.json` (1 known catalog miss remains: `Z-0127-2026` `REF E NRT-05055-I`); matching precision/recall is verified on 35 independent cases.
 - **Forge deployment awaiting HITL login:** `manifest.yml` carries a placeholder `app.id` until `forge login`, `forge register`, and `forge deploy` are executed on an Atlassian Cloud developer site.
 - **Zero Forge LLM calls:** All matching and priority routing are deterministic JS; Rovo uses read-only `action` handlers so no paid Forge LLM quota is consumed.

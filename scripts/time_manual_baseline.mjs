@@ -24,9 +24,9 @@ export const DEFAULT_OUTPUT_PATH = resolve(ROOT, "eval/results/manual_baseline_t
 // three matching tiers (udi_di_exact, catalog_or_model_exact, product_code_and_firm)
 // and each match a single unambiguous asset in data/inventory.json.
 export const DEFAULT_BASELINE_RECALL_IDS = [
-  "Z-0195-2026", // Class II, Baxter Healthcare Corporation, udi_di_exact -> AST-00001
-  "Z-1314-2025", // Class I,  DePuy Mitek, catalog_or_model_exact -> AST-00023
-  "Z-2282-2026", // Class II, Stryker Corporation, product_code_and_firm -> AST-00013
+  "Z-0195-2026", // device class II, Baxter Healthcare Corporation, udi_di_exact -> AST-00001
+  "Z-1314-2025", // device class I,  DePuy Mitek, catalog_or_model_exact -> AST-00023
+  "Z-2282-2026", // device class II, Stryker Corporation, product_code_and_firm -> AST-00013
 ];
 
 const round2 = (n) => Math.round(n * 100) / 100;
