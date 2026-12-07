@@ -7,7 +7,7 @@ import {
   SafetyGateError,
   OPENFDA_DISCLAIMER,
 } from "../src/forge/jira.js";
-import { runScheduledPoll, createFixtureFetcher, buildOpenFdaUrl } from "../src/forge/trigger.js";
+import { runScheduledPoll, createFixtureFetcher, buildOpenFdaUrl, createOpenFdaFetcher } from "../src/forge/trigger.js";
 import { explainRecallMatch, listPendingDrafts, checkAssetRecallStatus } from "../src/forge/rovo.js";
 import { createResolverHandlers } from "../src/forge/resolver.js";
 
@@ -86,10 +86,30 @@ describe("Forge KVS storage abstraction", () => {
 });
 
 describe("scheduledTrigger (runScheduledPoll)", () => {
-  it("builds openFDA query URL cleanly", () => {
+  it("builds openFDA query URLs and pages through every result in the window", async () => {
     const url = buildOpenFdaUrl("2026-11-01", { limit: 50 });
     expect(url).toContain("https://api.fda.gov/device/recall.json?search=event_date_posted:[2026-11-01+TO+");
     expect(url).toContain("limit=50");
+    expect(url).not.toContain("skip=");
+
+    // The live fetcher pages through every result in the window, not just the first `limit`.
+    const total = 7;
+    const all = Array.from({ length: total }, (_, i) => ({ product_res_number: `Z-${i}` }));
+    const urls = [];
+    const fetchImpl = async (url) => {
+      urls.push(url);
+      const skip = Number(/[?&]skip=(\d+)/.exec(url)?.[1] ?? 0);
+      const results = all.slice(skip, skip + 3);
+      if (results.length === 0) return { status: 404, ok: false, json: async () => ({}) };
+      return { status: 200, ok: true, json: async () => ({ meta: { results: { total } }, results }) };
+    };
+    const got = await createOpenFdaFetcher({ fetchImpl, limit: 3 })({ sinceDate: "2026-11-01" });
+    expect(got.map((r) => r.product_res_number)).toEqual(all.map((r) => r.product_res_number));
+    expect(urls).toHaveLength(3);
+    expect(urls[1]).toContain("skip=3");
+
+    const capped = await createOpenFdaFetcher({ fetchImpl, limit: 3, maxPages: 2 })({ sinceDate: "2026-11-01" });
+    expect(capped).toHaveLength(6);
   });
 
   it("seeds inventory, matches recalls into drafts, deduplicates repeat polls, and creates zero Jira issues", async () => {

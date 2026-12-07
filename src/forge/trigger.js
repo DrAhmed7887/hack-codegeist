@@ -11,20 +11,30 @@ import { draftId } from "./storage.js";
 export const OPENFDA_URL = "https://api.fda.gov/device/recall.json";
 
 /** Build the openFDA query URL for recalls posted since a date (YYYY-MM-DD). */
-export function buildOpenFdaUrl(sinceDate, { limit = 100, base = OPENFDA_URL } = {}) {
+export function buildOpenFdaUrl(sinceDate, { limit = 100, skip = 0, base = OPENFDA_URL } = {}) {
   const to = new Date().toISOString().slice(0, 10);
-  return `${base}?search=event_date_posted:[${sinceDate}+TO+${to}]&limit=${limit}`;
+  const page = skip > 0 ? `&skip=${skip}` : "";
+  return `${base}?search=event_date_posted:[${sinceDate}+TO+${to}]&limit=${limit}${page}`;
 }
 
 /** Live openFDA fetcher. `fetchImpl` is injectable; default is Forge's egress-aware fetch. */
-export function createOpenFdaFetcher({ fetchImpl, limit = 100 } = {}) {
+// Pages through every result in the window (openFDA caps one response at
+// `limit`), up to maxPages so one poll stays inside the Forge time limit.
+export function createOpenFdaFetcher({ fetchImpl, limit = 100, maxPages = 5 } = {}) {
   return async function fetchRecalls({ sinceDate }) {
     const f = fetchImpl ?? (await import("@forge/api")).fetch;
-    const res = await f(buildOpenFdaUrl(sinceDate, { limit }));
-    if (res.status === 404) return []; // openFDA answers 404 when there are no results
-    if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
-    const body = await res.json();
-    return body.results ?? [];
+    const all = [];
+    for (let page = 0; page < maxPages; page++) {
+      const res = await f(buildOpenFdaUrl(sinceDate, { limit, skip: page * limit }));
+      if (res.status === 404) break; // openFDA answers 404 when there are no (more) results
+      if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
+      const body = await res.json();
+      const results = body.results ?? [];
+      all.push(...results);
+      const total = body.meta?.results?.total ?? all.length;
+      if (results.length < limit || all.length >= total) break;
+    }
+    return all;
   };
 }
 
