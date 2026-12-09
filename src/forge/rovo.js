@@ -9,7 +9,8 @@ import { draftId } from "./storage.js";
 import { OPENFDA_DISCLAIMER } from "./jira.js";
 
 const KEY_ORDER = matchRules.match_keys_in_order;
-const PRIORITY_RANK = { "P1-same-day": 1, "P2-7-days": 2, "P3-30-days": 3 };
+// review_needed (recall class unknown) sorts with P1: it must never sink below classified recalls.
+const PRIORITY_RANK = { review_needed: 1, "P1-same-day": 1, "P2-7-days": 2, "P3-30-days": 3 };
 const CLASS_LABEL = { "1": "Class I", "2": "Class II", "3": "Class III" };
 
 const KEY_WHY = {
@@ -33,7 +34,7 @@ export function checklistFor(draft) {
 }
 
 export function explainDraft(draft) {
-  const label = draft.recall.device_class;
+  const label = draft.recall.recall_class ?? null;
   return {
     found: true,
     draft_id: draft.id,
@@ -45,8 +46,9 @@ export function explainDraft(draft) {
     why: KEY_WHY[draft.key],
     matched_on: draft.matched_on ?? [],
     extracted_identifiers: draft.extracted ?? {},
-    fda_class: label,
-    priority_rule: { priority: draft.priority, rule: label ? `${label} -> ${matchRules.priority_by_fda_class[label]}` : "device class unknown: no priority rule applies", from: "rules/match_rules.json#priority_by_fda_class" },
+    fda_recall_class: label,
+    device_class_info: draft.recall.device_class ?? null,
+    priority_rule: { priority: draft.priority, rule: label ? `FDA recall ${label} -> ${matchRules.priority_by_recall_class[label]}` : "FDA recall classification unavailable: review_needed (a person must confirm the class on FDA before setting urgency)", from: "rules/match_rules.json#priority_by_recall_class" },
     manual_identity_review_required: draft.review_needed === true,
     human_hold: matchRules.human_hold,
     rules_status: matchRules.status,

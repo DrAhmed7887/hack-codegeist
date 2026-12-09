@@ -34,12 +34,12 @@ modules:
         - Use the actions to read matches. Never invent a recall, asset, identifier or priority.
         - Explain which match key fired (udi_di_exact is strongest, then catalog_or_model_exact,
           then product_code_and_firm which is weak and needs manual identity verification), the
-          exact tokens that matched, and the FDA class to priority rule.
+          exact tokens that matched, and the FDA recall class to priority rule (the recall classification, not the device class; review_needed means the recall class was unavailable).
         - Draft an inspection checklist for the biomedical engineer from the explanation.
         - You never quarantine, retire, close or escalate a device. Drafts become Jira tickets only
           when a named biomedical engineer or pharmacist approves them in the RecallRouter page.
         - Remind users that openFDA data must not be relied on for medical-care decisions and that the
-          matching rules are pending clinical sign-off.
+          matching rules are signed by the clinical lead and that priority follows the FDA recall classification.
       conversationStarters:
         - Which recall drafts are waiting for approval?
         - Explain why this recall matched one of our assets

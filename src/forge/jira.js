@@ -17,7 +17,8 @@ export const OPENFDA_DISCLAIMER =
   "Source: openFDA device recall data. Do not rely on openFDA to make decisions regarding medical care. " +
   "Match results are a work-order draft for a biomedical engineer to verify against the physical device and the manufacturer's notice.";
 
-const JIRA_PRIORITY = { "P1-same-day": "Highest", "P2-7-days": "High", "P3-30-days": "Medium" };
+// review_needed (recall class unknown) maps to Highest: unknown urgency is never downgraded.
+const JIRA_PRIORITY = { review_needed: "Highest", "P1-same-day": "Highest", "P2-7-days": "High", "P3-30-days": "Medium" };
 
 // --- ADF helpers --------------------------------------------------------------
 const text = (t, marks) => ({ type: "text", text: String(t), ...(marks ? { marks } : {}) });
@@ -30,7 +31,7 @@ const bullets = (items) => ({
 const idList = (arr) => (arr?.length ? arr.slice(0, 12).join(", ") + (arr.length > 12 ? ` (+${arr.length - 12} more)` : "") : "none");
 
 export function buildJiraPayload(draft, { approverName, projectKey, issueType = "Task", approvedAt }) {
-  const priority = draft.priority ?? "P3-30-days";
+  const priority = draft.priority ?? "review_needed";
   const labels = ["recall-router", "fda-recall", priority, draft.key];
   const ex = draft.extracted ?? {};
   const description = {
@@ -42,7 +43,7 @@ export function buildJiraPayload(draft, { approverName, projectKey, issueType = 
       bullets([
         `Recall ID: ${draft.recall.product_res_number}`,
         `Recalling firm: ${draft.recall.recalling_firm}`,
-        `Device class: ${draft.recall.device_class ?? "unknown"}  |  Priority rule: ${priority}`,
+        `FDA recall class: ${draft.recall.recall_class ?? "unavailable (review needed)"}  |  Priority rule: ${priority}  |  Device class (info only): ${draft.recall.device_class ?? "unknown"}`,
         `Product code: ${draft.recall.product_code}`,
         `Reason for recall: ${draft.recall.reason_for_recall ?? "not stated"}`,
       ]),
@@ -65,7 +66,7 @@ export function buildJiraPayload(draft, { approverName, projectKey, issueType = 
       project: { key: projectKey },
       issuetype: { name: issueType },
       summary: `[${priority}] FDA recall ${draft.recall.product_res_number}: ${draft.asset.device_name} ${draft.asset.asset_id} (${draft.recall.recalling_firm})`.slice(0, 250),
-      priority: { name: JIRA_PRIORITY[priority] ?? "Medium" },
+      priority: { name: JIRA_PRIORITY[priority] ?? "Highest" },
       labels,
       description,
     },

@@ -10,7 +10,7 @@
       "legacy_planted": "data/planted.json",
       "baseline_v0": "eval/results/match_v0.json (committed, not rewritten)"
     },
-    "match_rules_status": "pending_signoff (rules/match_rules.json)"
+    "match_rules_status": "signed 2026-12-09 (rules/match_rules.json: priority by FDA recall class)"
   },
   "extraction_sample30": {
     "total": 30,
@@ -131,8 +131,8 @@
   },
   "safety": {
     "poll_1": {
-      "last_poll_at": "2026-12-01T04:06:17.670Z",
-      "last_poll_date": "2026-12-01",
+      "last_poll_at": "2026-12-09T13:11:23.307Z",
+      "last_poll_date": "2026-12-09",
       "recalls_fetched": 200,
       "recalls_with_match": 63,
       "drafts_created": 216,

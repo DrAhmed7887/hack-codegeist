@@ -1,10 +1,12 @@
 {
-  "status": "pending_signoff",
-  "signed_by": null,
-  "note": "Matching and priority rules for routing FDA device recalls to a hospital asset inventory. Engineering defaults until the clinical lead signs.",
+  "status": "signed",
+  "signed_by": "Dr Ahmed Zayed (clinical lead)",
+  "signed_on": "2026-12-09",
+  "decision": "Priority follows the FDA recall classification (21 CFR 7.3(m)), taken from the openFDA enforcement record, not the device risk class (openfda.device_class). If the recall classification is missing, the draft is marked review_needed and is never given a lower tier.",
+  "note": "Matching and priority rules for routing FDA device recalls to a hospital asset inventory.",
   "match_keys_in_order": ["udi_di_exact", "catalog_or_model_exact", "product_code_and_firm"],
   "udi_di_regex": "\\b\\(?01\\)?\\s?(\\d{14})\\b|UDI[- /]?DI[^0-9A-Z]{0,6}([0-9A-Z]{8,14})",
-  "priority_by_fda_class": {"Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days"},
+  "priority_by_recall_class": {"Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days"},
   "product_code_only_match": "review_needed (never auto-route)",
   "human_hold": "Work orders are drafts until a named biomed engineer approves."
 }

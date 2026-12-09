@@ -8,16 +8,19 @@ import { transformSync } from "esbuild";
 const ROOT = resolve(import.meta.dirname, "..");
 
 describe("Repo integrity, Forge manifest, and offline safety checks", () => {
-  it("keeps rules/match_rules.json untouched (pending_signoff clinical rules)", () => {
+  it("keeps rules/match_rules.json as signed by the clinical lead (priority follows recall class)", () => {
     const rules = JSON.parse(readFileSync(resolve(ROOT, "rules/match_rules.json"), "utf8"));
-    expect(rules.status).toBe("pending_signoff");
-    expect(rules.signed_by).toBeNull();
+    expect(rules.status).toBe("signed");
+    expect(rules.signed_by).toBe("Dr Ahmed Zayed (clinical lead)");
+    expect(rules.signed_on).toBe("2026-12-09");
+    expect(rules.decision).toContain("21 CFR 7.3(m)");
+    expect(rules.priority_by_fda_class).toBeUndefined();
     expect(rules.match_keys_in_order).toEqual([
       "udi_di_exact",
       "catalog_or_model_exact",
       "product_code_and_firm",
     ]);
-    expect(rules.priority_by_fda_class).toEqual({
+    expect(rules.priority_by_recall_class).toEqual({
       "Class I": "P1-same-day",
       "Class II": "P2-7-days",
       "Class III": "P3-30-days",

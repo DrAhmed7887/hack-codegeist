@@ -261,7 +261,7 @@ export async function runHoldoutEvaluation({
       network_calls: 0,
       holdout_source: "eval/blind_holdout.json",
       blind_protocol: holdout.meta?.blind_protocol ?? "Never tuned on holdout records.",
-      match_rules_status: "pending_signoff (rules/match_rules.json untouched)",
+      match_rules_status: "signed 2026-12-09 (rules/match_rules.json: priority by FDA recall class)",
     },
     integrity,
     extraction_blind_holdout: extraction,

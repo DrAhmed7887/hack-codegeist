@@ -159,36 +159,51 @@ describe("buildWorkOrderDraft — product_code-only must never auto-route", () =
   });
 });
 
-describe("priority_by_fda_class mapping", () => {
+describe("priority_by_recall_class mapping (FDA RECALL class, not device class)", () => {
+  const asset = makeAsset({ asset_id: "AST-A", udi_di: "00885914035504" });
+  const draftFor = (overrides) =>
+    buildWorkOrderDraft(makeRecall({ code_info: "UDI-DI: 00885914035504", ...overrides }), asset, "udi_di_exact");
+
   it.each([
-    ["1", "P1-same-day"],
-    ["2", "P2-7-days"],
-    ["3", "P3-30-days"],
-  ])("maps openFDA device_class %s to %s", (deviceClass, expectedPriority) => {
-    const recall = makeRecall({ openfda: { device_class: [deviceClass] }, code_info: "UDI-DI: 00885914035504" });
-    const asset = makeAsset({ asset_id: "AST-A", udi_di: "00885914035504" });
-
-    const draft = buildWorkOrderDraft(recall, asset, "udi_di_exact");
-
+    ["Class I", "P1-same-day"],
+    ["Class II", "P2-7-days"],
+    ["Class III", "P3-30-days"],
+  ])("maps recall classification %s to %s", (cls, expectedPriority) => {
+    const draft = draftFor({ recall_classification: cls });
     expect(draft.priority).toBe(expectedPriority);
+    expect(draft.classification_review_needed).toBe(false);
+    expect(draft.recall.recall_class).toBe(cls);
   });
 
-  it("returns null priority for an unclassified/unknown device_class", () => {
-    const recall = makeRecall({ openfda: { device_class: ["U"] } });
-    const asset = makeAsset({ asset_id: "AST-A" });
-
-    const draft = buildWorkOrderDraft(recall, asset, "udi_di_exact");
-
-    expect(draft.priority).toBeNull();
+  it("a Class I recall of a device-class-3 device (pacemaker-like) is P1-same-day", () => {
+    const draft = draftFor({ recall_classification: "Class I", openfda: { device_class: ["3"], device_name: "Pacemaker, implantable (synthetic)" } });
+    expect(draft.priority).toBe("P1-same-day");
+    expect(draft.recall.device_class).toBe("Class III"); // informational only
   });
 
-  it("returns null priority when openfda.device_class is missing entirely", () => {
-    const recall = makeRecall({ openfda: {} });
-    const asset = makeAsset({ asset_id: "AST-A" });
+  it("a Class III recall of a device-class-1 device is P3-30-days (device class never raises or lowers it)", () => {
+    const draft = draftFor({ recall_classification: "Class III", openfda: { device_class: ["1"] } });
+    expect(draft.priority).toBe("P3-30-days");
+  });
 
-    const draft = buildWorkOrderDraft(recall, asset, "udi_di_exact");
+  it.each([
+    ["missing", {}],
+    ["null", { recall_classification: null }],
+    ["empty string", { recall_classification: "" }],
+    ["unrecognised value", { recall_classification: "Not Yet Classified" }],
+  ])("%s recall classification -> review_needed, never P3, whatever the device class", (_label, extra) => {
+    for (const dc of ["1", "2", "3", "U"]) {
+      const draft = draftFor({ ...extra, openfda: { device_class: [dc] } });
+      expect(draft.priority).toBe("review_needed");
+      expect(draft.priority).not.toBe("P3-30-days");
+      expect(draft.classification_review_needed).toBe(true);
+      expect(draft.status).toBe("draft_awaiting_approval");
+    }
+  });
 
-    expect(draft.priority).toBeNull();
+  it("missing openfda block entirely is still review_needed", () => {
+    const draft = draftFor({ recall_classification: undefined, openfda: {} });
+    expect(draft.priority).toBe("review_needed");
   });
 });
 

@@ -26,11 +26,12 @@ await build({
   logLevel: "warning",
 });
 
-const [evalV1, recallsFile, sample30, inventoryFile] = await Promise.all([
+const [evalV1, recallsFile, sample30, inventoryFile, classFile] = await Promise.all([
   load("../eval/results/eval_v1.json"),
   load("../data/recalls_200.json"),
   load("../research/sample30_seed42.json"),
   load("../data/inventory.json"),
+  load("../data/recall_classifications.json"), // FDA recall class from openFDA enforcement (scripts/fetch_classifications.mjs)
 ]);
 
 const slim = (r, source) => ({
@@ -40,6 +41,7 @@ const slim = (r, source) => ({
   product_description: r.product_description ?? "",
   code_info: r.code_info ?? "",
   reason_for_recall: r.reason_for_recall ?? null,
+  recall_classification: classFile.classifications[r.product_res_number] ?? null,
   openfda: { device_class: r.openfda?.device_class ?? null, device_name: r.openfda?.device_name ?? null },
   source,
 });

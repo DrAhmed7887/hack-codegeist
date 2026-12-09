@@ -19,8 +19,8 @@ jobs:
         run: node eval/run_holdout.mjs
       - name: Rebuild logged-out judge demo
         run: npm run build:demo
-      - name: Clinical rules file must stay pending_signoff and unmodified
+      - name: Clinical rules file must stay signed and keyed by recall class
         run: |
-          node -e 'const r=JSON.parse(require("fs").readFileSync("rules/match_rules.json","utf8"));if(r.status!=="pending_signoff"||r.signed_by!==null){console.error("rules/match_rules.json changed");process.exit(1)}'
+          node -e 'const r=JSON.parse(require("fs").readFileSync("rules/match_rules.json","utf8"));if(r.status!=="signed"||!r.signed_by||!r.priority_by_recall_class||r.priority_by_fda_class){console.error("rules/match_rules.json is not the signed recall-class rule set");process.exit(1)}'
           git diff --exit-code -- rules/match_rules.json
       - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo -v --redact

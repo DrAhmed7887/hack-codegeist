@@ -7,6 +7,7 @@
 
 import { matchRecallsToInventory, describeMatch } from "../match.js";
 import { draftId } from "./storage.js";
+import { buildEnforcementUrl, joinRecallClassification } from "../classification.js";
 
 export const OPENFDA_URL = "https://api.fda.gov/device/recall.json";
 
@@ -16,7 +17,13 @@ export function buildOpenFdaUrl(sinceDate, { limit = 100, base = OPENFDA_URL } =
   return `${base}?search=event_date_posted:[${sinceDate}+TO+${to}]&limit=${limit}`;
 }
 
-/** Live openFDA fetcher. `fetchImpl` is injectable; default is Forge's egress-aware fetch. */
+/**
+ * Live openFDA fetcher. `fetchImpl` is injectable; default is Forge's egress-aware fetch.
+ * Recall records carry no classification, so a second lookup against
+ * /device/enforcement.json (by recall number) joins the FDA recall class on.
+ * If that lookup fails the recalls are returned unclassified, which the matcher
+ * turns into priority "review_needed" (never a low tier).
+ */
 export function createOpenFdaFetcher({ fetchImpl, limit = 100 } = {}) {
   return async function fetchRecalls({ sinceDate }) {
     const f = fetchImpl ?? (await import("@forge/api")).fetch;
@@ -24,7 +31,18 @@ export function createOpenFdaFetcher({ fetchImpl, limit = 100 } = {}) {
     if (res.status === 404) return []; // openFDA answers 404 when there are no results
     if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
     const body = await res.json();
-    return body.results ?? [];
+    const recalls = body.results ?? [];
+    const numbers = [...new Set(recalls.map((r) => r.product_res_number).filter(Boolean))];
+    const enforcement = [];
+    for (let i = 0; i < numbers.length; i += 100) {
+      try {
+        const er = await f(buildEnforcementUrl(numbers.slice(i, i + 100)));
+        if (er.ok) enforcement.push(...((await er.json()).results ?? []));
+      } catch {
+        // leave this batch unclassified: handled as review_needed downstream
+      }
+    }
+    return joinRecallClassification(recalls, enforcement);
   };
 }
 

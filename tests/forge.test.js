@@ -49,6 +49,7 @@ function sampleRecalls() {
       code_info: "UDI-DI: (01) 00885914035504; Model Number: PUMP-900",
       product_description: "Infusion Pump Alpha",
       reason_for_recall: "Potential over-infusion under high pressure",
+      recall_classification: "Class I",
       openfda: { device_class: ["1"] },
     },
     {
@@ -58,6 +59,7 @@ function sampleRecalls() {
       code_info: "No UDI or model listed in notice.",
       product_description: "Monitor accessory line",
       reason_for_recall: "Labeling discrepancy",
+      recall_classification: "Class II",
       openfda: { device_class: ["2"] },
     },
   ];
@@ -340,7 +342,7 @@ describe("Rovo agent actions (rovo.js) and UI Kit 2 resolver (resolver.js)", () 
     expect(stateBefore.summary.pending_p1).toBe(1);
     expect(stateBefore.summary.pending_p2).toBe(1);
     expect(stateBefore.summary.blocked_unsafe_escalations).toBe(2);
-    expect(stateBefore.summary.rules_status).toBe("pending_signoff");
+    expect(stateBefore.summary.rules_status).toBe("signed");
 
     const escalated = await handlers.approveAndEscalateDraft({
       payload: {

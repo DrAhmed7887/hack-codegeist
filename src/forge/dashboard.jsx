@@ -9,7 +9,7 @@ import React, { useEffect, useState } from "react";
 import ForgeReconciler, { Box, Button, Checkbox, Heading, Inline, Lozenge, SectionMessage, Stack, Strong, Text, Textfield } from "@forge/react";
 import { invoke } from "@forge/bridge";
 
-const PRIORITY_APPEARANCE = { P1: "removed", P2: "inprogress", P3: "default" };
+const PRIORITY_APPEARANCE = { P1: "removed", P2: "inprogress", P3: "default", review_needed: "moved" };
 const prio = (p) => (p ?? "").split("-")[0] || "none";
 
 function SummaryBar({ s, poll }) {
@@ -49,6 +49,7 @@ function DraftCard({ d, approver, setApprover, onResult }) {
         </Inline>
         <Text><Strong>{d.recall.product_res_number}</Strong> · {d.recall.recalling_firm} → asset <Strong>{d.asset.asset_id}</Strong> ({d.asset.device_name}), {d.asset.location}, {d.asset.department}</Text>
         {d.review_needed ? <SectionMessage appearance="warning" title="Weak match: manual identity review mandatory"><Text>Only product code and firm matched. Confirm the physical device before approving.</Text></SectionMessage> : null}
+        {d.classification_review_needed ? <SectionMessage appearance="warning" title="Recall classification unavailable: review needed"><Text>openFDA has no classification for this recall yet. Check the Class on FDA before setting urgency; this is not a low-priority item.</Text></SectionMessage> : null}
         {pending ? (
           <Stack space="space.100">
             <Textfield isRequired name="approver" placeholder="Named biomedical engineer / pharmacist" value={approver} onChange={(e) => setApprover(e.target.value)} />

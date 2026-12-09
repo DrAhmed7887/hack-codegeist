@@ -40,12 +40,14 @@ var RecallRouterCore = (() => {
 
   // rules/match_rules.json with { type: 'json' }
   var match_rules_default = {
-    status: "pending_signoff",
-    signed_by: null,
-    note: "Matching and priority rules for routing FDA device recalls to a hospital asset inventory. Engineering defaults until the clinical lead signs.",
+    status: "signed",
+    signed_by: "Dr Ahmed Zayed (clinical lead)",
+    signed_on: "2026-12-09",
+    decision: "Priority follows the FDA recall classification (21 CFR 7.3(m)), taken from the openFDA enforcement record, not the device risk class (openfda.device_class). If the recall classification is missing, the draft is marked review_needed and is never given a lower tier.",
+    note: "Matching and priority rules for routing FDA device recalls to a hospital asset inventory.",
     match_keys_in_order: ["udi_di_exact", "catalog_or_model_exact", "product_code_and_firm"],
     udi_di_regex: "\\b\\(?01\\)?\\s?(\\d{14})\\b|UDI[- /]?DI[^0-9A-Z]{0,6}([0-9A-Z]{8,14})",
-    priority_by_fda_class: { "Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days" },
+    priority_by_recall_class: { "Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days" },
     product_code_only_match: "review_needed (never auto-route)",
     human_hold: "Work orders are drafts until a named biomed engineer approves."
   };
@@ -216,9 +218,17 @@ var RecallRouterCore = (() => {
     return { udi_dis, models, catalogs, lots };
   }
 
+  // src/classification.js
+  var VALID = /* @__PURE__ */ new Set(["Class I", "Class II", "Class III"]);
+  function normalizeRecallClass(value) {
+    const v = typeof value === "string" ? value.trim() : "";
+    return VALID.has(v) ? v : null;
+  }
+
   // src/match.js
   var MATCH_KEYS_IN_ORDER = match_rules_default.match_keys_in_order;
-  var PRIORITY_BY_FDA_CLASS = match_rules_default.priority_by_fda_class;
+  var PRIORITY_BY_RECALL_CLASS = match_rules_default.priority_by_recall_class;
+  var PRIORITY_REVIEW_NEEDED = "review_needed";
   var DEVICE_CLASS_NUMERAL_TO_LABEL = {
     "1": "Class I",
     "2": "Class II",
@@ -229,9 +239,12 @@ var RecallRouterCore = (() => {
     const value = Array.isArray(raw) ? raw[0] : raw;
     return DEVICE_CLASS_NUMERAL_TO_LABEL[value] ?? null;
   }
+  function recallClassOf(recall) {
+    return normalizeRecallClass(recall?.recall_classification);
+  }
   function priorityForRecall(recall) {
-    const label = normalizeDeviceClass(recall);
-    return label ? PRIORITY_BY_FDA_CLASS[label] ?? null : null;
+    const label = recallClassOf(recall);
+    return label && PRIORITY_BY_RECALL_CLASS[label] || PRIORITY_REVIEW_NEEDED;
   }
   function upper(s) {
     return typeof s === "string" ? s.toUpperCase().trim() : s;
@@ -304,7 +317,9 @@ var RecallRouterCore = (() => {
         recalling_firm: recall.recalling_firm,
         product_code: recall.product_code,
         reason_for_recall: recall.reason_for_recall ?? null,
+        recall_class: recallClassOf(recall),
         device_class: normalizeDeviceClass(recall)
+        // informational only; never lowers priority
       },
       asset: {
         asset_id: asset.asset_id,
@@ -314,6 +329,8 @@ var RecallRouterCore = (() => {
       },
       key,
       priority,
+      // Human flag: recall classification missing, so priority could not be set.
+      classification_review_needed: priority === PRIORITY_REVIEW_NEEDED,
       review_needed: reviewNeeded,
       // Never auto-routed: product_code-only matches always require review,
       // regardless of priority. Every draft requires human sign-off anyway
@@ -485,7 +502,7 @@ var RecallRouterCore = (() => {
     }
   };
   var OPENFDA_DISCLAIMER = "Source: openFDA device recall data. Do not rely on openFDA to make decisions regarding medical care. Match results are a work-order draft for a biomedical engineer to verify against the physical device and the manufacturer's notice.";
-  var JIRA_PRIORITY = { "P1-same-day": "Highest", "P2-7-days": "High", "P3-30-days": "Medium" };
+  var JIRA_PRIORITY = { review_needed: "Highest", "P1-same-day": "Highest", "P2-7-days": "High", "P3-30-days": "Medium" };
   var text = (t, marks) => ({ type: "text", text: String(t), ...marks ? { marks } : {} });
   var para = (...nodes) => ({ type: "paragraph", content: nodes.length ? nodes : [text(" ")] });
   var heading = (t) => ({ type: "heading", attrs: { level: 3 }, content: [text(t)] });
@@ -495,7 +512,7 @@ var RecallRouterCore = (() => {
   });
   var idList = (arr) => arr?.length ? arr.slice(0, 12).join(", ") + (arr.length > 12 ? ` (+${arr.length - 12} more)` : "") : "none";
   function buildJiraPayload(draft, { approverName, projectKey, issueType = "Task", approvedAt }) {
-    const priority = draft.priority ?? "P3-30-days";
+    const priority = draft.priority ?? "review_needed";
     const labels = ["recall-router", "fda-recall", priority, draft.key];
     const ex = draft.extracted ?? {};
     const description = {
@@ -507,7 +524,7 @@ var RecallRouterCore = (() => {
         bullets([
           `Recall ID: ${draft.recall.product_res_number}`,
           `Recalling firm: ${draft.recall.recalling_firm}`,
-          `Device class: ${draft.recall.device_class ?? "unknown"}  |  Priority rule: ${priority}`,
+          `FDA recall class: ${draft.recall.recall_class ?? "unavailable (review needed)"}  |  Priority rule: ${priority}  |  Device class (info only): ${draft.recall.device_class ?? "unknown"}`,
           `Product code: ${draft.recall.product_code}`,
           `Reason for recall: ${draft.recall.reason_for_recall ?? "not stated"}`
         ]),
@@ -530,7 +547,7 @@ var RecallRouterCore = (() => {
         project: { key: projectKey },
         issuetype: { name: issueType },
         summary: `[${priority}] FDA recall ${draft.recall.product_res_number}: ${draft.asset.device_name} ${draft.asset.asset_id} (${draft.recall.recalling_firm})`.slice(0, 250),
-        priority: { name: JIRA_PRIORITY[priority] ?? "Medium" },
+        priority: { name: JIRA_PRIORITY[priority] ?? "Highest" },
         labels,
         description
       }
@@ -620,7 +637,7 @@ var RecallRouterCore = (() => {
 
   // src/forge/rovo.js
   var KEY_ORDER = match_rules_default.match_keys_in_order;
-  var PRIORITY_RANK = { "P1-same-day": 1, "P2-7-days": 2, "P3-30-days": 3 };
+  var PRIORITY_RANK = { review_needed: 1, "P1-same-day": 1, "P2-7-days": 2, "P3-30-days": 3 };
   var KEY_WHY = {
     udi_di_exact: "A UDI-DI printed in the recall text is identical to the asset's UDI-DI. Strongest identity signal.",
     catalog_or_model_exact: "A model or catalog number in the recall text is identical to the asset's model or catalog number. No UDI-DI matched.",
@@ -640,7 +657,7 @@ var RecallRouterCore = (() => {
     return items;
   }
   function explainDraft(draft) {
-    const label = draft.recall.device_class;
+    const label = draft.recall.recall_class ?? null;
     return {
       found: true,
       draft_id: draft.id,
@@ -652,8 +669,9 @@ var RecallRouterCore = (() => {
       why: KEY_WHY[draft.key],
       matched_on: draft.matched_on ?? [],
       extracted_identifiers: draft.extracted ?? {},
-      fda_class: label,
-      priority_rule: { priority: draft.priority, rule: label ? `${label} -> ${match_rules_default.priority_by_fda_class[label]}` : "device class unknown: no priority rule applies", from: "rules/match_rules.json#priority_by_fda_class" },
+      fda_recall_class: label,
+      device_class_info: draft.recall.device_class ?? null,
+      priority_rule: { priority: draft.priority, rule: label ? `FDA recall ${label} -> ${match_rules_default.priority_by_recall_class[label]}` : "FDA recall classification unavailable: review_needed (a person must confirm the class on FDA before setting urgency)", from: "rules/match_rules.json#priority_by_recall_class" },
       manual_identity_review_required: draft.review_needed === true,
       human_hold: match_rules_default.human_hold,
       rules_status: match_rules_default.status,
@@ -719,12 +737,13 @@ var RecallRouterCore = (() => {
             pending_p1: count("P1"),
             pending_p2: count("P2"),
             pending_p3: count("P3"),
-            pending_unprioritised: pending.filter((d) => !d.priority).length,
+            pending_unprioritised: pending.filter((d) => !d.priority || d.priority === "review_needed").length,
+            // recall class unknown: needs a human
             matched_assets: new Set(drafts.map((d) => d.asset.asset_id)).size,
             escalated: drafts.filter((d) => d.status === "escalated_to_jira").length,
             blocked_unsafe_escalations: audit.filter((e) => e.type === "safety_block").length,
             rules_status: match_rules_default.status,
-            rules_banner: match_rules_default.status === "pending_signoff" ? "Matching and priority rules are engineering defaults pending clinical sign-off. Treat results as drafts." : `Rules signed by ${match_rules_default.signed_by}.`
+            rules_banner: match_rules_default.status === "pending_signoff" ? "Matching and priority rules are engineering defaults pending clinical sign-off. Treat results as drafts." : `Rules signed by ${match_rules_default.signed_by} on ${match_rules_default.signed_on}. Priority follows the FDA recall classification, not device class. Work orders stay drafts until a named engineer approves.`
           },
           drafts,
           audit: audit.slice(-50),
@@ -808,12 +827,14 @@ var RecallRouterCore = (() => {
 
   // rules/match_rules.json
   var match_rules_default2 = {
-    status: "pending_signoff",
-    signed_by: null,
-    note: "Matching and priority rules for routing FDA device recalls to a hospital asset inventory. Engineering defaults until the clinical lead signs.",
+    status: "signed",
+    signed_by: "Dr Ahmed Zayed (clinical lead)",
+    signed_on: "2026-12-09",
+    decision: "Priority follows the FDA recall classification (21 CFR 7.3(m)), taken from the openFDA enforcement record, not the device risk class (openfda.device_class). If the recall classification is missing, the draft is marked review_needed and is never given a lower tier.",
+    note: "Matching and priority rules for routing FDA device recalls to a hospital asset inventory.",
     match_keys_in_order: ["udi_di_exact", "catalog_or_model_exact", "product_code_and_firm"],
     udi_di_regex: "\\b\\(?01\\)?\\s?(\\d{14})\\b|UDI[- /]?DI[^0-9A-Z]{0,6}([0-9A-Z]{8,14})",
-    priority_by_fda_class: { "Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days" },
+    priority_by_recall_class: { "Class I": "P1-same-day", "Class II": "P2-7-days", "Class III": "P3-30-days" },
     product_code_only_match: "review_needed (never auto-route)",
     human_hold: "Work orders are drafts until a named biomed engineer approves."
   };

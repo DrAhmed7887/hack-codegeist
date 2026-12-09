@@ -32,7 +32,7 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
           pending_p1: count("P1"),
           pending_p2: count("P2"),
           pending_p3: count("P3"),
-          pending_unprioritised: pending.filter((d) => !d.priority).length,
+          pending_unprioritised: pending.filter((d) => !d.priority || d.priority === "review_needed").length, // recall class unknown: needs a human
           matched_assets: new Set(drafts.map((d) => d.asset.asset_id)).size,
           escalated: drafts.filter((d) => d.status === "escalated_to_jira").length,
           blocked_unsafe_escalations: audit.filter((e) => e.type === "safety_block").length,
@@ -40,7 +40,7 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
           rules_banner:
             matchRules.status === "pending_signoff"
               ? "Matching and priority rules are engineering defaults pending clinical sign-off. Treat results as drafts."
-              : `Rules signed by ${matchRules.signed_by}.`,
+              : `Rules signed by ${matchRules.signed_by} on ${matchRules.signed_on}. Priority follows the FDA recall classification, not device class. Work orders stay drafts until a named engineer approves.`,
         },
         drafts,
         audit: audit.slice(-50),

@@ -102,7 +102,8 @@ export function selectBaselineTasks(recalls, assets, recallIds = DEFAULT_BASELIN
       recall_id: recall.product_res_number,
       recalling_firm: recall.recalling_firm ?? null,
       product_code: recall.product_code ?? null,
-      device_class: matchInternal.normalizeDeviceClass(recall) ?? "Unclassified",
+      device_class: matchInternal.normalizeDeviceClass(recall) ?? "Unclassified", // informational only
+      recall_class: matchInternal.recallClassOf(recall) ?? "Unclassified",
       product_description: recall.product_description ?? "",
       code_info: recall.code_info ?? "",
       reason_for_recall: recall.reason_for_recall ?? "",
@@ -123,7 +124,7 @@ export function formatRecallAlert(task, index, total) {
   return [
     "",
     divider,
-    `ALERT ${index + 1}/${total}: ${task.recall_id} (${task.device_class})`,
+    `ALERT ${index + 1}/${total}: ${task.recall_id} (FDA recall ${task.recall_class}; device class ${task.device_class}, info only)`,
     divider,
     `Recalling Firm : ${task.recalling_firm}`,
     `Product Code   : ${task.product_code}`,
@@ -361,10 +362,13 @@ async function main() {
     return;
   }
 
-  const [recallsFile, inventoryFile] = await Promise.all([
+  const [recallsFile, inventoryFile, classFile] = await Promise.all([
     readFile(DEFAULT_RECALLS_PATH, "utf8").then(JSON.parse),
     readFile(DEFAULT_INVENTORY_PATH, "utf8").then(JSON.parse),
+    readFile(resolve(ROOT, "data/recall_classifications.json"), "utf8").then(JSON.parse),
   ]);
+  // FDA recall class comes from the openFDA enforcement record, not the recall record.
+  recallsFile.results = recallsFile.results.map((r) => ({ ...r, recall_classification: classFile.classifications[r.product_res_number] ?? null }));
 
   if (opts.initTemplate) {
     const tasks = selectBaselineTasks(recallsFile.results, inventoryFile.assets);

@@ -4,7 +4,7 @@
     "network_calls": 0,
     "holdout_source": "eval/blind_holdout.json",
     "blind_protocol": "src/extract.js and src/match.js were NEVER tuned on these 15 records. Real misses and false positives are reported honestly without post-hoc pattern tuning.",
-    "match_rules_status": "pending_signoff (rules/match_rules.json untouched)"
+    "match_rules_status": "signed 2026-12-09 (rules/match_rules.json: priority by FDA recall class)"
   },
   "integrity": {
     "record_count": 15,

@@ -256,7 +256,7 @@ async function main() {
         legacy_planted: "data/planted.json",
         baseline_v0: "eval/results/match_v0.json (committed, not rewritten)",
       },
-      match_rules_status: "pending_signoff (rules/match_rules.json)",
+      match_rules_status: "signed 2026-12-09 (rules/match_rules.json: priority by FDA recall class)",
     },
     extraction_sample30: extraction,
     matching_independent: matching,
