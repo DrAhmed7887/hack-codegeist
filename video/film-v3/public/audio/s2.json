@@ -1,0 +1,316 @@
+{
+ "id": "s2",
+ "say": "Meet Sam. Sam runs biomedical engineering at a hospital. Each recall names its devices in free text: a U-D-I D-I, a model, a catalog number, buried mid-paragraph. Sam's fleet sits in a separate asset register. So Sam matches them by hand. Slow. And one miss is all it takes.",
+ "voice": "George",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v4",
+ "duration": 22.72,
+ "char_end_duration": 22.72,
+ "ffprobe_duration": 22.72,
+ "mean_volume_db": -23.6,
+ "max_volume_db": -2.9,
+ "pauses": [
+  {
+   "start": 0.775,
+   "end": 1.221,
+   "mid": 0.998
+  },
+  {
+   "start": 4.157,
+   "end": 4.7,
+   "mid": 4.429
+  },
+  {
+   "start": 7.612,
+   "end": 8.06,
+   "mid": 7.836
+  },
+  {
+   "start": 9.538,
+   "end": 9.874,
+   "mid": 9.706
+  },
+  {
+   "start": 10.353,
+   "end": 10.618,
+   "mid": 10.486
+  },
+  {
+   "start": 11.595,
+   "end": 11.792,
+   "mid": 11.694
+  },
+  {
+   "start": 13.155,
+   "end": 13.613,
+   "mid": 13.384
+  },
+  {
+   "start": 16.451,
+   "end": 16.901,
+   "mid": 16.676
+  },
+  {
+   "start": 18.779,
+   "end": 19.258,
+   "mid": 19.018
+  },
+  {
+   "start": 19.813,
+   "end": 20.316,
+   "mid": 20.065
+  },
+  {
+   "start": 22.197,
+   "end": 22.72,
+   "mid": 22.459
+  }
+ ],
+ "words": [
+  {
+   "w": "Meet",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "w": "Sam.",
+   "start": 0.32,
+   "end": 1.2
+  },
+  {
+   "w": "Sam",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "w": "runs",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "w": "biomedical",
+   "start": 2.0,
+   "end": 2.56
+  },
+  {
+   "w": "engineering",
+   "start": 2.64,
+   "end": 3.28
+  },
+  {
+   "w": "at",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "w": "a",
+   "start": 3.52,
+   "end": 3.56
+  },
+  {
+   "w": "hospital.",
+   "start": 3.6,
+   "end": 4.64
+  },
+  {
+   "w": "Each",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "w": "recall",
+   "start": 5.04,
+   "end": 5.44
+  },
+  {
+   "w": "names",
+   "start": 5.52,
+   "end": 5.84
+  },
+  {
+   "w": "its",
+   "start": 5.92,
+   "end": 6.0
+  },
+  {
+   "w": "devices",
+   "start": 6.08,
+   "end": 6.64
+  },
+  {
+   "w": "in",
+   "start": 6.72,
+   "end": 6.88
+  },
+  {
+   "w": "free",
+   "start": 7.0,
+   "end": 7.12
+  },
+  {
+   "w": "text:",
+   "start": 7.2,
+   "end": 8.0
+  },
+  {
+   "w": "a",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "w": "U-D-I",
+   "start": 8.32,
+   "end": 8.88
+  },
+  {
+   "w": "D-I,",
+   "start": 8.96,
+   "end": 9.867
+  },
+  {
+   "w": "a",
+   "start": 9.893,
+   "end": 9.92
+  },
+  {
+   "w": "model,",
+   "start": 10.0,
+   "end": 10.6
+  },
+  {
+   "w": "a",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "w": "catalog",
+   "start": 10.96,
+   "end": 11.2
+  },
+  {
+   "w": "number,",
+   "start": 11.48,
+   "end": 11.8
+  },
+  {
+   "w": "buried",
+   "start": 11.84,
+   "end": 12.24
+  },
+  {
+   "w": "mid-paragraph.",
+   "start": 12.36,
+   "end": 13.64
+  },
+  {
+   "w": "Sam's",
+   "start": 13.68,
+   "end": 14.08
+  },
+  {
+   "w": "fleet",
+   "start": 14.28,
+   "end": 14.48
+  },
+  {
+   "w": "sits",
+   "start": 14.56,
+   "end": 14.8
+  },
+  {
+   "w": "in",
+   "start": 14.84,
+   "end": 14.88
+  },
+  {
+   "w": "a",
+   "start": 15.04,
+   "end": 15.093
+  },
+  {
+   "w": "separate",
+   "start": 15.147,
+   "end": 15.44
+  },
+  {
+   "w": "asset",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "w": "register.",
+   "start": 16.36,
+   "end": 16.92
+  },
+  {
+   "w": "So",
+   "start": 16.96,
+   "end": 17.12
+  },
+  {
+   "w": "Sam",
+   "start": 17.2,
+   "end": 17.52
+  },
+  {
+   "w": "matches",
+   "start": 17.72,
+   "end": 17.92
+  },
+  {
+   "w": "them",
+   "start": 18.0,
+   "end": 18.08
+  },
+  {
+   "w": "by",
+   "start": 18.16,
+   "end": 18.32
+  },
+  {
+   "w": "hand.",
+   "start": 18.76,
+   "end": 19.36
+  },
+  {
+   "w": "Slow.",
+   "start": 19.8,
+   "end": 20.28
+  },
+  {
+   "w": "And",
+   "start": 20.32,
+   "end": 20.48
+  },
+  {
+   "w": "one",
+   "start": 20.56,
+   "end": 20.72
+  },
+  {
+   "w": "miss",
+   "start": 20.8,
+   "end": 21.12
+  },
+  {
+   "w": "is",
+   "start": 21.2,
+   "end": 21.36
+  },
+  {
+   "w": "all",
+   "start": 21.44,
+   "end": 21.52
+  },
+  {
+   "w": "it",
+   "start": 21.6,
+   "end": 21.68
+  },
+  {
+   "w": "takes.",
+   "start": 21.76,
+   "end": 22.72
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "id": "s6",
+ "say": "One real case. Recall Z eleven forty-eight: a Philips Allura angiography system. Its U-D-I D-I matches asset thirty-five, in I-C-U B, exactly. It is a Class One recall, so it is P-one, same day. Sam checks the label, approves, and Jira issue Kan one is created.",
+ "voice": "George",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v4",
+ "duration": 22.8,
+ "char_end_duration": 22.8,
+ "ffprobe_duration": 22.72,
+ "mean_volume_db": -23.2,
+ "max_volume_db": -3.8,
+ "pauses": [
+  {
+   "start": 1.181,
+   "end": 1.787,
+   "mid": 1.484
+  },
+  {
+   "start": 3.737,
+   "end": 4.187,
+   "mid": 3.962
+  },
+  {
+   "start": 6.528,
+   "end": 7.151,
+   "mid": 6.839
+  },
+  {
+   "start": 10.29,
+   "end": 10.538,
+   "mid": 10.414
+  },
+  {
+   "start": 11.65,
+   "end": 11.822,
+   "mid": 11.736
+  },
+  {
+   "start": 12.49,
+   "end": 13.198,
+   "mid": 12.844
+  },
+  {
+   "start": 14.715,
+   "end": 14.961,
+   "mid": 14.838
+  },
+  {
+   "start": 16.895,
+   "end": 17.539,
+   "mid": 17.217
+  },
+  {
+   "start": 18.796,
+   "end": 19.049,
+   "mid": 18.922
+  },
+  {
+   "start": 19.627,
+   "end": 19.899,
+   "mid": 19.763
+  },
+  {
+   "start": 22.276,
+   "end": 22.72,
+   "mid": 22.498
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "w": "real",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "w": "case.",
+   "start": 0.72,
+   "end": 1.76
+  },
+  {
+   "w": "Recall",
+   "start": 1.88,
+   "end": 2.24
+  },
+  {
+   "w": "Z",
+   "start": 2.4,
+   "end": 2.64
+  },
+  {
+   "w": "eleven",
+   "start": 2.72,
+   "end": 3.04
+  },
+  {
+   "w": "forty-eight:",
+   "start": 3.12,
+   "end": 4.16
+  },
+  {
+   "w": "a",
+   "start": 4.24,
+   "end": 4.32
+  },
+  {
+   "w": "Philips",
+   "start": 4.4,
+   "end": 4.72
+  },
+  {
+   "w": "Allura",
+   "start": 4.84,
+   "end": 5.28
+  },
+  {
+   "w": "angiography",
+   "start": 5.36,
+   "end": 6.0
+  },
+  {
+   "w": "system.",
+   "start": 6.08,
+   "end": 7.12
+  },
+  {
+   "w": "Its",
+   "start": 7.24,
+   "end": 7.36
+  },
+  {
+   "w": "U-D-I",
+   "start": 7.52,
+   "end": 7.92
+  },
+  {
+   "w": "D-I",
+   "start": 8.0,
+   "end": 8.56
+  },
+  {
+   "w": "matches",
+   "start": 8.76,
+   "end": 8.96
+  },
+  {
+   "w": "asset",
+   "start": 9.04,
+   "end": 9.44
+  },
+  {
+   "w": "thirty-five,",
+   "start": 9.52,
+   "end": 10.533
+  },
+  {
+   "w": "in",
+   "start": 10.587,
+   "end": 10.64
+  },
+  {
+   "w": "I-C-U",
+   "start": 10.8,
+   "end": 11.28
+  },
+  {
+   "w": "B,",
+   "start": 11.36,
+   "end": 11.8
+  },
+  {
+   "w": "exactly.",
+   "start": 11.84,
+   "end": 13.2
+  },
+  {
+   "w": "It",
+   "start": 13.24,
+   "end": 13.28
+  },
+  {
+   "w": "is",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "w": "a",
+   "start": 13.52,
+   "end": 13.56
+  },
+  {
+   "w": "Class",
+   "start": 13.6,
+   "end": 13.92
+  },
+  {
+   "w": "One",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "w": "recall,",
+   "start": 14.24,
+   "end": 15.0
+  },
+  {
+   "w": "so",
+   "start": 15.04,
+   "end": 15.12
+  },
+  {
+   "w": "it",
+   "start": 15.16,
+   "end": 15.2
+  },
+  {
+   "w": "is",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "w": "P-one,",
+   "start": 15.56,
+   "end": 16.28
+  },
+  {
+   "w": "same",
+   "start": 16.32,
+   "end": 16.56
+  },
+  {
+   "w": "day.",
+   "start": 17.04,
+   "end": 17.6
+  },
+  {
+   "w": "Sam",
+   "start": 17.76,
+   "end": 17.92
+  },
+  {
+   "w": "checks",
+   "start": 18.0,
+   "end": 18.24
+  },
+  {
+   "w": "the",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "w": "label,",
+   "start": 18.72,
+   "end": 19.147
+  },
+  {
+   "w": "approves,",
+   "start": 19.253,
+   "end": 19.88
+  },
+  {
+   "w": "and",
+   "start": 19.92,
+   "end": 20.08
+  },
+  {
+   "w": "Jira",
+   "start": 20.16,
+   "end": 20.48
+  },
+  {
+   "w": "issue",
+   "start": 20.56,
+   "end": 20.88
+  },
+  {
+   "w": "Kan",
+   "start": 20.92,
+   "end": 21.2
+  },
+  {
+   "w": "one",
+   "start": 21.28,
+   "end": 21.52
+  },
+  {
+   "w": "is",
+   "start": 21.6,
+   "end": 21.68
+  },
+  {
+   "w": "created.",
+   "start": 21.76,
+   "end": 22.8
+  }
+ ]
+}

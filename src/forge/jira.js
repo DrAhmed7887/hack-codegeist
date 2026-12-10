@@ -4,6 +4,8 @@
 // quarantines a device: it only creates a Jira work-order issue after a named
 // approver signs off, and refuses (and logs) otherwise.
 
+import { forgeApi, forgeRoute } from "./interop.js";
+
 export class SafetyGateError extends Error {
   constructor(gate, message) {
     super(message);
@@ -80,7 +82,7 @@ export function buildJiraPayload(draft, { approverName, approverAccountId = null
 export function createForgeJiraTransport() {
   return {
     async getDefaultProjectKey() {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeRoute(forgeMod);
       const res = await api.asApp().requestJira(route`/rest/api/3/project/search?maxResults=1`);
       if (!res.ok) throw new Error(`Jira project lookup failed: HTTP ${res.status}`);
       const body = await res.json();
@@ -88,7 +90,7 @@ export function createForgeJiraTransport() {
     },
     /** Existing issue carrying this draft's idempotency label, or null. */
     async findIssueByLabel(label) {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeRoute(forgeMod);
       const jql = `labels = "${label}"`;
       const res = await api.asApp().requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=1`);
       if (!res.ok) throw new Error(`Jira idempotency search failed: HTTP ${res.status}`);
@@ -97,14 +99,14 @@ export function createForgeJiraTransport() {
     },
     /** The signed-in user, from Jira itself (trusted display name for the audit trail). */
     async getCurrentUser() {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeRoute(forgeMod);
       const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
       if (!res.ok) throw new Error(`Jira user lookup failed: HTTP ${res.status}`);
       const me = await res.json();
       return { accountId: me.accountId, displayName: me.displayName };
     },
     async createIssue(payload) {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeRoute(forgeMod);
       const res = await api.asApp().requestJira(route`/rest/api/3/issue`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
@@ -135,6 +137,8 @@ async function block(store, draft, gate, message, approverName) {
  *           requireAccountId is set (the Forge runtime), the approver must also
  *           carry the Atlassian accountId from the Forge request context, which
  *           the client cannot forge; it is stored on the draft, audit and ticket.
+ *   Gate 1b (requirePhysicalCheck, set on Forge): physicalLabelChecked === true,
+ *           i.e. the approver attests they checked the physical label / manufacturer notice.
  *   Gate 2: a product_code_and_firm draft needs manualIdentityVerified === true.
  *   Gate 3 (structural): this function only ever creates an issue; there is no
  *           code path that closes, retires or quarantines a device.
@@ -147,6 +151,8 @@ export async function escalateDraftToJira({
   requireAccountId = false,
   decision,
   manualIdentityVerified = false,
+  requirePhysicalCheck = false,
+  physicalLabelChecked = false,
   store,
   transport,
   projectKey,
@@ -164,6 +170,9 @@ export async function escalateDraftToJira({
   }
   if (draft.status !== "draft_awaiting_approval") {
     await block(store, draft, "already_processed", `BLOCKED: draft is already ${draft.status}.`, approverName);
+  }
+  if (requirePhysicalCheck && physicalLabelChecked !== true) {
+    await block(store, draft, "physical_label_check_required", "BLOCKED: the approver must confirm they checked the physical device label / manufacturer notice before approving.", approverName);
   }
   if ((draft.key === "product_code_and_firm" || draft.review_needed === true) && manualIdentityVerified !== true) {
     await block(store, draft, "manual_identity_verification_required", "BLOCKED: this is a weak product-code + firm match. The approver must confirm manual identity verification of the physical device first.", approverName);
@@ -218,6 +227,7 @@ export async function escalateDraftToJira({
     approver_typed_name: approverTypedName,
     approved_at: approvedAt,
     manual_identity_verified: manualIdentityVerified === true,
+    physical_label_checked: physicalLabelChecked === true,
     jira_issue_key: issue?.key ?? null,
   });
   await store.appendAudit({
@@ -229,6 +239,7 @@ export async function escalateDraftToJira({
     approver_account_id: approverAccountId,
     approver_typed_name: approverTypedName,
     manual_identity_verified: manualIdentityVerified === true,
+    physical_label_checked: physicalLabelChecked === true,
     jira_issue_key: issue?.key ?? null,
   });
   return { ok: true, issue, payload, draft: updated };

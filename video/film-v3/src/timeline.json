@@ -1,0 +1,5775 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "tempo": 1.06,
+ "totalFrames": 4515,
+ "totalSeconds": 150.5,
+ "scenes": [
+  {
+   "id": "s1",
+   "chip": "THE RISK",
+   "title": "A recall, hiding in text",
+   "from": 0,
+   "frames": 485,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s1.mp3",
+   "audioSec": 15.324,
+   "pauses": [
+    {
+     "start": 4.535,
+     "end": 4.844
+    },
+    {
+     "start": 6.166,
+     "end": 6.42
+    },
+    {
+     "start": 8.248,
+     "end": 8.712
+    },
+    {
+     "start": 9.136,
+     "end": 9.354
+    },
+    {
+     "start": 10.673,
+     "end": 11.252
+    },
+    {
+     "start": 13.451,
+     "end": 13.671
+    },
+    {
+     "start": 15.373,
+     "end": 15.571
+    }
+   ],
+   "words": [
+    {
+     "w": "Somewhere",
+     "start": 0.25,
+     "end": 0.778
+    },
+    {
+     "w": "in",
+     "start": 0.854,
+     "end": 0.929
+    },
+    {
+     "w": "this",
+     "start": 1.005,
+     "end": 1.156
+    },
+    {
+     "w": "week's",
+     "start": 1.231,
+     "end": 1.458
+    },
+    {
+     "w": "FDA",
+     "start": 1.608,
+     "end": 1.986
+    },
+    {
+     "w": "device",
+     "start": 2.175,
+     "end": 2.363
+    },
+    {
+     "w": "recalls",
+     "start": 2.439,
+     "end": 2.967
+    },
+    {
+     "w": "is",
+     "start": 3.042,
+     "end": 3.118
+    },
+    {
+     "w": "a",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "Class I",
+     "start": 3.344,
+     "end": 3.948
+    },
+    {
+     "w": "recall,",
+     "start": 4.024,
+     "end": 4.778
+    },
+    {
+     "w": "the",
+     "start": 4.816,
+     "end": 4.854
+    },
+    {
+     "w": "most",
+     "start": 4.929,
+     "end": 5.156
+    },
+    {
+     "w": "serious",
+     "start": 5.307,
+     "end": 5.684
+    },
+    {
+     "w": "kind,",
+     "start": 5.759,
+     "end": 6.363
+    },
+    {
+     "w": "for",
+     "start": 6.439,
+     "end": 6.514
+    },
+    {
+     "w": "a",
+     "start": 6.552,
+     "end": 6.59
+    },
+    {
+     "w": "machine",
+     "start": 6.816,
+     "end": 7.042
+    },
+    {
+     "w": "your",
+     "start": 7.118,
+     "end": 7.193
+    },
+    {
+     "w": "hospital",
+     "start": 7.269,
+     "end": 7.646
+    },
+    {
+     "w": "owns.",
+     "start": 7.797,
+     "end": 8.25
+    },
+    {
+     "w": "Miss",
+     "start": 8.703,
+     "end": 8.929
+    },
+    {
+     "w": "it,",
+     "start": 9.005,
+     "end": 9.307
+    },
+    {
+     "w": "and",
+     "start": 9.344,
+     "end": 9.382
+    },
+    {
+     "w": "a",
+     "start": 9.458,
+     "end": 9.495
+    },
+    {
+     "w": "patient",
+     "start": 9.533,
+     "end": 9.91
+    },
+    {
+     "w": "can",
+     "start": 9.986,
+     "end": 10.061
+    },
+    {
+     "w": "get",
+     "start": 10.137,
+     "end": 10.212
+    },
+    {
+     "w": "hurt.",
+     "start": 10.288,
+     "end": 10.967
+    },
+    {
+     "w": "RecallRouter",
+     "start": 11.269,
+     "end": 12.024
+    },
+    {
+     "w": "finds",
+     "start": 12.137,
+     "end": 12.325
+    },
+    {
+     "w": "it",
+     "start": 12.401,
+     "end": 12.476
+    },
+    {
+     "w": "inside",
+     "start": 12.552,
+     "end": 12.929
+    },
+    {
+     "w": "Jira,",
+     "start": 13.005,
+     "end": 13.608
+    },
+    {
+     "w": "and",
+     "start": 13.684,
+     "end": 13.759
+    },
+    {
+     "w": "waits",
+     "start": 13.835,
+     "end": 14.061
+    },
+    {
+     "w": "for",
+     "start": 14.099,
+     "end": 14.137
+    },
+    {
+     "w": "a",
+     "start": 14.212,
+     "end": 14.288
+    },
+    {
+     "w": "human",
+     "start": 14.363,
+     "end": 14.665
+    },
+    {
+     "w": "to",
+     "start": 14.703,
+     "end": 14.741
+    },
+    {
+     "w": "approve.",
+     "start": 14.816,
+     "end": 15.571
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "Somewhere",
+     "start": 0.25,
+     "end": 0.778
+    },
+    {
+     "w": "in",
+     "start": 0.854,
+     "end": 0.929
+    },
+    {
+     "w": "this",
+     "start": 1.005,
+     "end": 1.156
+    },
+    {
+     "w": "week's",
+     "start": 1.231,
+     "end": 1.458
+    },
+    {
+     "w": "F-D-A",
+     "start": 1.608,
+     "end": 1.986
+    },
+    {
+     "w": "device",
+     "start": 2.175,
+     "end": 2.363
+    },
+    {
+     "w": "recalls",
+     "start": 2.439,
+     "end": 2.967
+    },
+    {
+     "w": "is",
+     "start": 3.042,
+     "end": 3.118
+    },
+    {
+     "w": "a",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "Class",
+     "start": 3.344,
+     "end": 3.646
+    },
+    {
+     "w": "One",
+     "start": 3.797,
+     "end": 3.948
+    },
+    {
+     "w": "recall,",
+     "start": 4.024,
+     "end": 4.778
+    },
+    {
+     "w": "the",
+     "start": 4.816,
+     "end": 4.854
+    },
+    {
+     "w": "most",
+     "start": 4.929,
+     "end": 5.156
+    },
+    {
+     "w": "serious",
+     "start": 5.307,
+     "end": 5.684
+    },
+    {
+     "w": "kind,",
+     "start": 5.759,
+     "end": 6.363
+    },
+    {
+     "w": "for",
+     "start": 6.439,
+     "end": 6.514
+    },
+    {
+     "w": "a",
+     "start": 6.552,
+     "end": 6.59
+    },
+    {
+     "w": "machine",
+     "start": 6.816,
+     "end": 7.042
+    },
+    {
+     "w": "your",
+     "start": 7.118,
+     "end": 7.193
+    },
+    {
+     "w": "hospital",
+     "start": 7.269,
+     "end": 7.646
+    },
+    {
+     "w": "owns.",
+     "start": 7.797,
+     "end": 8.25
+    },
+    {
+     "w": "Miss",
+     "start": 8.703,
+     "end": 8.929
+    },
+    {
+     "w": "it,",
+     "start": 9.005,
+     "end": 9.307
+    },
+    {
+     "w": "and",
+     "start": 9.344,
+     "end": 9.382
+    },
+    {
+     "w": "a",
+     "start": 9.458,
+     "end": 9.495
+    },
+    {
+     "w": "patient",
+     "start": 9.533,
+     "end": 9.91
+    },
+    {
+     "w": "can",
+     "start": 9.986,
+     "end": 10.061
+    },
+    {
+     "w": "get",
+     "start": 10.137,
+     "end": 10.212
+    },
+    {
+     "w": "hurt.",
+     "start": 10.288,
+     "end": 10.967
+    },
+    {
+     "w": "RecallRouter",
+     "start": 11.269,
+     "end": 12.024
+    },
+    {
+     "w": "finds",
+     "start": 12.137,
+     "end": 12.325
+    },
+    {
+     "w": "it",
+     "start": 12.401,
+     "end": 12.476
+    },
+    {
+     "w": "inside",
+     "start": 12.552,
+     "end": 12.929
+    },
+    {
+     "w": "Jira,",
+     "start": 13.005,
+     "end": 13.608
+    },
+    {
+     "w": "and",
+     "start": 13.684,
+     "end": 13.759
+    },
+    {
+     "w": "waits",
+     "start": 13.835,
+     "end": 14.061
+    },
+    {
+     "w": "for",
+     "start": 14.099,
+     "end": 14.137
+    },
+    {
+     "w": "a",
+     "start": 14.212,
+     "end": 14.288
+    },
+    {
+     "w": "human",
+     "start": 14.363,
+     "end": 14.665
+    },
+    {
+     "w": "to",
+     "start": 14.703,
+     "end": 14.741
+    },
+    {
+     "w": "approve.",
+     "start": 14.816,
+     "end": 15.571
+    }
+   ],
+   "captions": [
+    {
+     "text": "Somewhere in this week's FDA device recalls is a Class I recall,",
+     "start": 0.25,
+     "end": 4.778,
+     "words": [
+      {
+       "w": "Somewhere",
+       "start": 0.25,
+       "end": 0.778
+      },
+      {
+       "w": "in",
+       "start": 0.854,
+       "end": 0.929
+      },
+      {
+       "w": "this",
+       "start": 1.005,
+       "end": 1.156
+      },
+      {
+       "w": "week's",
+       "start": 1.231,
+       "end": 1.458
+      },
+      {
+       "w": "FDA",
+       "start": 1.608,
+       "end": 1.986
+      },
+      {
+       "w": "device",
+       "start": 2.175,
+       "end": 2.363
+      },
+      {
+       "w": "recalls",
+       "start": 2.439,
+       "end": 2.967
+      },
+      {
+       "w": "is",
+       "start": 3.042,
+       "end": 3.118
+      },
+      {
+       "w": "a",
+       "start": 3.193,
+       "end": 3.269
+      },
+      {
+       "w": "Class I",
+       "start": 3.344,
+       "end": 3.948
+      },
+      {
+       "w": "recall,",
+       "start": 4.024,
+       "end": 4.778
+      }
+     ]
+    },
+    {
+     "text": "the most serious kind, for a machine your hospital owns.",
+     "start": 4.816,
+     "end": 8.25,
+     "words": [
+      {
+       "w": "the",
+       "start": 4.816,
+       "end": 4.854
+      },
+      {
+       "w": "most",
+       "start": 4.929,
+       "end": 5.156
+      },
+      {
+       "w": "serious",
+       "start": 5.307,
+       "end": 5.684
+      },
+      {
+       "w": "kind,",
+       "start": 5.759,
+       "end": 6.363
+      },
+      {
+       "w": "for",
+       "start": 6.439,
+       "end": 6.514
+      },
+      {
+       "w": "a",
+       "start": 6.552,
+       "end": 6.59
+      },
+      {
+       "w": "machine",
+       "start": 6.816,
+       "end": 7.042
+      },
+      {
+       "w": "your",
+       "start": 7.118,
+       "end": 7.193
+      },
+      {
+       "w": "hospital",
+       "start": 7.269,
+       "end": 7.646
+      },
+      {
+       "w": "owns.",
+       "start": 7.797,
+       "end": 8.25
+      }
+     ]
+    },
+    {
+     "text": "Miss it, and a patient can get hurt.",
+     "start": 8.703,
+     "end": 10.967,
+     "words": [
+      {
+       "w": "Miss",
+       "start": 8.703,
+       "end": 8.929
+      },
+      {
+       "w": "it,",
+       "start": 9.005,
+       "end": 9.307
+      },
+      {
+       "w": "and",
+       "start": 9.344,
+       "end": 9.382
+      },
+      {
+       "w": "a",
+       "start": 9.458,
+       "end": 9.495
+      },
+      {
+       "w": "patient",
+       "start": 9.533,
+       "end": 9.91
+      },
+      {
+       "w": "can",
+       "start": 9.986,
+       "end": 10.061
+      },
+      {
+       "w": "get",
+       "start": 10.137,
+       "end": 10.212
+      },
+      {
+       "w": "hurt.",
+       "start": 10.288,
+       "end": 10.967
+      }
+     ]
+    },
+    {
+     "text": "RecallRouter finds it inside Jira,",
+     "start": 11.269,
+     "end": 13.608,
+     "words": [
+      {
+       "w": "RecallRouter",
+       "start": 11.269,
+       "end": 12.024
+      },
+      {
+       "w": "finds",
+       "start": 12.137,
+       "end": 12.325
+      },
+      {
+       "w": "it",
+       "start": 12.401,
+       "end": 12.476
+      },
+      {
+       "w": "inside",
+       "start": 12.552,
+       "end": 12.929
+      },
+      {
+       "w": "Jira,",
+       "start": 13.005,
+       "end": 13.608
+      }
+     ]
+    },
+    {
+     "text": "and waits for a human to approve.",
+     "start": 13.684,
+     "end": 15.571,
+     "words": [
+      {
+       "w": "and",
+       "start": 13.684,
+       "end": 13.759
+      },
+      {
+       "w": "waits",
+       "start": 13.835,
+       "end": 14.061
+      },
+      {
+       "w": "for",
+       "start": 14.099,
+       "end": 14.137
+      },
+      {
+       "w": "a",
+       "start": 14.212,
+       "end": 14.288
+      },
+      {
+       "w": "human",
+       "start": 14.363,
+       "end": 14.665
+      },
+      {
+       "w": "to",
+       "start": 14.703,
+       "end": 14.741
+      },
+      {
+       "w": "approve.",
+       "start": 14.816,
+       "end": 15.571
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "chip": "BUG",
+   "title": "Matching by hand",
+   "from": 485,
+   "frames": 661,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s2.mp3",
+   "audioSec": 21.435,
+   "pauses": [
+    {
+     "start": 0.981,
+     "end": 1.402
+    },
+    {
+     "start": 4.172,
+     "end": 4.684
+    },
+    {
+     "start": 7.431,
+     "end": 7.854
+    },
+    {
+     "start": 9.248,
+     "end": 9.565
+    },
+    {
+     "start": 10.017,
+     "end": 10.267
+    },
+    {
+     "start": 11.189,
+     "end": 11.375
+    },
+    {
+     "start": 12.66,
+     "end": 13.092
+    },
+    {
+     "start": 15.77,
+     "end": 16.194
+    },
+    {
+     "start": 17.966,
+     "end": 18.418
+    },
+    {
+     "start": 18.942,
+     "end": 19.416
+    },
+    {
+     "start": 21.191,
+     "end": 21.684
+    }
+   ],
+   "words": [
+    {
+     "w": "Meet",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "Sam.",
+     "start": 0.552,
+     "end": 1.382
+    },
+    {
+     "w": "Sam",
+     "start": 1.458,
+     "end": 1.759
+    },
+    {
+     "w": "runs",
+     "start": 1.91,
+     "end": 2.061
+    },
+    {
+     "w": "biomedical",
+     "start": 2.137,
+     "end": 2.665
+    },
+    {
+     "w": "engineering",
+     "start": 2.741,
+     "end": 3.344
+    },
+    {
+     "w": "at",
+     "start": 3.42,
+     "end": 3.495
+    },
+    {
+     "w": "a",
+     "start": 3.571,
+     "end": 3.608
+    },
+    {
+     "w": "hospital.",
+     "start": 3.646,
+     "end": 4.627
+    },
+    {
+     "w": "Each",
+     "start": 4.703,
+     "end": 4.929
+    },
+    {
+     "w": "recall",
+     "start": 5.005,
+     "end": 5.382
+    },
+    {
+     "w": "names",
+     "start": 5.458,
+     "end": 5.759
+    },
+    {
+     "w": "its",
+     "start": 5.835,
+     "end": 5.91
+    },
+    {
+     "w": "devices",
+     "start": 5.986,
+     "end": 6.514
+    },
+    {
+     "w": "in",
+     "start": 6.59,
+     "end": 6.741
+    },
+    {
+     "w": "free",
+     "start": 6.854,
+     "end": 6.967
+    },
+    {
+     "w": "text:",
+     "start": 7.042,
+     "end": 7.797
+    },
+    {
+     "w": "a",
+     "start": 7.873,
+     "end": 7.948
+    },
+    {
+     "w": "UDI-DI,",
+     "start": 8.099,
+     "end": 9.558
+    },
+    {
+     "w": "a",
+     "start": 9.583,
+     "end": 9.608
+    },
+    {
+     "w": "model,",
+     "start": 9.684,
+     "end": 10.25
+    },
+    {
+     "w": "a",
+     "start": 10.288,
+     "end": 10.363
+    },
+    {
+     "w": "catalog",
+     "start": 10.59,
+     "end": 10.816
+    },
+    {
+     "w": "number,",
+     "start": 11.08,
+     "end": 11.382
+    },
+    {
+     "w": "buried",
+     "start": 11.42,
+     "end": 11.797
+    },
+    {
+     "w": "mid-paragraph.",
+     "start": 11.91,
+     "end": 13.118
+    },
+    {
+     "w": "Sam's",
+     "start": 13.156,
+     "end": 13.533
+    },
+    {
+     "w": "fleet",
+     "start": 13.722,
+     "end": 13.91
+    },
+    {
+     "w": "sits",
+     "start": 13.986,
+     "end": 14.212
+    },
+    {
+     "w": "in",
+     "start": 14.25,
+     "end": 14.288
+    },
+    {
+     "w": "a",
+     "start": 14.439,
+     "end": 14.489
+    },
+    {
+     "w": "separate",
+     "start": 14.54,
+     "end": 14.816
+    },
+    {
+     "w": "asset",
+     "start": 14.892,
+     "end": 15.193
+    },
+    {
+     "w": "register.",
+     "start": 15.684,
+     "end": 16.212
+    },
+    {
+     "w": "So",
+     "start": 16.25,
+     "end": 16.401
+    },
+    {
+     "w": "Sam",
+     "start": 16.476,
+     "end": 16.778
+    },
+    {
+     "w": "matches",
+     "start": 16.967,
+     "end": 17.156
+    },
+    {
+     "w": "them",
+     "start": 17.231,
+     "end": 17.307
+    },
+    {
+     "w": "by",
+     "start": 17.382,
+     "end": 17.533
+    },
+    {
+     "w": "hand.",
+     "start": 17.948,
+     "end": 18.514
+    },
+    {
+     "w": "Slow.",
+     "start": 18.929,
+     "end": 19.382
+    },
+    {
+     "w": "And",
+     "start": 19.42,
+     "end": 19.571
+    },
+    {
+     "w": "one",
+     "start": 19.646,
+     "end": 19.797
+    },
+    {
+     "w": "miss",
+     "start": 19.873,
+     "end": 20.175
+    },
+    {
+     "w": "is",
+     "start": 20.25,
+     "end": 20.401
+    },
+    {
+     "w": "all",
+     "start": 20.476,
+     "end": 20.552
+    },
+    {
+     "w": "it",
+     "start": 20.627,
+     "end": 20.703
+    },
+    {
+     "w": "takes.",
+     "start": 20.778,
+     "end": 21.684
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "Meet",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "Sam.",
+     "start": 0.552,
+     "end": 1.382
+    },
+    {
+     "w": "Sam",
+     "start": 1.458,
+     "end": 1.759
+    },
+    {
+     "w": "runs",
+     "start": 1.91,
+     "end": 2.061
+    },
+    {
+     "w": "biomedical",
+     "start": 2.137,
+     "end": 2.665
+    },
+    {
+     "w": "engineering",
+     "start": 2.741,
+     "end": 3.344
+    },
+    {
+     "w": "at",
+     "start": 3.42,
+     "end": 3.495
+    },
+    {
+     "w": "a",
+     "start": 3.571,
+     "end": 3.608
+    },
+    {
+     "w": "hospital.",
+     "start": 3.646,
+     "end": 4.627
+    },
+    {
+     "w": "Each",
+     "start": 4.703,
+     "end": 4.929
+    },
+    {
+     "w": "recall",
+     "start": 5.005,
+     "end": 5.382
+    },
+    {
+     "w": "names",
+     "start": 5.458,
+     "end": 5.759
+    },
+    {
+     "w": "its",
+     "start": 5.835,
+     "end": 5.91
+    },
+    {
+     "w": "devices",
+     "start": 5.986,
+     "end": 6.514
+    },
+    {
+     "w": "in",
+     "start": 6.59,
+     "end": 6.741
+    },
+    {
+     "w": "free",
+     "start": 6.854,
+     "end": 6.967
+    },
+    {
+     "w": "text:",
+     "start": 7.042,
+     "end": 7.797
+    },
+    {
+     "w": "a",
+     "start": 7.873,
+     "end": 7.948
+    },
+    {
+     "w": "U-D-I",
+     "start": 8.099,
+     "end": 8.627
+    },
+    {
+     "w": "D-I,",
+     "start": 8.703,
+     "end": 9.558
+    },
+    {
+     "w": "a",
+     "start": 9.583,
+     "end": 9.608
+    },
+    {
+     "w": "model,",
+     "start": 9.684,
+     "end": 10.25
+    },
+    {
+     "w": "a",
+     "start": 10.288,
+     "end": 10.363
+    },
+    {
+     "w": "catalog",
+     "start": 10.59,
+     "end": 10.816
+    },
+    {
+     "w": "number,",
+     "start": 11.08,
+     "end": 11.382
+    },
+    {
+     "w": "buried",
+     "start": 11.42,
+     "end": 11.797
+    },
+    {
+     "w": "mid-paragraph.",
+     "start": 11.91,
+     "end": 13.118
+    },
+    {
+     "w": "Sam's",
+     "start": 13.156,
+     "end": 13.533
+    },
+    {
+     "w": "fleet",
+     "start": 13.722,
+     "end": 13.91
+    },
+    {
+     "w": "sits",
+     "start": 13.986,
+     "end": 14.212
+    },
+    {
+     "w": "in",
+     "start": 14.25,
+     "end": 14.288
+    },
+    {
+     "w": "a",
+     "start": 14.439,
+     "end": 14.489
+    },
+    {
+     "w": "separate",
+     "start": 14.54,
+     "end": 14.816
+    },
+    {
+     "w": "asset",
+     "start": 14.892,
+     "end": 15.193
+    },
+    {
+     "w": "register.",
+     "start": 15.684,
+     "end": 16.212
+    },
+    {
+     "w": "So",
+     "start": 16.25,
+     "end": 16.401
+    },
+    {
+     "w": "Sam",
+     "start": 16.476,
+     "end": 16.778
+    },
+    {
+     "w": "matches",
+     "start": 16.967,
+     "end": 17.156
+    },
+    {
+     "w": "them",
+     "start": 17.231,
+     "end": 17.307
+    },
+    {
+     "w": "by",
+     "start": 17.382,
+     "end": 17.533
+    },
+    {
+     "w": "hand.",
+     "start": 17.948,
+     "end": 18.514
+    },
+    {
+     "w": "Slow.",
+     "start": 18.929,
+     "end": 19.382
+    },
+    {
+     "w": "And",
+     "start": 19.42,
+     "end": 19.571
+    },
+    {
+     "w": "one",
+     "start": 19.646,
+     "end": 19.797
+    },
+    {
+     "w": "miss",
+     "start": 19.873,
+     "end": 20.175
+    },
+    {
+     "w": "is",
+     "start": 20.25,
+     "end": 20.401
+    },
+    {
+     "w": "all",
+     "start": 20.476,
+     "end": 20.552
+    },
+    {
+     "w": "it",
+     "start": 20.627,
+     "end": 20.703
+    },
+    {
+     "w": "takes.",
+     "start": 20.778,
+     "end": 21.684
+    }
+   ],
+   "captions": [
+    {
+     "text": "Meet Sam.",
+     "start": 0.25,
+     "end": 1.382,
+     "words": [
+      {
+       "w": "Meet",
+       "start": 0.25,
+       "end": 0.476
+      },
+      {
+       "w": "Sam.",
+       "start": 0.552,
+       "end": 1.382
+      }
+     ]
+    },
+    {
+     "text": "Sam runs biomedical engineering at a hospital.",
+     "start": 1.458,
+     "end": 4.627,
+     "words": [
+      {
+       "w": "Sam",
+       "start": 1.458,
+       "end": 1.759
+      },
+      {
+       "w": "runs",
+       "start": 1.91,
+       "end": 2.061
+      },
+      {
+       "w": "biomedical",
+       "start": 2.137,
+       "end": 2.665
+      },
+      {
+       "w": "engineering",
+       "start": 2.741,
+       "end": 3.344
+      },
+      {
+       "w": "at",
+       "start": 3.42,
+       "end": 3.495
+      },
+      {
+       "w": "a",
+       "start": 3.571,
+       "end": 3.608
+      },
+      {
+       "w": "hospital.",
+       "start": 3.646,
+       "end": 4.627
+      }
+     ]
+    },
+    {
+     "text": "Each recall names its devices in free text: a UDI-DI,",
+     "start": 4.703,
+     "end": 9.558,
+     "words": [
+      {
+       "w": "Each",
+       "start": 4.703,
+       "end": 4.929
+      },
+      {
+       "w": "recall",
+       "start": 5.005,
+       "end": 5.382
+      },
+      {
+       "w": "names",
+       "start": 5.458,
+       "end": 5.759
+      },
+      {
+       "w": "its",
+       "start": 5.835,
+       "end": 5.91
+      },
+      {
+       "w": "devices",
+       "start": 5.986,
+       "end": 6.514
+      },
+      {
+       "w": "in",
+       "start": 6.59,
+       "end": 6.741
+      },
+      {
+       "w": "free",
+       "start": 6.854,
+       "end": 6.967
+      },
+      {
+       "w": "text:",
+       "start": 7.042,
+       "end": 7.797
+      },
+      {
+       "w": "a",
+       "start": 7.873,
+       "end": 7.948
+      },
+      {
+       "w": "UDI-DI,",
+       "start": 8.099,
+       "end": 9.558
+      }
+     ]
+    },
+    {
+     "text": "a model, a catalog number, buried mid-paragraph.",
+     "start": 9.583,
+     "end": 13.118,
+     "words": [
+      {
+       "w": "a",
+       "start": 9.583,
+       "end": 9.608
+      },
+      {
+       "w": "model,",
+       "start": 9.684,
+       "end": 10.25
+      },
+      {
+       "w": "a",
+       "start": 10.288,
+       "end": 10.363
+      },
+      {
+       "w": "catalog",
+       "start": 10.59,
+       "end": 10.816
+      },
+      {
+       "w": "number,",
+       "start": 11.08,
+       "end": 11.382
+      },
+      {
+       "w": "buried",
+       "start": 11.42,
+       "end": 11.797
+      },
+      {
+       "w": "mid-paragraph.",
+       "start": 11.91,
+       "end": 13.118
+      }
+     ]
+    },
+    {
+     "text": "Sam's fleet sits in a separate asset register.",
+     "start": 13.156,
+     "end": 16.212,
+     "words": [
+      {
+       "w": "Sam's",
+       "start": 13.156,
+       "end": 13.533
+      },
+      {
+       "w": "fleet",
+       "start": 13.722,
+       "end": 13.91
+      },
+      {
+       "w": "sits",
+       "start": 13.986,
+       "end": 14.212
+      },
+      {
+       "w": "in",
+       "start": 14.25,
+       "end": 14.288
+      },
+      {
+       "w": "a",
+       "start": 14.439,
+       "end": 14.489
+      },
+      {
+       "w": "separate",
+       "start": 14.54,
+       "end": 14.816
+      },
+      {
+       "w": "asset",
+       "start": 14.892,
+       "end": 15.193
+      },
+      {
+       "w": "register.",
+       "start": 15.684,
+       "end": 16.212
+      }
+     ]
+    },
+    {
+     "text": "So Sam matches them by hand.",
+     "start": 16.25,
+     "end": 18.514,
+     "words": [
+      {
+       "w": "So",
+       "start": 16.25,
+       "end": 16.401
+      },
+      {
+       "w": "Sam",
+       "start": 16.476,
+       "end": 16.778
+      },
+      {
+       "w": "matches",
+       "start": 16.967,
+       "end": 17.156
+      },
+      {
+       "w": "them",
+       "start": 17.231,
+       "end": 17.307
+      },
+      {
+       "w": "by",
+       "start": 17.382,
+       "end": 17.533
+      },
+      {
+       "w": "hand.",
+       "start": 17.948,
+       "end": 18.514
+      }
+     ]
+    },
+    {
+     "text": "Slow.",
+     "start": 18.929,
+     "end": 19.382,
+     "words": [
+      {
+       "w": "Slow.",
+       "start": 18.929,
+       "end": 19.382
+      }
+     ]
+    },
+    {
+     "text": "And one miss is all it takes.",
+     "start": 19.42,
+     "end": 21.684,
+     "words": [
+      {
+       "w": "And",
+       "start": 19.42,
+       "end": 19.571
+      },
+      {
+       "w": "one",
+       "start": 19.646,
+       "end": 19.797
+      },
+      {
+       "w": "miss",
+       "start": 19.873,
+       "end": 20.175
+      },
+      {
+       "w": "is",
+       "start": 20.25,
+       "end": 20.401
+      },
+      {
+       "w": "all",
+       "start": 20.476,
+       "end": 20.552
+      },
+      {
+       "w": "it",
+       "start": 20.627,
+       "end": 20.703
+      },
+      {
+       "w": "takes.",
+       "start": 20.778,
+       "end": 21.684
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "chip": "FIX",
+   "title": "Code reads, code matches",
+   "from": 1146,
+   "frames": 602,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s3.mp3",
+   "audioSec": 19.477,
+   "pauses": [
+    {
+     "start": 2.634,
+     "end": 3.251
+    },
+    {
+     "start": 6.392,
+     "end": 6.975
+    },
+    {
+     "start": 7.699,
+     "end": 7.893
+    },
+    {
+     "start": 8.714,
+     "end": 9.027
+    },
+    {
+     "start": 11.765,
+     "end": 12.358
+    },
+    {
+     "start": 14.374,
+     "end": 14.959
+    },
+    {
+     "start": 17.403,
+     "end": 17.604
+    },
+    {
+     "start": 19.226,
+     "end": 19.722
+    }
+   ],
+   "words": [
+    {
+     "w": "RecallRouter",
+     "start": 0.25,
+     "end": 1.08
+    },
+    {
+     "w": "is",
+     "start": 1.156,
+     "end": 1.307
+    },
+    {
+     "w": "an",
+     "start": 1.344,
+     "end": 1.382
+    },
+    {
+     "w": "Atlassian",
+     "start": 1.458,
+     "end": 1.986
+    },
+    {
+     "w": "Forge",
+     "start": 2.061,
+     "end": 2.363
+    },
+    {
+     "w": "app.",
+     "start": 2.439,
+     "end": 3.193
+    },
+    {
+     "w": "Every",
+     "start": 3.269,
+     "end": 3.495
+    },
+    {
+     "w": "hour",
+     "start": 3.571,
+     "end": 3.873
+    },
+    {
+     "w": "it",
+     "start": 3.948,
+     "end": 4.099
+    },
+    {
+     "w": "pulls",
+     "start": 4.212,
+     "end": 4.401
+    },
+    {
+     "w": "new",
+     "start": 4.476,
+     "end": 4.627
+    },
+    {
+     "w": "recalls",
+     "start": 4.703,
+     "end": 5.156
+    },
+    {
+     "w": "from",
+     "start": 5.269,
+     "end": 5.382
+    },
+    {
+     "w": "openFDA.",
+     "start": 5.458,
+     "end": 6.929
+    },
+    {
+     "w": "Plain",
+     "start": 6.967,
+     "end": 7.269
+    },
+    {
+     "w": "code,",
+     "start": 7.344,
+     "end": 7.91
+    },
+    {
+     "w": "not",
+     "start": 7.948,
+     "end": 8.175
+    },
+    {
+     "w": "AI,",
+     "start": 8.325,
+     "end": 9.042
+    },
+    {
+     "w": "reads",
+     "start": 9.08,
+     "end": 9.307
+    },
+    {
+     "w": "out",
+     "start": 9.382,
+     "end": 9.458
+    },
+    {
+     "w": "the",
+     "start": 9.533,
+     "end": 9.608
+    },
+    {
+     "w": "identifiers",
+     "start": 9.684,
+     "end": 10.439
+    },
+    {
+     "w": "and",
+     "start": 10.514,
+     "end": 10.665
+    },
+    {
+     "w": "matches",
+     "start": 10.816,
+     "end": 10.967
+    },
+    {
+     "w": "them",
+     "start": 11.042,
+     "end": 11.193
+    },
+    {
+     "w": "to",
+     "start": 11.231,
+     "end": 11.269
+    },
+    {
+     "w": "the",
+     "start": 11.344,
+     "end": 11.42
+    },
+    {
+     "w": "fleet.",
+     "start": 11.873,
+     "end": 12.363
+    },
+    {
+     "w": "Each",
+     "start": 12.401,
+     "end": 12.627
+    },
+    {
+     "w": "match",
+     "start": 12.778,
+     "end": 12.929
+    },
+    {
+     "w": "becomes",
+     "start": 13.005,
+     "end": 13.231
+    },
+    {
+     "w": "a",
+     "start": 13.382,
+     "end": 13.508
+    },
+    {
+     "w": "draft",
+     "start": 13.634,
+     "end": 13.759
+    },
+    {
+     "w": "work",
+     "start": 13.873,
+     "end": 13.986
+    },
+    {
+     "w": "order.",
+     "start": 14.061,
+     "end": 14.929
+    },
+    {
+     "w": "Priority",
+     "start": 14.967,
+     "end": 15.571
+    },
+    {
+     "w": "follows",
+     "start": 15.722,
+     "end": 15.923
+    },
+    {
+     "w": "the",
+     "start": 15.974,
+     "end": 16.024
+    },
+    {
+     "w": "FDA",
+     "start": 16.175,
+     "end": 16.627
+    },
+    {
+     "w": "recall",
+     "start": 16.816,
+     "end": 17.005
+    },
+    {
+     "w": "class,",
+     "start": 17.307,
+     "end": 17.646
+    },
+    {
+     "w": "signed",
+     "start": 17.684,
+     "end": 17.91
+    },
+    {
+     "w": "off",
+     "start": 17.986,
+     "end": 18.137
+    },
+    {
+     "w": "by",
+     "start": 18.212,
+     "end": 18.288
+    },
+    {
+     "w": "our",
+     "start": 18.363,
+     "end": 18.439
+    },
+    {
+     "w": "clinical",
+     "start": 18.514,
+     "end": 18.892
+    },
+    {
+     "w": "lead.",
+     "start": 19.307,
+     "end": 19.797
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "RecallRouter",
+     "start": 0.25,
+     "end": 1.08
+    },
+    {
+     "w": "is",
+     "start": 1.156,
+     "end": 1.307
+    },
+    {
+     "w": "an",
+     "start": 1.344,
+     "end": 1.382
+    },
+    {
+     "w": "Atlassian",
+     "start": 1.458,
+     "end": 1.986
+    },
+    {
+     "w": "Forge",
+     "start": 2.061,
+     "end": 2.363
+    },
+    {
+     "w": "app.",
+     "start": 2.439,
+     "end": 3.193
+    },
+    {
+     "w": "Every",
+     "start": 3.269,
+     "end": 3.495
+    },
+    {
+     "w": "hour",
+     "start": 3.571,
+     "end": 3.873
+    },
+    {
+     "w": "it",
+     "start": 3.948,
+     "end": 4.099
+    },
+    {
+     "w": "pulls",
+     "start": 4.212,
+     "end": 4.401
+    },
+    {
+     "w": "new",
+     "start": 4.476,
+     "end": 4.627
+    },
+    {
+     "w": "recalls",
+     "start": 4.703,
+     "end": 5.156
+    },
+    {
+     "w": "from",
+     "start": 5.269,
+     "end": 5.382
+    },
+    {
+     "w": "open",
+     "start": 5.458,
+     "end": 5.684
+    },
+    {
+     "w": "F-D-A.",
+     "start": 5.91,
+     "end": 6.929
+    },
+    {
+     "w": "Plain",
+     "start": 6.967,
+     "end": 7.269
+    },
+    {
+     "w": "code,",
+     "start": 7.344,
+     "end": 7.91
+    },
+    {
+     "w": "not",
+     "start": 7.948,
+     "end": 8.175
+    },
+    {
+     "w": "A-I,",
+     "start": 8.325,
+     "end": 9.042
+    },
+    {
+     "w": "reads",
+     "start": 9.08,
+     "end": 9.307
+    },
+    {
+     "w": "out",
+     "start": 9.382,
+     "end": 9.458
+    },
+    {
+     "w": "the",
+     "start": 9.533,
+     "end": 9.608
+    },
+    {
+     "w": "identifiers",
+     "start": 9.684,
+     "end": 10.439
+    },
+    {
+     "w": "and",
+     "start": 10.514,
+     "end": 10.665
+    },
+    {
+     "w": "matches",
+     "start": 10.816,
+     "end": 10.967
+    },
+    {
+     "w": "them",
+     "start": 11.042,
+     "end": 11.193
+    },
+    {
+     "w": "to",
+     "start": 11.231,
+     "end": 11.269
+    },
+    {
+     "w": "the",
+     "start": 11.344,
+     "end": 11.42
+    },
+    {
+     "w": "fleet.",
+     "start": 11.873,
+     "end": 12.363
+    },
+    {
+     "w": "Each",
+     "start": 12.401,
+     "end": 12.627
+    },
+    {
+     "w": "match",
+     "start": 12.778,
+     "end": 12.929
+    },
+    {
+     "w": "becomes",
+     "start": 13.005,
+     "end": 13.231
+    },
+    {
+     "w": "a",
+     "start": 13.382,
+     "end": 13.508
+    },
+    {
+     "w": "draft",
+     "start": 13.634,
+     "end": 13.759
+    },
+    {
+     "w": "work",
+     "start": 13.873,
+     "end": 13.986
+    },
+    {
+     "w": "order.",
+     "start": 14.061,
+     "end": 14.929
+    },
+    {
+     "w": "Priority",
+     "start": 14.967,
+     "end": 15.571
+    },
+    {
+     "w": "follows",
+     "start": 15.722,
+     "end": 15.923
+    },
+    {
+     "w": "the",
+     "start": 15.974,
+     "end": 16.024
+    },
+    {
+     "w": "F-D-A",
+     "start": 16.175,
+     "end": 16.627
+    },
+    {
+     "w": "recall",
+     "start": 16.816,
+     "end": 17.005
+    },
+    {
+     "w": "class,",
+     "start": 17.307,
+     "end": 17.646
+    },
+    {
+     "w": "signed",
+     "start": 17.684,
+     "end": 17.91
+    },
+    {
+     "w": "off",
+     "start": 17.986,
+     "end": 18.137
+    },
+    {
+     "w": "by",
+     "start": 18.212,
+     "end": 18.288
+    },
+    {
+     "w": "our",
+     "start": 18.363,
+     "end": 18.439
+    },
+    {
+     "w": "clinical",
+     "start": 18.514,
+     "end": 18.892
+    },
+    {
+     "w": "lead.",
+     "start": 19.307,
+     "end": 19.797
+    }
+   ],
+   "captions": [
+    {
+     "text": "RecallRouter is an Atlassian Forge app.",
+     "start": 0.25,
+     "end": 3.193,
+     "words": [
+      {
+       "w": "RecallRouter",
+       "start": 0.25,
+       "end": 1.08
+      },
+      {
+       "w": "is",
+       "start": 1.156,
+       "end": 1.307
+      },
+      {
+       "w": "an",
+       "start": 1.344,
+       "end": 1.382
+      },
+      {
+       "w": "Atlassian",
+       "start": 1.458,
+       "end": 1.986
+      },
+      {
+       "w": "Forge",
+       "start": 2.061,
+       "end": 2.363
+      },
+      {
+       "w": "app.",
+       "start": 2.439,
+       "end": 3.193
+      }
+     ]
+    },
+    {
+     "text": "Every hour it pulls new recalls from openFDA.",
+     "start": 3.269,
+     "end": 6.929,
+     "words": [
+      {
+       "w": "Every",
+       "start": 3.269,
+       "end": 3.495
+      },
+      {
+       "w": "hour",
+       "start": 3.571,
+       "end": 3.873
+      },
+      {
+       "w": "it",
+       "start": 3.948,
+       "end": 4.099
+      },
+      {
+       "w": "pulls",
+       "start": 4.212,
+       "end": 4.401
+      },
+      {
+       "w": "new",
+       "start": 4.476,
+       "end": 4.627
+      },
+      {
+       "w": "recalls",
+       "start": 4.703,
+       "end": 5.156
+      },
+      {
+       "w": "from",
+       "start": 5.269,
+       "end": 5.382
+      },
+      {
+       "w": "openFDA.",
+       "start": 5.458,
+       "end": 6.929
+      }
+     ]
+    },
+    {
+     "text": "Plain code, not AI,",
+     "start": 6.967,
+     "end": 9.042,
+     "words": [
+      {
+       "w": "Plain",
+       "start": 6.967,
+       "end": 7.269
+      },
+      {
+       "w": "code,",
+       "start": 7.344,
+       "end": 7.91
+      },
+      {
+       "w": "not",
+       "start": 7.948,
+       "end": 8.175
+      },
+      {
+       "w": "AI,",
+       "start": 8.325,
+       "end": 9.042
+      }
+     ]
+    },
+    {
+     "text": "reads out the identifiers and matches them to the fleet.",
+     "start": 9.08,
+     "end": 12.363,
+     "words": [
+      {
+       "w": "reads",
+       "start": 9.08,
+       "end": 9.307
+      },
+      {
+       "w": "out",
+       "start": 9.382,
+       "end": 9.458
+      },
+      {
+       "w": "the",
+       "start": 9.533,
+       "end": 9.608
+      },
+      {
+       "w": "identifiers",
+       "start": 9.684,
+       "end": 10.439
+      },
+      {
+       "w": "and",
+       "start": 10.514,
+       "end": 10.665
+      },
+      {
+       "w": "matches",
+       "start": 10.816,
+       "end": 10.967
+      },
+      {
+       "w": "them",
+       "start": 11.042,
+       "end": 11.193
+      },
+      {
+       "w": "to",
+       "start": 11.231,
+       "end": 11.269
+      },
+      {
+       "w": "the",
+       "start": 11.344,
+       "end": 11.42
+      },
+      {
+       "w": "fleet.",
+       "start": 11.873,
+       "end": 12.363
+      }
+     ]
+    },
+    {
+     "text": "Each match becomes a draft work order.",
+     "start": 12.401,
+     "end": 14.929,
+     "words": [
+      {
+       "w": "Each",
+       "start": 12.401,
+       "end": 12.627
+      },
+      {
+       "w": "match",
+       "start": 12.778,
+       "end": 12.929
+      },
+      {
+       "w": "becomes",
+       "start": 13.005,
+       "end": 13.231
+      },
+      {
+       "w": "a",
+       "start": 13.382,
+       "end": 13.508
+      },
+      {
+       "w": "draft",
+       "start": 13.634,
+       "end": 13.759
+      },
+      {
+       "w": "work",
+       "start": 13.873,
+       "end": 13.986
+      },
+      {
+       "w": "order.",
+       "start": 14.061,
+       "end": 14.929
+      }
+     ]
+    },
+    {
+     "text": "Priority follows the FDA recall class,",
+     "start": 14.967,
+     "end": 17.646,
+     "words": [
+      {
+       "w": "Priority",
+       "start": 14.967,
+       "end": 15.571
+      },
+      {
+       "w": "follows",
+       "start": 15.722,
+       "end": 15.923
+      },
+      {
+       "w": "the",
+       "start": 15.974,
+       "end": 16.024
+      },
+      {
+       "w": "FDA",
+       "start": 16.175,
+       "end": 16.627
+      },
+      {
+       "w": "recall",
+       "start": 16.816,
+       "end": 17.005
+      },
+      {
+       "w": "class,",
+       "start": 17.307,
+       "end": 17.646
+      }
+     ]
+    },
+    {
+     "text": "signed off by our clinical lead.",
+     "start": 17.684,
+     "end": 19.797,
+     "words": [
+      {
+       "w": "signed",
+       "start": 17.684,
+       "end": 17.91
+      },
+      {
+       "w": "off",
+       "start": 17.986,
+       "end": 18.137
+      },
+      {
+       "w": "by",
+       "start": 18.212,
+       "end": 18.288
+      },
+      {
+       "w": "our",
+       "start": 18.363,
+       "end": 18.439
+      },
+      {
+       "w": "clinical",
+       "start": 18.514,
+       "end": 18.892
+      },
+      {
+       "w": "lead.",
+       "start": 19.307,
+       "end": 19.797
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "chip": "LIVE",
+   "title": "Live on Jira Cloud",
+   "from": 1748,
+   "frames": 430,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s4.mp3",
+   "audioSec": 13.44,
+   "pauses": [
+    {
+     "start": 0.912,
+     "end": 1.167
+    },
+    {
+     "start": 2.61,
+     "end": 3.186
+    },
+    {
+     "start": 4.396,
+     "end": 4.846
+    },
+    {
+     "start": 8.789,
+     "end": 9.358
+    },
+    {
+     "start": 11.942,
+     "end": 12.276
+    },
+    {
+     "start": 13.242,
+     "end": 13.684
+    }
+   ],
+   "words": [
+    {
+     "w": "Here",
+     "start": 0.25,
+     "end": 0.401
+    },
+    {
+     "w": "it",
+     "start": 0.476,
+     "end": 0.552
+    },
+    {
+     "w": "is,",
+     "start": 0.627,
+     "end": 1.156
+    },
+    {
+     "w": "live",
+     "start": 1.231,
+     "end": 1.533
+    },
+    {
+     "w": "on",
+     "start": 1.608,
+     "end": 1.759
+    },
+    {
+     "w": "Jira",
+     "start": 1.835,
+     "end": 2.137
+    },
+    {
+     "w": "Cloud.",
+     "start": 2.212,
+     "end": 3.118
+    },
+    {
+     "w": "We",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "load",
+     "start": 3.344,
+     "end": 3.495
+    },
+    {
+     "w": "a",
+     "start": 3.571,
+     "end": 3.646
+    },
+    {
+     "w": "demo",
+     "start": 3.797,
+     "end": 3.948
+    },
+    {
+     "w": "batch:",
+     "start": 4.024,
+     "end": 4.778
+    },
+    {
+     "w": "200",
+     "start": 4.854,
+     "end": 5.382
+    },
+    {
+     "w": "real",
+     "start": 5.458,
+     "end": 5.684
+    },
+    {
+     "w": "recalls",
+     "start": 5.759,
+     "end": 6.288
+    },
+    {
+     "w": "against",
+     "start": 6.363,
+     "end": 6.665
+    },
+    {
+     "w": "a",
+     "start": 6.741,
+     "end": 6.816
+    },
+    {
+     "w": "500-device",
+     "start": 6.929,
+     "end": 7.797
+    },
+    {
+     "w": "synthetic",
+     "start": 7.873,
+     "end": 8.401
+    },
+    {
+     "w": "fleet.",
+     "start": 8.476,
+     "end": 9.307
+    },
+    {
+     "w": "216",
+     "start": 9.382,
+     "end": 10.439
+    },
+    {
+     "w": "drafts",
+     "start": 10.514,
+     "end": 11.042
+    },
+    {
+     "w": "land",
+     "start": 11.118,
+     "end": 11.344
+    },
+    {
+     "w": "in",
+     "start": 11.382,
+     "end": 11.42
+    },
+    {
+     "w": "the",
+     "start": 11.495,
+     "end": 11.571
+    },
+    {
+     "w": "queue,",
+     "start": 11.646,
+     "end": 12.288
+    },
+    {
+     "w": "P1",
+     "start": 12.325,
+     "end": 12.778
+    },
+    {
+     "w": "first.",
+     "start": 12.854,
+     "end": 13.759
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "Here",
+     "start": 0.25,
+     "end": 0.401
+    },
+    {
+     "w": "it",
+     "start": 0.476,
+     "end": 0.552
+    },
+    {
+     "w": "is,",
+     "start": 0.627,
+     "end": 1.156
+    },
+    {
+     "w": "live",
+     "start": 1.231,
+     "end": 1.533
+    },
+    {
+     "w": "on",
+     "start": 1.608,
+     "end": 1.759
+    },
+    {
+     "w": "Jira",
+     "start": 1.835,
+     "end": 2.137
+    },
+    {
+     "w": "Cloud.",
+     "start": 2.212,
+     "end": 3.118
+    },
+    {
+     "w": "We",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "load",
+     "start": 3.344,
+     "end": 3.495
+    },
+    {
+     "w": "a",
+     "start": 3.571,
+     "end": 3.646
+    },
+    {
+     "w": "demo",
+     "start": 3.797,
+     "end": 3.948
+    },
+    {
+     "w": "batch:",
+     "start": 4.024,
+     "end": 4.778
+    },
+    {
+     "w": "two",
+     "start": 4.854,
+     "end": 5.005
+    },
+    {
+     "w": "hundred",
+     "start": 5.08,
+     "end": 5.382
+    },
+    {
+     "w": "real",
+     "start": 5.458,
+     "end": 5.684
+    },
+    {
+     "w": "recalls",
+     "start": 5.759,
+     "end": 6.288
+    },
+    {
+     "w": "against",
+     "start": 6.363,
+     "end": 6.665
+    },
+    {
+     "w": "a",
+     "start": 6.741,
+     "end": 6.816
+    },
+    {
+     "w": "five-hundred-device",
+     "start": 6.929,
+     "end": 7.797
+    },
+    {
+     "w": "synthetic",
+     "start": 7.873,
+     "end": 8.401
+    },
+    {
+     "w": "fleet.",
+     "start": 8.476,
+     "end": 9.307
+    },
+    {
+     "w": "Two",
+     "start": 9.382,
+     "end": 9.458
+    },
+    {
+     "w": "hundred",
+     "start": 9.533,
+     "end": 9.759
+    },
+    {
+     "w": "and",
+     "start": 9.835,
+     "end": 9.91
+    },
+    {
+     "w": "sixteen",
+     "start": 9.986,
+     "end": 10.439
+    },
+    {
+     "w": "drafts",
+     "start": 10.514,
+     "end": 11.042
+    },
+    {
+     "w": "land",
+     "start": 11.118,
+     "end": 11.344
+    },
+    {
+     "w": "in",
+     "start": 11.382,
+     "end": 11.42
+    },
+    {
+     "w": "the",
+     "start": 11.495,
+     "end": 11.571
+    },
+    {
+     "w": "queue,",
+     "start": 11.646,
+     "end": 12.288
+    },
+    {
+     "w": "P-one",
+     "start": 12.325,
+     "end": 12.778
+    },
+    {
+     "w": "first.",
+     "start": 12.854,
+     "end": 13.759
+    }
+   ],
+   "captions": [
+    {
+     "text": "Here it is, live on Jira Cloud.",
+     "start": 0.25,
+     "end": 3.118,
+     "words": [
+      {
+       "w": "Here",
+       "start": 0.25,
+       "end": 0.401
+      },
+      {
+       "w": "it",
+       "start": 0.476,
+       "end": 0.552
+      },
+      {
+       "w": "is,",
+       "start": 0.627,
+       "end": 1.156
+      },
+      {
+       "w": "live",
+       "start": 1.231,
+       "end": 1.533
+      },
+      {
+       "w": "on",
+       "start": 1.608,
+       "end": 1.759
+      },
+      {
+       "w": "Jira",
+       "start": 1.835,
+       "end": 2.137
+      },
+      {
+       "w": "Cloud.",
+       "start": 2.212,
+       "end": 3.118
+      }
+     ]
+    },
+    {
+     "text": "We load a demo batch: 200 real recalls",
+     "start": 3.193,
+     "end": 6.288,
+     "words": [
+      {
+       "w": "We",
+       "start": 3.193,
+       "end": 3.269
+      },
+      {
+       "w": "load",
+       "start": 3.344,
+       "end": 3.495
+      },
+      {
+       "w": "a",
+       "start": 3.571,
+       "end": 3.646
+      },
+      {
+       "w": "demo",
+       "start": 3.797,
+       "end": 3.948
+      },
+      {
+       "w": "batch:",
+       "start": 4.024,
+       "end": 4.778
+      },
+      {
+       "w": "200",
+       "start": 4.854,
+       "end": 5.382
+      },
+      {
+       "w": "real",
+       "start": 5.458,
+       "end": 5.684
+      },
+      {
+       "w": "recalls",
+       "start": 5.759,
+       "end": 6.288
+      }
+     ]
+    },
+    {
+     "text": "against a 500-device synthetic fleet.",
+     "start": 6.363,
+     "end": 9.307,
+     "words": [
+      {
+       "w": "against",
+       "start": 6.363,
+       "end": 6.665
+      },
+      {
+       "w": "a",
+       "start": 6.741,
+       "end": 6.816
+      },
+      {
+       "w": "500-device",
+       "start": 6.929,
+       "end": 7.797
+      },
+      {
+       "w": "synthetic",
+       "start": 7.873,
+       "end": 8.401
+      },
+      {
+       "w": "fleet.",
+       "start": 8.476,
+       "end": 9.307
+      }
+     ]
+    },
+    {
+     "text": "216 drafts land in the queue, P1 first.",
+     "start": 9.382,
+     "end": 13.759,
+     "words": [
+      {
+       "w": "216",
+       "start": 9.382,
+       "end": 10.439
+      },
+      {
+       "w": "drafts",
+       "start": 10.514,
+       "end": 11.042
+      },
+      {
+       "w": "land",
+       "start": 11.118,
+       "end": 11.344
+      },
+      {
+       "w": "in",
+       "start": 11.382,
+       "end": 11.42
+      },
+      {
+       "w": "the",
+       "start": 11.495,
+       "end": 11.571
+      },
+      {
+       "w": "queue,",
+       "start": 11.646,
+       "end": 12.288
+      },
+      {
+       "w": "P1",
+       "start": 12.325,
+       "end": 12.778
+      },
+      {
+       "w": "first.",
+       "start": 12.854,
+       "end": 13.759
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "chip": "SAFETY GATE",
+   "title": "Approve stays locked",
+   "from": 2178,
+   "frames": 541,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s5.mp3",
+   "audioSec": 17.441,
+   "pauses": [
+    {
+     "start": 1.362,
+     "end": 1.819
+    },
+    {
+     "start": 4.953,
+     "end": 5.297
+    },
+    {
+     "start": 6.739,
+     "end": 7.299
+    },
+    {
+     "start": 8.095,
+     "end": 8.27
+    },
+    {
+     "start": 9.425,
+     "end": 9.666
+    },
+    {
+     "start": 10.652,
+     "end": 11.125
+    },
+    {
+     "start": 12.808,
+     "end": 13.325
+    },
+    {
+     "start": 13.801,
+     "end": 14.027
+    },
+    {
+     "start": 15.591,
+     "end": 15.849
+    },
+    {
+     "start": 17.241,
+     "end": 17.684
+    }
+   ],
+   "words": [
+    {
+     "w": "Now",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "the",
+     "start": 0.552,
+     "end": 0.627
+    },
+    {
+     "w": "safety",
+     "start": 0.703,
+     "end": 1.005
+    },
+    {
+     "w": "gate.",
+     "start": 1.08,
+     "end": 1.759
+    },
+    {
+     "w": "Approve",
+     "start": 1.91,
+     "end": 2.212
+    },
+    {
+     "w": "stays",
+     "start": 2.288,
+     "end": 2.59
+    },
+    {
+     "w": "grey",
+     "start": 2.665,
+     "end": 3.042
+    },
+    {
+     "w": "until",
+     "start": 3.193,
+     "end": 3.344
+    },
+    {
+     "w": "the",
+     "start": 3.42,
+     "end": 3.495
+    },
+    {
+     "w": "signed-in",
+     "start": 3.571,
+     "end": 3.948
+    },
+    {
+     "w": "engineer",
+     "start": 4.024,
+     "end": 4.552
+    },
+    {
+     "w": "ticks:",
+     "start": 4.627,
+     "end": 5.231
+    },
+    {
+     "w": "I",
+     "start": 5.307,
+     "end": 5.458
+    },
+    {
+     "w": "checked",
+     "start": 5.533,
+     "end": 5.759
+    },
+    {
+     "w": "the",
+     "start": 5.835,
+     "end": 5.91
+    },
+    {
+     "w": "physical",
+     "start": 6.099,
+     "end": 6.288
+    },
+    {
+     "w": "label.",
+     "start": 6.363,
+     "end": 7.269
+    },
+    {
+     "w": "A",
+     "start": 7.344,
+     "end": 7.42
+    },
+    {
+     "w": "weak",
+     "start": 7.533,
+     "end": 7.646
+    },
+    {
+     "w": "match,",
+     "start": 7.722,
+     "end": 8.3
+    },
+    {
+     "w": "on",
+     "start": 8.351,
+     "end": 8.401
+    },
+    {
+     "w": "product",
+     "start": 8.59,
+     "end": 8.778
+    },
+    {
+     "w": "code",
+     "start": 8.854,
+     "end": 9.005
+    },
+    {
+     "w": "alone,",
+     "start": 9.08,
+     "end": 9.646
+    },
+    {
+     "w": "needs",
+     "start": 9.684,
+     "end": 9.835
+    },
+    {
+     "w": "a",
+     "start": 9.91,
+     "end": 9.986
+    },
+    {
+     "w": "second",
+     "start": 10.175,
+     "end": 10.363
+    },
+    {
+     "w": "tick:",
+     "start": 10.703,
+     "end": 11.156
+    },
+    {
+     "w": "I",
+     "start": 11.269,
+     "end": 11.344
+    },
+    {
+     "w": "checked",
+     "start": 11.42,
+     "end": 11.495
+    },
+    {
+     "w": "the",
+     "start": 11.571,
+     "end": 11.646
+    },
+    {
+     "w": "identity",
+     "start": 11.91,
+     "end": 12.175
+    },
+    {
+     "w": "by",
+     "start": 12.288,
+     "end": 12.401
+    },
+    {
+     "w": "hand.",
+     "start": 12.816,
+     "end": 13.307
+    },
+    {
+     "w": "Skip",
+     "start": 13.382,
+     "end": 13.608
+    },
+    {
+     "w": "it,",
+     "start": 13.684,
+     "end": 14.011
+    },
+    {
+     "w": "and",
+     "start": 14.036,
+     "end": 14.061
+    },
+    {
+     "w": "the",
+     "start": 14.137,
+     "end": 14.288
+    },
+    {
+     "w": "server",
+     "start": 14.476,
+     "end": 14.665
+    },
+    {
+     "w": "blocks",
+     "start": 14.816,
+     "end": 14.967
+    },
+    {
+     "w": "the",
+     "start": 15.005,
+     "end": 15.042
+    },
+    {
+     "w": "approval,",
+     "start": 15.118,
+     "end": 15.847
+    },
+    {
+     "w": "and",
+     "start": 15.898,
+     "end": 15.948
+    },
+    {
+     "w": "writes",
+     "start": 16.024,
+     "end": 16.25
+    },
+    {
+     "w": "it",
+     "start": 16.325,
+     "end": 16.401
+    },
+    {
+     "w": "to",
+     "start": 16.439,
+     "end": 16.476
+    },
+    {
+     "w": "the",
+     "start": 16.552,
+     "end": 16.627
+    },
+    {
+     "w": "audit",
+     "start": 16.703,
+     "end": 16.929
+    },
+    {
+     "w": "log.",
+     "start": 17.005,
+     "end": 17.759
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "Now",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "the",
+     "start": 0.552,
+     "end": 0.627
+    },
+    {
+     "w": "safety",
+     "start": 0.703,
+     "end": 1.005
+    },
+    {
+     "w": "gate.",
+     "start": 1.08,
+     "end": 1.759
+    },
+    {
+     "w": "Approve",
+     "start": 1.91,
+     "end": 2.212
+    },
+    {
+     "w": "stays",
+     "start": 2.288,
+     "end": 2.59
+    },
+    {
+     "w": "grey",
+     "start": 2.665,
+     "end": 3.042
+    },
+    {
+     "w": "until",
+     "start": 3.193,
+     "end": 3.344
+    },
+    {
+     "w": "the",
+     "start": 3.42,
+     "end": 3.495
+    },
+    {
+     "w": "signed-in",
+     "start": 3.571,
+     "end": 3.948
+    },
+    {
+     "w": "engineer",
+     "start": 4.024,
+     "end": 4.552
+    },
+    {
+     "w": "ticks:",
+     "start": 4.627,
+     "end": 5.231
+    },
+    {
+     "w": "I",
+     "start": 5.307,
+     "end": 5.458
+    },
+    {
+     "w": "checked",
+     "start": 5.533,
+     "end": 5.759
+    },
+    {
+     "w": "the",
+     "start": 5.835,
+     "end": 5.91
+    },
+    {
+     "w": "physical",
+     "start": 6.099,
+     "end": 6.288
+    },
+    {
+     "w": "label.",
+     "start": 6.363,
+     "end": 7.269
+    },
+    {
+     "w": "A",
+     "start": 7.344,
+     "end": 7.42
+    },
+    {
+     "w": "weak",
+     "start": 7.533,
+     "end": 7.646
+    },
+    {
+     "w": "match,",
+     "start": 7.722,
+     "end": 8.3
+    },
+    {
+     "w": "on",
+     "start": 8.351,
+     "end": 8.401
+    },
+    {
+     "w": "product",
+     "start": 8.59,
+     "end": 8.778
+    },
+    {
+     "w": "code",
+     "start": 8.854,
+     "end": 9.005
+    },
+    {
+     "w": "alone,",
+     "start": 9.08,
+     "end": 9.646
+    },
+    {
+     "w": "needs",
+     "start": 9.684,
+     "end": 9.835
+    },
+    {
+     "w": "a",
+     "start": 9.91,
+     "end": 9.986
+    },
+    {
+     "w": "second",
+     "start": 10.175,
+     "end": 10.363
+    },
+    {
+     "w": "tick:",
+     "start": 10.703,
+     "end": 11.156
+    },
+    {
+     "w": "I",
+     "start": 11.269,
+     "end": 11.344
+    },
+    {
+     "w": "checked",
+     "start": 11.42,
+     "end": 11.495
+    },
+    {
+     "w": "the",
+     "start": 11.571,
+     "end": 11.646
+    },
+    {
+     "w": "identity",
+     "start": 11.91,
+     "end": 12.175
+    },
+    {
+     "w": "by",
+     "start": 12.288,
+     "end": 12.401
+    },
+    {
+     "w": "hand.",
+     "start": 12.816,
+     "end": 13.307
+    },
+    {
+     "w": "Skip",
+     "start": 13.382,
+     "end": 13.608
+    },
+    {
+     "w": "it,",
+     "start": 13.684,
+     "end": 14.011
+    },
+    {
+     "w": "and",
+     "start": 14.036,
+     "end": 14.061
+    },
+    {
+     "w": "the",
+     "start": 14.137,
+     "end": 14.288
+    },
+    {
+     "w": "server",
+     "start": 14.476,
+     "end": 14.665
+    },
+    {
+     "w": "blocks",
+     "start": 14.816,
+     "end": 14.967
+    },
+    {
+     "w": "the",
+     "start": 15.005,
+     "end": 15.042
+    },
+    {
+     "w": "approval,",
+     "start": 15.118,
+     "end": 15.847
+    },
+    {
+     "w": "and",
+     "start": 15.898,
+     "end": 15.948
+    },
+    {
+     "w": "writes",
+     "start": 16.024,
+     "end": 16.25
+    },
+    {
+     "w": "it",
+     "start": 16.325,
+     "end": 16.401
+    },
+    {
+     "w": "to",
+     "start": 16.439,
+     "end": 16.476
+    },
+    {
+     "w": "the",
+     "start": 16.552,
+     "end": 16.627
+    },
+    {
+     "w": "audit",
+     "start": 16.703,
+     "end": 16.929
+    },
+    {
+     "w": "log.",
+     "start": 17.005,
+     "end": 17.759
+    }
+   ],
+   "captions": [
+    {
+     "text": "Now the safety gate.",
+     "start": 0.25,
+     "end": 1.759,
+     "words": [
+      {
+       "w": "Now",
+       "start": 0.25,
+       "end": 0.476
+      },
+      {
+       "w": "the",
+       "start": 0.552,
+       "end": 0.627
+      },
+      {
+       "w": "safety",
+       "start": 0.703,
+       "end": 1.005
+      },
+      {
+       "w": "gate.",
+       "start": 1.08,
+       "end": 1.759
+      }
+     ]
+    },
+    {
+     "text": "Approve stays grey until the signed-in engineer ticks:",
+     "start": 1.91,
+     "end": 5.231,
+     "words": [
+      {
+       "w": "Approve",
+       "start": 1.91,
+       "end": 2.212
+      },
+      {
+       "w": "stays",
+       "start": 2.288,
+       "end": 2.59
+      },
+      {
+       "w": "grey",
+       "start": 2.665,
+       "end": 3.042
+      },
+      {
+       "w": "until",
+       "start": 3.193,
+       "end": 3.344
+      },
+      {
+       "w": "the",
+       "start": 3.42,
+       "end": 3.495
+      },
+      {
+       "w": "signed-in",
+       "start": 3.571,
+       "end": 3.948
+      },
+      {
+       "w": "engineer",
+       "start": 4.024,
+       "end": 4.552
+      },
+      {
+       "w": "ticks:",
+       "start": 4.627,
+       "end": 5.231
+      }
+     ]
+    },
+    {
+     "text": "I checked the physical label.",
+     "start": 5.307,
+     "end": 7.269,
+     "words": [
+      {
+       "w": "I",
+       "start": 5.307,
+       "end": 5.458
+      },
+      {
+       "w": "checked",
+       "start": 5.533,
+       "end": 5.759
+      },
+      {
+       "w": "the",
+       "start": 5.835,
+       "end": 5.91
+      },
+      {
+       "w": "physical",
+       "start": 6.099,
+       "end": 6.288
+      },
+      {
+       "w": "label.",
+       "start": 6.363,
+       "end": 7.269
+      }
+     ]
+    },
+    {
+     "text": "A weak match, on product code alone,",
+     "start": 7.344,
+     "end": 9.646,
+     "words": [
+      {
+       "w": "A",
+       "start": 7.344,
+       "end": 7.42
+      },
+      {
+       "w": "weak",
+       "start": 7.533,
+       "end": 7.646
+      },
+      {
+       "w": "match,",
+       "start": 7.722,
+       "end": 8.3
+      },
+      {
+       "w": "on",
+       "start": 8.351,
+       "end": 8.401
+      },
+      {
+       "w": "product",
+       "start": 8.59,
+       "end": 8.778
+      },
+      {
+       "w": "code",
+       "start": 8.854,
+       "end": 9.005
+      },
+      {
+       "w": "alone,",
+       "start": 9.08,
+       "end": 9.646
+      }
+     ]
+    },
+    {
+     "text": "needs a second tick: I checked the identity by hand.",
+     "start": 9.684,
+     "end": 13.307,
+     "words": [
+      {
+       "w": "needs",
+       "start": 9.684,
+       "end": 9.835
+      },
+      {
+       "w": "a",
+       "start": 9.91,
+       "end": 9.986
+      },
+      {
+       "w": "second",
+       "start": 10.175,
+       "end": 10.363
+      },
+      {
+       "w": "tick:",
+       "start": 10.703,
+       "end": 11.156
+      },
+      {
+       "w": "I",
+       "start": 11.269,
+       "end": 11.344
+      },
+      {
+       "w": "checked",
+       "start": 11.42,
+       "end": 11.495
+      },
+      {
+       "w": "the",
+       "start": 11.571,
+       "end": 11.646
+      },
+      {
+       "w": "identity",
+       "start": 11.91,
+       "end": 12.175
+      },
+      {
+       "w": "by",
+       "start": 12.288,
+       "end": 12.401
+      },
+      {
+       "w": "hand.",
+       "start": 12.816,
+       "end": 13.307
+      }
+     ]
+    },
+    {
+     "text": "Skip it, and the server blocks the approval,",
+     "start": 13.382,
+     "end": 15.847,
+     "words": [
+      {
+       "w": "Skip",
+       "start": 13.382,
+       "end": 13.608
+      },
+      {
+       "w": "it,",
+       "start": 13.684,
+       "end": 14.011
+      },
+      {
+       "w": "and",
+       "start": 14.036,
+       "end": 14.061
+      },
+      {
+       "w": "the",
+       "start": 14.137,
+       "end": 14.288
+      },
+      {
+       "w": "server",
+       "start": 14.476,
+       "end": 14.665
+      },
+      {
+       "w": "blocks",
+       "start": 14.816,
+       "end": 14.967
+      },
+      {
+       "w": "the",
+       "start": 15.005,
+       "end": 15.042
+      },
+      {
+       "w": "approval,",
+       "start": 15.118,
+       "end": 15.847
+      }
+     ]
+    },
+    {
+     "text": "and writes it to the audit log.",
+     "start": 15.898,
+     "end": 17.759,
+     "words": [
+      {
+       "w": "and",
+       "start": 15.898,
+       "end": 15.948
+      },
+      {
+       "w": "writes",
+       "start": 16.024,
+       "end": 16.25
+      },
+      {
+       "w": "it",
+       "start": 16.325,
+       "end": 16.401
+      },
+      {
+       "w": "to",
+       "start": 16.439,
+       "end": 16.476
+      },
+      {
+       "w": "the",
+       "start": 16.552,
+       "end": 16.627
+      },
+      {
+       "w": "audit",
+       "start": 16.703,
+       "end": 16.929
+      },
+      {
+       "w": "log.",
+       "start": 17.005,
+       "end": 17.759
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "chip": "REAL CASE",
+   "title": "One recall, one ticket",
+   "from": 2719,
+   "frames": 721,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s6.mp3",
+   "audioSec": 21.437,
+   "pauses": [
+    {
+     "start": 1.364,
+     "end": 1.936
+    },
+    {
+     "start": 3.775,
+     "end": 4.2
+    },
+    {
+     "start": 6.408,
+     "end": 6.996
+    },
+    {
+     "start": 9.958,
+     "end": 10.192
+    },
+    {
+     "start": 11.241,
+     "end": 11.403
+    },
+    {
+     "start": 12.033,
+     "end": 12.701
+    },
+    {
+     "start": 14.132,
+     "end": 14.364
+    },
+    {
+     "start": 16.189,
+     "end": 16.796
+    },
+    {
+     "start": 17.982,
+     "end": 18.221
+    },
+    {
+     "start": 18.766,
+     "end": 19.023
+    },
+    {
+     "start": 21.265,
+     "end": 21.684
+    }
+   ],
+   "words": [
+    {
+     "w": "One",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "real",
+     "start": 0.627,
+     "end": 0.854
+    },
+    {
+     "w": "case.",
+     "start": 0.929,
+     "end": 1.91
+    },
+    {
+     "w": "Recall",
+     "start": 2.024,
+     "end": 2.363
+    },
+    {
+     "w": "Z-1148-2025:",
+     "start": 2.514,
+     "end": 4.175
+    },
+    {
+     "w": "a",
+     "start": 4.25,
+     "end": 4.325
+    },
+    {
+     "w": "Philips",
+     "start": 4.401,
+     "end": 4.703
+    },
+    {
+     "w": "Allura",
+     "start": 4.816,
+     "end": 5.231
+    },
+    {
+     "w": "angiography",
+     "start": 5.307,
+     "end": 5.91
+    },
+    {
+     "w": "system.",
+     "start": 5.986,
+     "end": 6.967
+    },
+    {
+     "w": "Its",
+     "start": 7.08,
+     "end": 7.193
+    },
+    {
+     "w": "UDI-DI",
+     "start": 7.344,
+     "end": 8.325
+    },
+    {
+     "w": "matches",
+     "start": 8.514,
+     "end": 8.703
+    },
+    {
+     "w": "AST-00035,",
+     "start": 8.778,
+     "end": 10.187
+    },
+    {
+     "w": "in",
+     "start": 10.238,
+     "end": 10.288
+    },
+    {
+     "w": "ICU-B,",
+     "start": 10.439,
+     "end": 11.382
+    },
+    {
+     "w": "exactly.",
+     "start": 11.42,
+     "end": 12.703
+    },
+    {
+     "w": "It",
+     "start": 12.741,
+     "end": 12.778
+    },
+    {
+     "w": "is",
+     "start": 12.854,
+     "end": 12.929
+    },
+    {
+     "w": "a",
+     "start": 13.005,
+     "end": 13.042
+    },
+    {
+     "w": "Class I",
+     "start": 13.08,
+     "end": 13.608
+    },
+    {
+     "w": "recall,",
+     "start": 13.684,
+     "end": 14.401
+    },
+    {
+     "w": "so",
+     "start": 14.439,
+     "end": 14.514
+    },
+    {
+     "w": "it",
+     "start": 14.552,
+     "end": 14.59
+    },
+    {
+     "w": "is",
+     "start": 14.665,
+     "end": 14.816
+    },
+    {
+     "w": "P1,",
+     "start": 14.929,
+     "end": 15.608
+    },
+    {
+     "w": "same",
+     "start": 15.646,
+     "end": 15.873
+    },
+    {
+     "w": "day.",
+     "start": 16.325,
+     "end": 16.854
+    },
+    {
+     "w": "Sam",
+     "start": 17.005,
+     "end": 17.156
+    },
+    {
+     "w": "checks",
+     "start": 17.231,
+     "end": 17.458
+    },
+    {
+     "w": "the",
+     "start": 17.533,
+     "end": 17.608
+    },
+    {
+     "w": "label,",
+     "start": 17.91,
+     "end": 18.313
+    },
+    {
+     "w": "approves,",
+     "start": 18.413,
+     "end": 19.005
+    },
+    {
+     "w": "and",
+     "start": 19.042,
+     "end": 19.193
+    },
+    {
+     "w": "Jira",
+     "start": 19.269,
+     "end": 19.571
+    },
+    {
+     "w": "issue",
+     "start": 19.646,
+     "end": 19.948
+    },
+    {
+     "w": "KAN-1",
+     "start": 19.986,
+     "end": 20.552
+    },
+    {
+     "w": "is",
+     "start": 20.627,
+     "end": 20.703
+    },
+    {
+     "w": "created.",
+     "start": 20.778,
+     "end": 21.759
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "One",
+     "start": 0.25,
+     "end": 0.476
+    },
+    {
+     "w": "real",
+     "start": 0.627,
+     "end": 0.854
+    },
+    {
+     "w": "case.",
+     "start": 0.929,
+     "end": 1.91
+    },
+    {
+     "w": "Recall",
+     "start": 2.024,
+     "end": 2.363
+    },
+    {
+     "w": "Z",
+     "start": 2.514,
+     "end": 2.741
+    },
+    {
+     "w": "eleven",
+     "start": 2.816,
+     "end": 3.118
+    },
+    {
+     "w": "forty-eight:",
+     "start": 3.193,
+     "end": 4.175
+    },
+    {
+     "w": "a",
+     "start": 4.25,
+     "end": 4.325
+    },
+    {
+     "w": "Philips",
+     "start": 4.401,
+     "end": 4.703
+    },
+    {
+     "w": "Allura",
+     "start": 4.816,
+     "end": 5.231
+    },
+    {
+     "w": "angiography",
+     "start": 5.307,
+     "end": 5.91
+    },
+    {
+     "w": "system.",
+     "start": 5.986,
+     "end": 6.967
+    },
+    {
+     "w": "Its",
+     "start": 7.08,
+     "end": 7.193
+    },
+    {
+     "w": "U-D-I",
+     "start": 7.344,
+     "end": 7.722
+    },
+    {
+     "w": "D-I",
+     "start": 7.797,
+     "end": 8.325
+    },
+    {
+     "w": "matches",
+     "start": 8.514,
+     "end": 8.703
+    },
+    {
+     "w": "asset",
+     "start": 8.778,
+     "end": 9.156
+    },
+    {
+     "w": "thirty-five,",
+     "start": 9.231,
+     "end": 10.187
+    },
+    {
+     "w": "in",
+     "start": 10.238,
+     "end": 10.288
+    },
+    {
+     "w": "I-C-U",
+     "start": 10.439,
+     "end": 10.892
+    },
+    {
+     "w": "B,",
+     "start": 10.967,
+     "end": 11.382
+    },
+    {
+     "w": "exactly.",
+     "start": 11.42,
+     "end": 12.703
+    },
+    {
+     "w": "It",
+     "start": 12.741,
+     "end": 12.778
+    },
+    {
+     "w": "is",
+     "start": 12.854,
+     "end": 12.929
+    },
+    {
+     "w": "a",
+     "start": 13.005,
+     "end": 13.042
+    },
+    {
+     "w": "Class",
+     "start": 13.08,
+     "end": 13.382
+    },
+    {
+     "w": "One",
+     "start": 13.458,
+     "end": 13.608
+    },
+    {
+     "w": "recall,",
+     "start": 13.684,
+     "end": 14.401
+    },
+    {
+     "w": "so",
+     "start": 14.439,
+     "end": 14.514
+    },
+    {
+     "w": "it",
+     "start": 14.552,
+     "end": 14.59
+    },
+    {
+     "w": "is",
+     "start": 14.665,
+     "end": 14.816
+    },
+    {
+     "w": "P-one,",
+     "start": 14.929,
+     "end": 15.608
+    },
+    {
+     "w": "same",
+     "start": 15.646,
+     "end": 15.873
+    },
+    {
+     "w": "day.",
+     "start": 16.325,
+     "end": 16.854
+    },
+    {
+     "w": "Sam",
+     "start": 17.005,
+     "end": 17.156
+    },
+    {
+     "w": "checks",
+     "start": 17.231,
+     "end": 17.458
+    },
+    {
+     "w": "the",
+     "start": 17.533,
+     "end": 17.608
+    },
+    {
+     "w": "label,",
+     "start": 17.91,
+     "end": 18.313
+    },
+    {
+     "w": "approves,",
+     "start": 18.413,
+     "end": 19.005
+    },
+    {
+     "w": "and",
+     "start": 19.042,
+     "end": 19.193
+    },
+    {
+     "w": "Jira",
+     "start": 19.269,
+     "end": 19.571
+    },
+    {
+     "w": "issue",
+     "start": 19.646,
+     "end": 19.948
+    },
+    {
+     "w": "Kan",
+     "start": 19.986,
+     "end": 20.25
+    },
+    {
+     "w": "one",
+     "start": 20.325,
+     "end": 20.552
+    },
+    {
+     "w": "is",
+     "start": 20.627,
+     "end": 20.703
+    },
+    {
+     "w": "created.",
+     "start": 20.778,
+     "end": 21.759
+    }
+   ],
+   "captions": [
+    {
+     "text": "One real case.",
+     "start": 0.25,
+     "end": 1.91,
+     "words": [
+      {
+       "w": "One",
+       "start": 0.25,
+       "end": 0.476
+      },
+      {
+       "w": "real",
+       "start": 0.627,
+       "end": 0.854
+      },
+      {
+       "w": "case.",
+       "start": 0.929,
+       "end": 1.91
+      }
+     ]
+    },
+    {
+     "text": "Recall Z-1148-2025: a Philips Allura angiography system.",
+     "start": 2.024,
+     "end": 6.967,
+     "words": [
+      {
+       "w": "Recall",
+       "start": 2.024,
+       "end": 2.363
+      },
+      {
+       "w": "Z-1148-2025:",
+       "start": 2.514,
+       "end": 4.175
+      },
+      {
+       "w": "a",
+       "start": 4.25,
+       "end": 4.325
+      },
+      {
+       "w": "Philips",
+       "start": 4.401,
+       "end": 4.703
+      },
+      {
+       "w": "Allura",
+       "start": 4.816,
+       "end": 5.231
+      },
+      {
+       "w": "angiography",
+       "start": 5.307,
+       "end": 5.91
+      },
+      {
+       "w": "system.",
+       "start": 5.986,
+       "end": 6.967
+      }
+     ]
+    },
+    {
+     "text": "Its UDI-DI matches AST-00035, in ICU-B, exactly.",
+     "start": 7.08,
+     "end": 12.703,
+     "words": [
+      {
+       "w": "Its",
+       "start": 7.08,
+       "end": 7.193
+      },
+      {
+       "w": "UDI-DI",
+       "start": 7.344,
+       "end": 8.325
+      },
+      {
+       "w": "matches",
+       "start": 8.514,
+       "end": 8.703
+      },
+      {
+       "w": "AST-00035,",
+       "start": 8.778,
+       "end": 10.187
+      },
+      {
+       "w": "in",
+       "start": 10.238,
+       "end": 10.288
+      },
+      {
+       "w": "ICU-B,",
+       "start": 10.439,
+       "end": 11.382
+      },
+      {
+       "w": "exactly.",
+       "start": 11.42,
+       "end": 12.703
+      }
+     ]
+    },
+    {
+     "text": "It is a Class I recall, so it is P1, same day.",
+     "start": 12.741,
+     "end": 16.854,
+     "words": [
+      {
+       "w": "It",
+       "start": 12.741,
+       "end": 12.778
+      },
+      {
+       "w": "is",
+       "start": 12.854,
+       "end": 12.929
+      },
+      {
+       "w": "a",
+       "start": 13.005,
+       "end": 13.042
+      },
+      {
+       "w": "Class I",
+       "start": 13.08,
+       "end": 13.608
+      },
+      {
+       "w": "recall,",
+       "start": 13.684,
+       "end": 14.401
+      },
+      {
+       "w": "so",
+       "start": 14.439,
+       "end": 14.514
+      },
+      {
+       "w": "it",
+       "start": 14.552,
+       "end": 14.59
+      },
+      {
+       "w": "is",
+       "start": 14.665,
+       "end": 14.816
+      },
+      {
+       "w": "P1,",
+       "start": 14.929,
+       "end": 15.608
+      },
+      {
+       "w": "same",
+       "start": 15.646,
+       "end": 15.873
+      },
+      {
+       "w": "day.",
+       "start": 16.325,
+       "end": 16.854
+      }
+     ]
+    },
+    {
+     "text": "Sam checks the label, approves, and Jira issue KAN-1 is created.",
+     "start": 17.005,
+     "end": 21.759,
+     "words": [
+      {
+       "w": "Sam",
+       "start": 17.005,
+       "end": 17.156
+      },
+      {
+       "w": "checks",
+       "start": 17.231,
+       "end": 17.458
+      },
+      {
+       "w": "the",
+       "start": 17.533,
+       "end": 17.608
+      },
+      {
+       "w": "label,",
+       "start": 17.91,
+       "end": 18.313
+      },
+      {
+       "w": "approves,",
+       "start": 18.413,
+       "end": 19.005
+      },
+      {
+       "w": "and",
+       "start": 19.042,
+       "end": 19.193
+      },
+      {
+       "w": "Jira",
+       "start": 19.269,
+       "end": 19.571
+      },
+      {
+       "w": "issue",
+       "start": 19.646,
+       "end": 19.948
+      },
+      {
+       "w": "KAN-1",
+       "start": 19.986,
+       "end": 20.552
+      },
+      {
+       "w": "is",
+       "start": 20.627,
+       "end": 20.703
+      },
+      {
+       "w": "created.",
+       "start": 20.778,
+       "end": 21.759
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "chip": "TWIST",
+   "title": "The deploy caught one",
+   "from": 3440,
+   "frames": 507,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s7.mp3",
+   "audioSec": 16.011,
+   "pauses": [
+    {
+     "start": 0.911,
+     "end": 1.374
+    },
+    {
+     "start": 3.194,
+     "end": 3.714
+    },
+    {
+     "start": 5.942,
+     "end": 6.38
+    },
+    {
+     "start": 8.188,
+     "end": 8.697
+    },
+    {
+     "start": 12.07,
+     "end": 12.615
+    },
+    {
+     "start": 13.254,
+     "end": 13.439
+    },
+    {
+     "start": 14.342,
+     "end": 14.606
+    },
+    {
+     "start": 15.775,
+     "end": 16.25
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.401
+    },
+    {
+     "w": "twist?",
+     "start": 0.476,
+     "end": 1.307
+    },
+    {
+     "w": "Every",
+     "start": 1.382,
+     "end": 1.684
+    },
+    {
+     "w": "offline",
+     "start": 1.759,
+     "end": 2.212
+    },
+    {
+     "w": "test",
+     "start": 2.288,
+     "end": 2.59
+    },
+    {
+     "w": "passed.",
+     "start": 2.665,
+     "end": 3.646
+    },
+    {
+     "w": "Then",
+     "start": 3.722,
+     "end": 4.024
+    },
+    {
+     "w": "the",
+     "start": 4.175,
+     "end": 4.25
+    },
+    {
+     "w": "first",
+     "start": 4.325,
+     "end": 4.627
+    },
+    {
+     "w": "real",
+     "start": 4.703,
+     "end": 4.929
+    },
+    {
+     "w": "deploy",
+     "start": 5.156,
+     "end": 5.382
+    },
+    {
+     "w": "crashed:",
+     "start": 5.458,
+     "end": 6.363
+    },
+    {
+     "w": "Resolver",
+     "start": 6.665,
+     "end": 6.967
+    },
+    {
+     "w": "is",
+     "start": 7.08,
+     "end": 7.193
+    },
+    {
+     "w": "not",
+     "start": 7.269,
+     "end": 7.42
+    },
+    {
+     "w": "a",
+     "start": 7.495,
+     "end": 7.873
+    },
+    {
+     "w": "constructor.",
+     "start": 8.25,
+     "end": 8.665
+    },
+    {
+     "w": "A",
+     "start": 8.703,
+     "end": 8.778
+    },
+    {
+     "w": "bundling",
+     "start": 8.854,
+     "end": 9.307
+    },
+    {
+     "w": "quirk",
+     "start": 9.42,
+     "end": 9.684
+    },
+    {
+     "w": "that",
+     "start": 9.759,
+     "end": 9.835
+    },
+    {
+     "w": "only",
+     "start": 9.91,
+     "end": 10.137
+    },
+    {
+     "w": "the",
+     "start": 10.212,
+     "end": 10.288
+    },
+    {
+     "w": "live",
+     "start": 10.363,
+     "end": 10.665
+    },
+    {
+     "w": "Forge",
+     "start": 10.816,
+     "end": 10.967
+    },
+    {
+     "w": "runtime",
+     "start": 11.042,
+     "end": 11.495
+    },
+    {
+     "w": "could",
+     "start": 11.608,
+     "end": 11.722
+    },
+    {
+     "w": "show.",
+     "start": 12.137,
+     "end": 12.59
+    },
+    {
+     "w": "We",
+     "start": 12.627,
+     "end": 12.778
+    },
+    {
+     "w": "fixed",
+     "start": 12.929,
+     "end": 13.08
+    },
+    {
+     "w": "it,",
+     "start": 13.156,
+     "end": 13.432
+    },
+    {
+     "w": "and",
+     "start": 13.483,
+     "end": 13.533
+    },
+    {
+     "w": "tested",
+     "start": 13.608,
+     "end": 13.91
+    },
+    {
+     "w": "again,",
+     "start": 13.986,
+     "end": 14.64
+    },
+    {
+     "w": "where",
+     "start": 14.691,
+     "end": 14.741
+    },
+    {
+     "w": "it",
+     "start": 14.816,
+     "end": 14.892
+    },
+    {
+     "w": "actually",
+     "start": 14.967,
+     "end": 15.344
+    },
+    {
+     "w": "runs.",
+     "start": 15.797,
+     "end": 16.325
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "The",
+     "start": 0.25,
+     "end": 0.401
+    },
+    {
+     "w": "twist?",
+     "start": 0.476,
+     "end": 1.307
+    },
+    {
+     "w": "Every",
+     "start": 1.382,
+     "end": 1.684
+    },
+    {
+     "w": "offline",
+     "start": 1.759,
+     "end": 2.212
+    },
+    {
+     "w": "test",
+     "start": 2.288,
+     "end": 2.59
+    },
+    {
+     "w": "passed.",
+     "start": 2.665,
+     "end": 3.646
+    },
+    {
+     "w": "Then",
+     "start": 3.722,
+     "end": 4.024
+    },
+    {
+     "w": "the",
+     "start": 4.175,
+     "end": 4.25
+    },
+    {
+     "w": "first",
+     "start": 4.325,
+     "end": 4.627
+    },
+    {
+     "w": "real",
+     "start": 4.703,
+     "end": 4.929
+    },
+    {
+     "w": "deploy",
+     "start": 5.156,
+     "end": 5.382
+    },
+    {
+     "w": "crashed:",
+     "start": 5.458,
+     "end": 6.363
+    },
+    {
+     "w": "Resolver",
+     "start": 6.665,
+     "end": 6.967
+    },
+    {
+     "w": "is",
+     "start": 7.08,
+     "end": 7.193
+    },
+    {
+     "w": "not",
+     "start": 7.269,
+     "end": 7.42
+    },
+    {
+     "w": "a",
+     "start": 7.495,
+     "end": 7.873
+    },
+    {
+     "w": "constructor.",
+     "start": 8.25,
+     "end": 8.665
+    },
+    {
+     "w": "A",
+     "start": 8.703,
+     "end": 8.778
+    },
+    {
+     "w": "bundling",
+     "start": 8.854,
+     "end": 9.307
+    },
+    {
+     "w": "quirk",
+     "start": 9.42,
+     "end": 9.684
+    },
+    {
+     "w": "that",
+     "start": 9.759,
+     "end": 9.835
+    },
+    {
+     "w": "only",
+     "start": 9.91,
+     "end": 10.137
+    },
+    {
+     "w": "the",
+     "start": 10.212,
+     "end": 10.288
+    },
+    {
+     "w": "live",
+     "start": 10.363,
+     "end": 10.665
+    },
+    {
+     "w": "Forge",
+     "start": 10.816,
+     "end": 10.967
+    },
+    {
+     "w": "runtime",
+     "start": 11.042,
+     "end": 11.495
+    },
+    {
+     "w": "could",
+     "start": 11.608,
+     "end": 11.722
+    },
+    {
+     "w": "show.",
+     "start": 12.137,
+     "end": 12.59
+    },
+    {
+     "w": "We",
+     "start": 12.627,
+     "end": 12.778
+    },
+    {
+     "w": "fixed",
+     "start": 12.929,
+     "end": 13.08
+    },
+    {
+     "w": "it,",
+     "start": 13.156,
+     "end": 13.432
+    },
+    {
+     "w": "and",
+     "start": 13.483,
+     "end": 13.533
+    },
+    {
+     "w": "tested",
+     "start": 13.608,
+     "end": 13.91
+    },
+    {
+     "w": "again,",
+     "start": 13.986,
+     "end": 14.64
+    },
+    {
+     "w": "where",
+     "start": 14.691,
+     "end": 14.741
+    },
+    {
+     "w": "it",
+     "start": 14.816,
+     "end": 14.892
+    },
+    {
+     "w": "actually",
+     "start": 14.967,
+     "end": 15.344
+    },
+    {
+     "w": "runs.",
+     "start": 15.797,
+     "end": 16.325
+    }
+   ],
+   "captions": [
+    {
+     "text": "The twist?",
+     "start": 0.25,
+     "end": 1.307,
+     "words": [
+      {
+       "w": "The",
+       "start": 0.25,
+       "end": 0.401
+      },
+      {
+       "w": "twist?",
+       "start": 0.476,
+       "end": 1.307
+      }
+     ]
+    },
+    {
+     "text": "Every offline test passed.",
+     "start": 1.382,
+     "end": 3.646,
+     "words": [
+      {
+       "w": "Every",
+       "start": 1.382,
+       "end": 1.684
+      },
+      {
+       "w": "offline",
+       "start": 1.759,
+       "end": 2.212
+      },
+      {
+       "w": "test",
+       "start": 2.288,
+       "end": 2.59
+      },
+      {
+       "w": "passed.",
+       "start": 2.665,
+       "end": 3.646
+      }
+     ]
+    },
+    {
+     "text": "Then the first real deploy crashed:",
+     "start": 3.722,
+     "end": 6.363,
+     "words": [
+      {
+       "w": "Then",
+       "start": 3.722,
+       "end": 4.024
+      },
+      {
+       "w": "the",
+       "start": 4.175,
+       "end": 4.25
+      },
+      {
+       "w": "first",
+       "start": 4.325,
+       "end": 4.627
+      },
+      {
+       "w": "real",
+       "start": 4.703,
+       "end": 4.929
+      },
+      {
+       "w": "deploy",
+       "start": 5.156,
+       "end": 5.382
+      },
+      {
+       "w": "crashed:",
+       "start": 5.458,
+       "end": 6.363
+      }
+     ]
+    },
+    {
+     "text": "Resolver is not a constructor.",
+     "start": 6.665,
+     "end": 8.665,
+     "words": [
+      {
+       "w": "Resolver",
+       "start": 6.665,
+       "end": 6.967
+      },
+      {
+       "w": "is",
+       "start": 7.08,
+       "end": 7.193
+      },
+      {
+       "w": "not",
+       "start": 7.269,
+       "end": 7.42
+      },
+      {
+       "w": "a",
+       "start": 7.495,
+       "end": 7.873
+      },
+      {
+       "w": "constructor.",
+       "start": 8.25,
+       "end": 8.665
+      }
+     ]
+    },
+    {
+     "text": "A bundling quirk that only the live Forge runtime could show.",
+     "start": 8.703,
+     "end": 12.59,
+     "words": [
+      {
+       "w": "A",
+       "start": 8.703,
+       "end": 8.778
+      },
+      {
+       "w": "bundling",
+       "start": 8.854,
+       "end": 9.307
+      },
+      {
+       "w": "quirk",
+       "start": 9.42,
+       "end": 9.684
+      },
+      {
+       "w": "that",
+       "start": 9.759,
+       "end": 9.835
+      },
+      {
+       "w": "only",
+       "start": 9.91,
+       "end": 10.137
+      },
+      {
+       "w": "the",
+       "start": 10.212,
+       "end": 10.288
+      },
+      {
+       "w": "live",
+       "start": 10.363,
+       "end": 10.665
+      },
+      {
+       "w": "Forge",
+       "start": 10.816,
+       "end": 10.967
+      },
+      {
+       "w": "runtime",
+       "start": 11.042,
+       "end": 11.495
+      },
+      {
+       "w": "could",
+       "start": 11.608,
+       "end": 11.722
+      },
+      {
+       "w": "show.",
+       "start": 12.137,
+       "end": 12.59
+      }
+     ]
+    },
+    {
+     "text": "We fixed it, and tested again, where it actually runs.",
+     "start": 12.627,
+     "end": 16.325,
+     "words": [
+      {
+       "w": "We",
+       "start": 12.627,
+       "end": 12.778
+      },
+      {
+       "w": "fixed",
+       "start": 12.929,
+       "end": 13.08
+      },
+      {
+       "w": "it,",
+       "start": 13.156,
+       "end": 13.432
+      },
+      {
+       "w": "and",
+       "start": 13.483,
+       "end": 13.533
+      },
+      {
+       "w": "tested",
+       "start": 13.608,
+       "end": 13.91
+      },
+      {
+       "w": "again,",
+       "start": 13.986,
+       "end": 14.64
+      },
+      {
+       "w": "where",
+       "start": 14.691,
+       "end": 14.741
+      },
+      {
+       "w": "it",
+       "start": 14.816,
+       "end": 14.892
+      },
+      {
+       "w": "actually",
+       "start": 14.967,
+       "end": 15.344
+      },
+      {
+       "w": "runs.",
+       "start": 15.797,
+       "end": 16.325
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "chip": "WHY IT MATTERS",
+   "title": "Code decides, human approves",
+   "from": 3947,
+   "frames": 568,
+   "voiceAt": 0.25,
+   "audio": "audio/tempo/s8.mp3",
+   "audioSec": 17.138,
+   "pauses": [
+    {
+     "start": 1.133,
+     "end": 1.59
+    },
+    {
+     "start": 2.835,
+     "end": 3.09
+    },
+    {
+     "start": 5.79,
+     "end": 6.02
+    },
+    {
+     "start": 7.003,
+     "end": 7.57
+    },
+    {
+     "start": 9.07,
+     "end": 9.325
+    },
+    {
+     "start": 10.266,
+     "end": 10.897
+    },
+    {
+     "start": 11.864,
+     "end": 12.185
+    },
+    {
+     "start": 13.425,
+     "end": 13.902
+    },
+    {
+     "start": 17.069,
+     "end": 17.382
+    }
+   ],
+   "words": [
+    {
+     "w": "Honest",
+     "start": 0.25,
+     "end": 0.627
+    },
+    {
+     "w": "limits:",
+     "start": 0.703,
+     "end": 1.533
+    },
+    {
+     "w": "the",
+     "start": 1.608,
+     "end": 1.684
+    },
+    {
+     "w": "fleet",
+     "start": 1.759,
+     "end": 1.986
+    },
+    {
+     "w": "is",
+     "start": 2.061,
+     "end": 2.137
+    },
+    {
+     "w": "synthetic,",
+     "start": 2.25,
+     "end": 3.042
+    },
+    {
+     "w": "and",
+     "start": 3.08,
+     "end": 3.118
+    },
+    {
+     "w": "the",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "blind",
+     "start": 3.42,
+     "end": 3.571
+    },
+    {
+     "w": "holdout",
+     "start": 3.646,
+     "end": 4.099
+    },
+    {
+     "w": "matched",
+     "start": 4.175,
+     "end": 4.476
+    },
+    {
+     "w": "13 of 15,",
+     "start": 4.552,
+     "end": 6.061
+    },
+    {
+     "w": "with",
+     "start": 6.137,
+     "end": 6.212
+    },
+    {
+     "w": "real",
+     "start": 6.363,
+     "end": 6.514
+    },
+    {
+     "w": "misses.",
+     "start": 6.627,
+     "end": 7.533
+    },
+    {
+     "w": "The",
+     "start": 7.571,
+     "end": 7.646
+    },
+    {
+     "w": "Rovo",
+     "start": 7.684,
+     "end": 8.024
+    },
+    {
+     "w": "agent",
+     "start": 8.099,
+     "end": 8.401
+    },
+    {
+     "w": "is",
+     "start": 8.439,
+     "end": 8.476
+    },
+    {
+     "w": "deployed,",
+     "start": 8.552,
+     "end": 9.269
+    },
+    {
+     "w": "but",
+     "start": 9.307,
+     "end": 9.458
+    },
+    {
+     "w": "not",
+     "start": 9.571,
+     "end": 9.684
+    },
+    {
+     "w": "shown",
+     "start": 9.835,
+     "end": 9.986
+    },
+    {
+     "w": "here.",
+     "start": 10.439,
+     "end": 10.992
+    },
+    {
+     "w": "Code",
+     "start": 11.092,
+     "end": 11.193
+    },
+    {
+     "w": "decides.",
+     "start": 11.344,
+     "end": 12.137
+    },
+    {
+     "w": "A",
+     "start": 12.175,
+     "end": 12.325
+    },
+    {
+     "w": "human",
+     "start": 12.552,
+     "end": 12.778
+    },
+    {
+     "w": "approves.",
+     "start": 12.854,
+     "end": 13.873
+    },
+    {
+     "w": "And",
+     "start": 13.91,
+     "end": 14.061
+    },
+    {
+     "w": "no",
+     "start": 14.137,
+     "end": 14.363
+    },
+    {
+     "w": "Class I",
+     "start": 14.514,
+     "end": 14.892
+    },
+    {
+     "w": "recall",
+     "start": 14.967,
+     "end": 15.42
+    },
+    {
+     "w": "stays",
+     "start": 15.495,
+     "end": 15.797
+    },
+    {
+     "w": "buried",
+     "start": 15.91,
+     "end": 16.175
+    },
+    {
+     "w": "in",
+     "start": 16.212,
+     "end": 16.25
+    },
+    {
+     "w": "a",
+     "start": 16.401,
+     "end": 16.728
+    },
+    {
+     "w": "paragraph.",
+     "start": 17.055,
+     "end": 17.458
+    }
+   ],
+   "rawWords": [
+    {
+     "w": "Honest",
+     "start": 0.25,
+     "end": 0.627
+    },
+    {
+     "w": "limits:",
+     "start": 0.703,
+     "end": 1.533
+    },
+    {
+     "w": "the",
+     "start": 1.608,
+     "end": 1.684
+    },
+    {
+     "w": "fleet",
+     "start": 1.759,
+     "end": 1.986
+    },
+    {
+     "w": "is",
+     "start": 2.061,
+     "end": 2.137
+    },
+    {
+     "w": "synthetic,",
+     "start": 2.25,
+     "end": 3.042
+    },
+    {
+     "w": "and",
+     "start": 3.08,
+     "end": 3.118
+    },
+    {
+     "w": "the",
+     "start": 3.193,
+     "end": 3.269
+    },
+    {
+     "w": "blind",
+     "start": 3.42,
+     "end": 3.571
+    },
+    {
+     "w": "holdout",
+     "start": 3.646,
+     "end": 4.099
+    },
+    {
+     "w": "matched",
+     "start": 4.175,
+     "end": 4.476
+    },
+    {
+     "w": "thirteen",
+     "start": 4.552,
+     "end": 5.005
+    },
+    {
+     "w": "of",
+     "start": 5.08,
+     "end": 5.156
+    },
+    {
+     "w": "fifteen,",
+     "start": 5.231,
+     "end": 6.061
+    },
+    {
+     "w": "with",
+     "start": 6.137,
+     "end": 6.212
+    },
+    {
+     "w": "real",
+     "start": 6.363,
+     "end": 6.514
+    },
+    {
+     "w": "misses.",
+     "start": 6.627,
+     "end": 7.533
+    },
+    {
+     "w": "The",
+     "start": 7.571,
+     "end": 7.646
+    },
+    {
+     "w": "Rovo",
+     "start": 7.684,
+     "end": 8.024
+    },
+    {
+     "w": "agent",
+     "start": 8.099,
+     "end": 8.401
+    },
+    {
+     "w": "is",
+     "start": 8.439,
+     "end": 8.476
+    },
+    {
+     "w": "deployed,",
+     "start": 8.552,
+     "end": 9.269
+    },
+    {
+     "w": "but",
+     "start": 9.307,
+     "end": 9.458
+    },
+    {
+     "w": "not",
+     "start": 9.571,
+     "end": 9.684
+    },
+    {
+     "w": "shown",
+     "start": 9.835,
+     "end": 9.986
+    },
+    {
+     "w": "here.",
+     "start": 10.439,
+     "end": 10.992
+    },
+    {
+     "w": "Code",
+     "start": 11.092,
+     "end": 11.193
+    },
+    {
+     "w": "decides.",
+     "start": 11.344,
+     "end": 12.137
+    },
+    {
+     "w": "A",
+     "start": 12.175,
+     "end": 12.325
+    },
+    {
+     "w": "human",
+     "start": 12.552,
+     "end": 12.778
+    },
+    {
+     "w": "approves.",
+     "start": 12.854,
+     "end": 13.873
+    },
+    {
+     "w": "And",
+     "start": 13.91,
+     "end": 14.061
+    },
+    {
+     "w": "no",
+     "start": 14.137,
+     "end": 14.363
+    },
+    {
+     "w": "Class",
+     "start": 14.514,
+     "end": 14.665
+    },
+    {
+     "w": "One",
+     "start": 14.741,
+     "end": 14.892
+    },
+    {
+     "w": "recall",
+     "start": 14.967,
+     "end": 15.42
+    },
+    {
+     "w": "stays",
+     "start": 15.495,
+     "end": 15.797
+    },
+    {
+     "w": "buried",
+     "start": 15.91,
+     "end": 16.175
+    },
+    {
+     "w": "in",
+     "start": 16.212,
+     "end": 16.25
+    },
+    {
+     "w": "a",
+     "start": 16.401,
+     "end": 16.728
+    },
+    {
+     "w": "paragraph.",
+     "start": 17.055,
+     "end": 17.458
+    }
+   ],
+   "captions": [
+    {
+     "text": "Honest limits: the fleet is synthetic,",
+     "start": 0.25,
+     "end": 3.042,
+     "words": [
+      {
+       "w": "Honest",
+       "start": 0.25,
+       "end": 0.627
+      },
+      {
+       "w": "limits:",
+       "start": 0.703,
+       "end": 1.533
+      },
+      {
+       "w": "the",
+       "start": 1.608,
+       "end": 1.684
+      },
+      {
+       "w": "fleet",
+       "start": 1.759,
+       "end": 1.986
+      },
+      {
+       "w": "is",
+       "start": 2.061,
+       "end": 2.137
+      },
+      {
+       "w": "synthetic,",
+       "start": 2.25,
+       "end": 3.042
+      }
+     ]
+    },
+    {
+     "text": "and the blind holdout matched 13 of 15, with real misses.",
+     "start": 3.08,
+     "end": 7.533,
+     "words": [
+      {
+       "w": "and",
+       "start": 3.08,
+       "end": 3.118
+      },
+      {
+       "w": "the",
+       "start": 3.193,
+       "end": 3.269
+      },
+      {
+       "w": "blind",
+       "start": 3.42,
+       "end": 3.571
+      },
+      {
+       "w": "holdout",
+       "start": 3.646,
+       "end": 4.099
+      },
+      {
+       "w": "matched",
+       "start": 4.175,
+       "end": 4.476
+      },
+      {
+       "w": "13 of 15,",
+       "start": 4.552,
+       "end": 6.061
+      },
+      {
+       "w": "with",
+       "start": 6.137,
+       "end": 6.212
+      },
+      {
+       "w": "real",
+       "start": 6.363,
+       "end": 6.514
+      },
+      {
+       "w": "misses.",
+       "start": 6.627,
+       "end": 7.533
+      }
+     ]
+    },
+    {
+     "text": "The Rovo agent is deployed, but not shown here.",
+     "start": 7.571,
+     "end": 10.992,
+     "words": [
+      {
+       "w": "The",
+       "start": 7.571,
+       "end": 7.646
+      },
+      {
+       "w": "Rovo",
+       "start": 7.684,
+       "end": 8.024
+      },
+      {
+       "w": "agent",
+       "start": 8.099,
+       "end": 8.401
+      },
+      {
+       "w": "is",
+       "start": 8.439,
+       "end": 8.476
+      },
+      {
+       "w": "deployed,",
+       "start": 8.552,
+       "end": 9.269
+      },
+      {
+       "w": "but",
+       "start": 9.307,
+       "end": 9.458
+      },
+      {
+       "w": "not",
+       "start": 9.571,
+       "end": 9.684
+      },
+      {
+       "w": "shown",
+       "start": 9.835,
+       "end": 9.986
+      },
+      {
+       "w": "here.",
+       "start": 10.439,
+       "end": 10.992
+      }
+     ]
+    },
+    {
+     "text": "Code decides.",
+     "start": 11.092,
+     "end": 12.137,
+     "words": [
+      {
+       "w": "Code",
+       "start": 11.092,
+       "end": 11.193
+      },
+      {
+       "w": "decides.",
+       "start": 11.344,
+       "end": 12.137
+      }
+     ]
+    },
+    {
+     "text": "A human approves.",
+     "start": 12.175,
+     "end": 13.873,
+     "words": [
+      {
+       "w": "A",
+       "start": 12.175,
+       "end": 12.325
+      },
+      {
+       "w": "human",
+       "start": 12.552,
+       "end": 12.778
+      },
+      {
+       "w": "approves.",
+       "start": 12.854,
+       "end": 13.873
+      }
+     ]
+    },
+    {
+     "text": "And no Class I recall stays buried in a paragraph.",
+     "start": 13.91,
+     "end": 17.458,
+     "words": [
+      {
+       "w": "And",
+       "start": 13.91,
+       "end": 14.061
+      },
+      {
+       "w": "no",
+       "start": 14.137,
+       "end": 14.363
+      },
+      {
+       "w": "Class I",
+       "start": 14.514,
+       "end": 14.892
+      },
+      {
+       "w": "recall",
+       "start": 14.967,
+       "end": 15.42
+      },
+      {
+       "w": "stays",
+       "start": 15.495,
+       "end": 15.797
+      },
+      {
+       "w": "buried",
+       "start": 15.91,
+       "end": 16.175
+      },
+      {
+       "w": "in",
+       "start": 16.212,
+       "end": 16.25
+      },
+      {
+       "w": "a",
+       "start": 16.401,
+       "end": 16.728
+      },
+      {
+       "w": "paragraph.",
+       "start": 17.055,
+       "end": 17.458
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

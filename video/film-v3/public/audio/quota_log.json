@@ -1,0 +1,115 @@
+{
+ "phase_cap": 3000,
+ "runs": [
+  {
+   "before": {
+    "checked_at": "2026-12-10T22:53:11+00:00",
+    "tier": "creator",
+    "character_count": 5510,
+    "character_limit": 171314,
+    "remaining": 165804,
+    "next_reset_unix": 1798819951,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "after": {
+    "checked_at": "2026-12-10T22:53:53+00:00",
+    "tier": "creator",
+    "character_count": 6060,
+    "character_limit": 171314,
+    "remaining": 165254,
+    "next_reset_unix": 1798819951,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "chars_requested": 1970,
+   "chars_attempted": 1970,
+   "attempts": [
+    {
+     "id": "s1",
+     "chars": 231,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s2",
+     "chars": 274,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s3",
+     "chars": 279,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s4",
+     "chars": 192,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s5",
+     "chars": 272,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s6",
+     "chars": 261,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s7",
+     "chars": 221,
+     "model": "eleven_v4"
+    },
+    {
+     "id": "s8",
+     "chars": 240,
+     "model": "eleven_v4"
+    }
+   ],
+   "beats_completed": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ]
+  },
+  {
+   "before": {
+    "checked_at": "2026-12-10T22:55:02+00:00",
+    "tier": "creator",
+    "character_count": 6378,
+    "character_limit": 171314,
+    "remaining": 164936,
+    "next_reset_unix": 1798819951,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "after": {
+    "checked_at": "2026-12-10T22:55:07+00:00",
+    "tier": "creator",
+    "character_count": 6378,
+    "character_limit": 171314,
+    "remaining": 164936,
+    "next_reset_unix": 1798819951,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "chars_requested": 188,
+   "chars_attempted": 188,
+   "attempts": [
+    {
+     "id": "s4",
+     "chars": 188,
+     "model": "eleven_v4"
+    }
+   ],
+   "beats_completed": [
+    "s4"
+   ]
+  }
+ ]
+}
