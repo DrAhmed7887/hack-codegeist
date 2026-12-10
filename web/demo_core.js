@@ -477,9 +477,11 @@ var RecallRouterCore = (() => {
       const draft = enrichDraft(d, recall, asset, extractedById.get(d.recall.product_res_number), startedAt);
       await store.saveDraftIfNew(draft) ? created++ : duplicates++;
     }
+    const lastFetchedDate = recalls.truncated ? recalls.map((r) => r.event_date_posted).filter(Boolean).sort().at(-1) : null;
     const metrics = {
       last_poll_at: startedAt,
-      last_poll_date: startedAt.slice(0, 10),
+      last_poll_date: lastFetchedDate ?? startedAt.slice(0, 10),
+      window_truncated: Boolean(recalls.truncated),
       recalls_fetched: recalls.length,
       recalls_with_match: perRecall.filter((p) => p.hits.length > 0).length,
       drafts_created: created,

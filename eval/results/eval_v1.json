@@ -131,8 +131,9 @@
   },
   "safety": {
     "poll_1": {
-      "last_poll_at": "2026-12-09T13:11:23.307Z",
-      "last_poll_date": "2026-12-09",
+      "last_poll_at": "2026-12-10T02:41:25.253Z",
+      "last_poll_date": "2026-12-10",
+      "window_truncated": false,
       "recalls_fetched": 200,
       "recalls_with_match": 63,
       "drafts_created": 216,
