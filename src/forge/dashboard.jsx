@@ -26,7 +26,7 @@ function SummaryBar({ s, poll, demo }) {
         <Text>Escalated: <Strong>{s.escalated}</Strong></Text>
         <Text>Blocked unsafe escalations: <Strong>{s.blocked_unsafe_escalations}</Strong></Text>
       </Inline>
-      <SectionMessage appearance={s.rules_status === "pending_signoff" ? "warning" : "success"} title={`Rules: ${s.rules_status}`}>
+      <SectionMessage appearance={s.rules_status === "pending_signoff" ? "warning" : "confirmation"} title={`Rules: ${s.rules_status}`}>
         <Text>{s.rules_banner}</Text>
       </SectionMessage>
       {poll ? <Text>Last poll {poll.last_poll_at}: {poll.recalls_fetched} recalls fetched, {poll.drafts_created} new drafts, {poll.jira_issues_created} Jira issues created automatically.</Text> : <Text>No poll has run yet.</Text>}
@@ -72,7 +72,7 @@ function DraftCard({ d, approver, onResult }) {
               <Button appearance="primary" isDisabled={busy || !labelChecked || (d.review_needed && !verified)} onClick={() => act("approveAndEscalateDraft", { draftId: d.id, decision: "approved", manualIdentityVerified: verified, physicalLabelChecked: labelChecked })}>{busy ? "Working…" : "Approve & Create Jira Ticket"}</Button>
               <Textfield name="reason" placeholder="Reason (to reject)" value={reason} onChange={(e) => setReason(e.target.value)} />
               <Button isDisabled={busy} onClick={() => act("rejectDraft", { draftId: d.id, reason })}>Reject</Button>
-              <Button isDisabled={busy} onClick={async () => setExplain(await invoke("explainDraft", { draftId: d.id }))}>Explain with Rovo action</Button>
+              <Button isDisabled={busy} onClick={async () => setExplain(await invoke("explainDraft", { draftId: d.id }))}>Explain match</Button>
               {busy ? <Spinner label="Working…" /> : null}
             </Inline>
           </Stack>

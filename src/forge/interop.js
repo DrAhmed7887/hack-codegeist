@@ -14,3 +14,6 @@ export const resolverClass = (mod) =>
   pickExport(mod, (c) => typeof c === "function" && typeof c.prototype?.define === "function");
 
 export const forgeApi = (mod) => pickExport(mod, (c) => typeof c?.asApp === "function");
+
+// `route` sits on whichever object carries the API (namespace or nested default).
+export const forgeRoute = (mod) => pickExport(mod, (c) => typeof c?.route === "function").route;

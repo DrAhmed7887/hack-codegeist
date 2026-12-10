@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolverClass, forgeApi } from "../src/forge/interop.js";
+import { resolverClass, forgeApi, forgeRoute } from "../src/forge/interop.js";
 
 class FakeResolver { define() {} getDefinitions() { return () => "ok"; } }
 const fakeApi = { asApp: () => ({}), asUser: () => ({}) };
@@ -17,6 +17,11 @@ describe("Forge CJS interop (prod bug: 'Resolver is not a constructor')", () => 
   it("the real installed @forge/resolver resolves to a constructor", async () => {
     const R = resolverClass(await import("@forge/resolver"));
     expect(typeof new R().define).toBe("function");
+  });
+  it("finds route beside asApp in a nested CJS wrapper", () => {
+    const route = () => "r";
+    expect(forgeRoute({ default: { default: { asApp: () => ({}), route } } })).toBe(route);
+    expect(forgeRoute({ route, default: fakeApi })).toBe(route);
   });
   it("throws a clear error when nothing matches", () => {
     expect(() => resolverClass({ default: {} })).toThrow(/export not found/);
