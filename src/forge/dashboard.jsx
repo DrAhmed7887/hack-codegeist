@@ -6,9 +6,9 @@
 // inside Jira, so it is exercised after the human-run `forge deploy`.
 
 import React, { useEffect, useState } from "react";
-import ForgeReconciler, { Box, Button, Checkbox, Heading, Inline, Link, Lozenge, SectionMessage, Stack, Strong, Text, Textfield, xcss } from "@forge/react";
+import ForgeReconciler, { Box, Button, Checkbox, Heading, Inline, Link, Lozenge, SectionMessage, Spinner, Stack, Strong, Text, Textfield, xcss } from "@forge/react";
 import { invoke } from "@forge/bridge";
-import { capDrafts, jiraBrowsePath } from "./dashboard_model.js";
+import { capDrafts, describeResult, jiraBrowsePath } from "./dashboard_model.js";
 
 const PRIORITY_APPEARANCE = { P1: "removed", P2: "inprogress", P3: "default", review_needed: "moved" };
 const CARD_STYLE = xcss({ borderStyle: "solid", borderWidth: "border.width", borderColor: "color.border" });
@@ -17,7 +17,7 @@ const prio = (p) => (p ?? "").split("-")[0] || "none";
 function SummaryBar({ s, poll, demo }) {
   return (
     <Stack space="space.100">
-      <Inline space="space.200" alignBlock="center">
+      <Inline space="space.200" alignBlock="center" shouldWrap>
         <Lozenge appearance="removed" isBold>Class I / P1 pending: {s.pending_p1}</Lozenge>
         <Lozenge appearance="inprogress" isBold>Class II / P2 pending: {s.pending_p2}</Lozenge>
         <Lozenge appearance="default" isBold>Class III / P3 pending: {s.pending_p3}</Lozenge>
@@ -41,7 +41,15 @@ function DraftCard({ d, approver, onResult }) {
   const [reason, setReason] = useState("");
   const [explain, setExplain] = useState(null);
   const pending = d.status === "draft_awaiting_approval";
-  const act = async (fn, payload) => onResult(await invoke(fn, payload));
+  const [busy, setBusy] = useState(false);
+  const act = async (fn, payload) => {
+    setBusy(true);
+    try {
+      await onResult(await invoke(fn, payload));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <Box padding="space.150" xcss={CARD_STYLE}>
@@ -60,11 +68,12 @@ function DraftCard({ d, approver, onResult }) {
             <Text>Approving as <Strong>{approver ?? "…"}</Strong> (your signed-in Jira account, recorded in the audit log)</Text>
             <Checkbox label="I have checked the physical device label / manufacturer notice" isChecked={labelChecked} onChange={() => setLabelChecked(!labelChecked)} />
             {d.review_needed ? <Checkbox label="I verified by hand that this physical device is the recalled product" isChecked={verified} onChange={() => setVerified(!verified)} /> : null}
-            <Inline space="space.100">
-              <Button appearance="primary" isDisabled={!labelChecked || (d.review_needed && !verified)} onClick={() => act("approveAndEscalateDraft", { draftId: d.id, decision: "approved", manualIdentityVerified: verified, physicalLabelChecked: labelChecked })}>Approve & Create Jira Ticket</Button>
+            <Inline space="space.100" alignBlock="center" shouldWrap>
+              <Button appearance="primary" isDisabled={busy || !labelChecked || (d.review_needed && !verified)} onClick={() => act("approveAndEscalateDraft", { draftId: d.id, decision: "approved", manualIdentityVerified: verified, physicalLabelChecked: labelChecked })}>{busy ? "Working…" : "Approve & Create Jira Ticket"}</Button>
               <Textfield name="reason" placeholder="Reason (to reject)" value={reason} onChange={(e) => setReason(e.target.value)} />
-              <Button onClick={() => act("rejectDraft", { draftId: d.id, reason })}>Reject</Button>
-              <Button onClick={async () => setExplain(await invoke("explainDraft", { draftId: d.id }))}>Explain with Rovo action</Button>
+              <Button isDisabled={busy} onClick={() => act("rejectDraft", { draftId: d.id, reason })}>Reject</Button>
+              <Button isDisabled={busy} onClick={async () => setExplain(await invoke("explainDraft", { draftId: d.id }))}>Explain with Rovo action</Button>
+              {busy ? <Spinner label="Working…" /> : null}
             </Inline>
           </Stack>
         ) : null}
@@ -84,6 +93,7 @@ function App() {
   const [state, setState] = useState(null);
   const [approver, setApprover] = useState(null);
   const [message, setMessage] = useState(null);
+  const [busy, setBusy] = useState(false);
 
   const refresh = async () => setState(await invoke("getDashboardState"));
   useEffect(() => {
@@ -94,8 +104,17 @@ function App() {
     setMessage(r);
     await refresh();
   };
+  const run = async (fn, payload) => {
+    setBusy(true);
+    try {
+      await onResult(await invoke(fn, payload));
+    } finally {
+      setBusy(false);
+    }
+  };
 
-  if (!state) return <Text>Loading RecallRouter…</Text>;
+  if (!state) return <Spinner label="Loading RecallRouter…" />;
+  const banner = message ? describeResult(message) : null;
   const pending = capDrafts(state.drafts.filter((d) => d.status === "draft_awaiting_approval"));
   const done = capDrafts(state.drafts.filter((d) => d.status !== "draft_awaiting_approval"));
 
@@ -103,15 +122,20 @@ function App() {
     <Stack space="space.200">
       <Heading as="h2">RecallRouter: FDA recall queue</Heading>
       <SummaryBar s={state.summary} poll={state.poll_state} demo={state.demo_batch_state} />
-      <Inline space="space.100">
-        <Button onClick={async () => onResult(await invoke("runPollNow"))}>Poll openFDA now</Button>
-        <Button onClick={async () => onResult(await invoke("loadDemoBatch"))}>Load demo batch (200 real openFDA recalls)</Button>
-        <Button appearance="warning" onClick={async () => onResult(await invoke("testSafetyGate", { scenario: "missing_approver" }))}>Test Safety Gate: Attempt Unapproved Escalation</Button>
-        <Button appearance="warning" onClick={async () => onResult(await invoke("testSafetyGate", { scenario: "unverified_product_code" }))}>Test Safety Gate: Unverified Product-Code Match</Button>
+      <Inline space="space.100" alignBlock="center" shouldWrap>
+        <Button isDisabled={busy} onClick={() => run("runPollNow")}>Poll openFDA now</Button>
+        <Button isDisabled={busy} onClick={() => run("loadDemoBatch")}>Load demo batch</Button>
+        <Button isDisabled={busy} appearance="warning" onClick={() => run("testSafetyGate", { scenario: "missing_approver" })}>Test gate: no approver</Button>
+        <Button isDisabled={busy} appearance="warning" onClick={() => run("testSafetyGate", { scenario: "unverified_product_code" })}>Test gate: unverified match</Button>
+        {busy ? <Spinner label="Working…" /> : null}
       </Inline>
-      {message ? (
-        <SectionMessage appearance={message.blocked ? "error" : "success"} title={message.blocked ? `BLOCKED (${message.gate})` : "Done"}>
-          <Text>{message.message ?? (message.issue?.key ? `Jira issue ${message.issue.key} created.` : JSON.stringify(message))}</Text>
+      {busy ? <Text>Working… this can take 5-10 seconds.</Text> : null}
+      {banner ? (
+        <SectionMessage appearance={banner.appearance} title={banner.title}>
+          <Text>
+            {banner.issueKey ? <Link href={jiraBrowsePath(banner.issueKey)} openNewTab>Jira issue {banner.issueKey}</Link> : null}
+            {banner.text}
+          </Text>
         </SectionMessage>
       ) : null}
       <Heading as="h3">Pending work-order drafts ({pending.total})</Heading>

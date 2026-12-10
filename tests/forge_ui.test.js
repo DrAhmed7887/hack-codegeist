@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createMemoryAdapter, createStore } from "../src/forge/storage.js";
 import { createResolverHandlers } from "../src/forge/resolver.js";
 import { runScheduledPoll, createFixtureFetcher } from "../src/forge/trigger.js";
-import { sortDrafts, capDrafts, jiraBrowsePath } from "../src/forge/dashboard_model.js";
+import { sortDrafts, capDrafts, describeResult, jiraBrowsePath } from "../src/forge/dashboard_model.js";
 
 const NOW = () => "2026-12-10T10:00:00.000Z";
 const load = (rel) => JSON.parse(readFileSync(new URL(rel, import.meta.url), "utf8"));
@@ -142,7 +142,27 @@ describe("KVS reads and dashboard source", () => {
     expect(src).not.toMatch(/xcss=\{\{/);
     expect(src).toContain("xcss({");
     expect(src).not.toContain('name="approver"');
-    expect(src).toContain("Load demo batch (200 real openFDA recalls)");
+    expect(src).toContain("Load demo batch");
+    expect(src).toContain("shouldWrap");
+    expect(src).toContain("<Spinner");
+    expect(src).not.toContain("JSON.stringify");
     expect(src).toContain("I have checked the physical device label / manufacturer notice");
+  });
+});
+
+describe("describeResult banner text", () => {
+  it("demo batch result is a sentence, not JSON", () => {
+    const r = describeResult({ ran_at: "2026-12-10T10:00:00Z", recalls_processed: 200, posted_from: "2025-02-04", posted_to: "2026-11-03", drafts_created: 229, duplicates_skipped: 0 });
+    expect(r.text).toBe("Loaded 200 bundled openFDA recalls (posted 2025-02-04 to 2026-11-03): 229 new drafts, 0 already queued.");
+    expect(r.text).not.toContain("{");
+  });
+  it("approval returns the issue key for a link", () => {
+    const r = describeResult({ ok: true, issue: { key: "KAN-1" } });
+    expect(r.issueKey).toBe("KAN-1");
+    expect(jiraBrowsePath(r.issueKey)).toBe("/browse/KAN-1");
+  });
+  it("blocked and poll results", () => {
+    expect(describeResult({ blocked: true, gate: "manual_identity_verification_required", message: "no" }).appearance).toBe("error");
+    expect(describeResult({ recalls_fetched: 5, drafts_created: 2, duplicates_skipped: 3 }).text).toContain("2 new drafts, 3 already queued");
   });
 });

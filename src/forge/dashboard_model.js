@@ -20,3 +20,24 @@ export function capDrafts(drafts, max = MAX_CARDS) {
 }
 
 export const jiraBrowsePath = (key) => `/browse/${encodeURIComponent(key)}`;
+
+/**
+ * Turn a resolver result into a human banner: { appearance, title, text, issueKey }.
+ * Never prints raw JSON; unknown shapes fall back to a generic sentence.
+ */
+export function describeResult(r) {
+  if (!r || typeof r !== "object") return { appearance: "success", title: "Done", text: "Done.", issueKey: null };
+  if (r.blocked) return { appearance: "error", title: `BLOCKED (${r.gate})`, text: r.message ?? "Blocked by a safety gate.", issueKey: null };
+  if (r.ok === false) return { appearance: "error", title: "Not done", text: r.message ?? "The action did not complete.", issueKey: null };
+  if (r.issue?.key) return { appearance: "success", title: "Approved", text: " created.", issueKey: r.issue.key };
+  if (r.message) return { appearance: "success", title: "Done", text: r.message, issueKey: null };
+  if (r.recalls_processed != null && r.posted_from !== undefined) {
+    const range = r.posted_from && r.posted_to ? ` (posted ${r.posted_from} to ${r.posted_to})` : "";
+    return { appearance: "success", title: "Demo batch loaded", text: `Loaded ${r.recalls_processed} bundled openFDA recalls${range}: ${r.drafts_created} new drafts, ${r.duplicates_skipped} already queued.`, issueKey: null };
+  }
+  if (r.recalls_fetched != null) {
+    return { appearance: "success", title: "Poll complete", text: `Fetched ${r.recalls_fetched} recalls from openFDA: ${r.drafts_created} new drafts, ${r.duplicates_skipped} already queued.`, issueKey: null };
+  }
+  if (r.ok === true && r.draft) return { appearance: "success", title: "Done", text: `Draft ${r.draft.id ?? ""} is now ${r.draft.status}.`.replace("  ", " "), issueKey: null };
+  return { appearance: "success", title: "Done", text: "Done.", issueKey: null };
+}
