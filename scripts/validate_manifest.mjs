@@ -190,7 +190,7 @@ export async function validateManifest(m, { root = ROOT, checkHandlers = true } 
 
   const scopes = m.permissions?.scopes ?? [];
   for (const s of ["read:jira-work", "write:jira-work", "storage:app"]) if (!scopes.includes(s)) bad(`permissions.scopes missing ${s}`);
-  if (!(m.permissions?.external?.fetch?.backend ?? []).includes("https://api.fda.gov")) bad("permissions.external.fetch.backend must include https://api.fda.gov");
+  if (!(m.permissions?.external?.fetch?.backend ?? []).some((e) => (typeof e === "string" ? e : e?.address) === "https://api.fda.gov")) bad("permissions.external.fetch.backend must include https://api.fda.gov");
 
   if ("llm" in mods || "llm" in m) bad("llm module is not allowed (zero Forge LLM usage)");
   if (/@forge\/llm/.test(JSON.stringify(m))) bad("@forge/llm reference found");
