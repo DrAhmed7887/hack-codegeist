@@ -1,0 +1,160 @@
+{
+ "id": "b02_name",
+ "tts": "RecallRouter is for hospital biomedical engineering managers. It matches each recall to the device fleet and drafts the Jira work order. Nothing reaches Jira until a named engineer approves.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "RecallRouter",
+   "s": 0.0,
+   "e": 0.731
+  },
+  {
+   "w": "is",
+   "s": 0.813,
+   "e": 0.975
+  },
+  {
+   "w": "for",
+   "s": 1.033,
+   "e": 1.149
+  },
+  {
+   "w": "hospital",
+   "s": 1.219,
+   "e": 1.602
+  },
+  {
+   "w": "biomedical",
+   "s": 1.649,
+   "e": 2.159
+  },
+  {
+   "w": "engineering",
+   "s": 2.218,
+   "e": 2.647
+  },
+  {
+   "w": "managers.",
+   "s": 2.694,
+   "e": 3.286
+  },
+  {
+   "w": "It",
+   "s": 3.495,
+   "e": 3.622
+  },
+  {
+   "w": "matches",
+   "s": 3.68,
+   "e": 4.005
+  },
+  {
+   "w": "each",
+   "s": 4.052,
+   "e": 4.203
+  },
+  {
+   "w": "recall",
+   "s": 4.272,
+   "e": 4.667
+  },
+  {
+   "w": "to",
+   "s": 4.737,
+   "e": 4.795
+  },
+  {
+   "w": "the",
+   "s": 4.853,
+   "e": 4.923
+  },
+  {
+   "w": "device",
+   "s": 4.957,
+   "e": 5.283
+  },
+  {
+   "w": "fleet",
+   "s": 5.306,
+   "e": 5.584
+  },
+  {
+   "w": "and",
+   "s": 5.759,
+   "e": 5.956
+  },
+  {
+   "w": "drafts",
+   "s": 6.002,
+   "e": 6.304
+  },
+  {
+   "w": "the",
+   "s": 6.351,
+   "e": 6.42
+  },
+  {
+   "w": "Jira",
+   "s": 6.478,
+   "e": 6.745
+  },
+  {
+   "w": "work",
+   "s": 6.792,
+   "e": 7.001
+  },
+  {
+   "w": "order.",
+   "s": 7.07,
+   "e": 7.442
+  },
+  {
+   "w": "Nothing",
+   "s": 8.046,
+   "e": 8.348
+  },
+  {
+   "w": "reaches",
+   "s": 8.406,
+   "e": 8.696
+  },
+  {
+   "w": "Jira",
+   "s": 8.766,
+   "e": 9.149
+  },
+  {
+   "w": "until",
+   "s": 9.207,
+   "e": 9.462
+  },
+  {
+   "w": "a",
+   "s": 9.52,
+   "e": 9.543
+  },
+  {
+   "w": "named",
+   "s": 9.601,
+   "e": 9.845
+  },
+  {
+   "w": "engineer",
+   "s": 9.915,
+   "e": 10.275
+  },
+  {
+   "w": "approves.",
+   "s": 10.321,
+   "e": 11.146
+  }
+ ]
+}

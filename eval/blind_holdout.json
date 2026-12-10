@@ -1,0 +1,871 @@
+{
+  "meta": {
+    "name": "RecallRouter 15-Record Blind Holdout Benchmark",
+    "version": "v1",
+    "created_on": "2026-12-01",
+    "design_method": "Synthesized with RWTH-hosted Mistral Small 4 (rwth-ask -m mistral) and hand-audited so every expected identifier occurs verbatim in product_description or code_info. Zero overlap with research/sample30_seed42.json, eval/independent_gold.json, or data/recalls_200.json.",
+    "blind_protocol": "src/extract.js and src/match.js were NEVER tuned on these 15 records. Real misses and false positives are reported honestly without post-hoc pattern tuning.",
+    "rules_file_status": "rules/match_rules.json untouched (pending_signoff)",
+    "category_counts": {
+      "udi_mixed": 6,
+      "edge_case": 4,
+      "negative_non_udi": 3,
+      "near_miss": 2
+    }
+  },
+  "records": [
+    {
+      "product_res_number": "Z-9001-2026",
+      "recalling_firm": "MedTech Reliance Co.",
+      "product_code": "FRN",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Disposable infusion administration set for ambulatory pumps, 200 mL capacity, sterile single-use. Model Number: SM-101, SM-102. UDI-DI: (01)00880123456789(17)260930(10)LOT2026JAN.",
+      "code_info": "Lot Numbers: LOT2026JAN, LOT2501FEB.",
+      "reason_for_recall": "Potential particulate contamination in silicone tubing causing infusion line occlusion.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00880123456789"
+      ],
+      "expected_models": [
+        "SM-101",
+        "SM-102"
+      ],
+      "expected_catalogs": [],
+      "expected_lots": [
+        "LOT2026JAN",
+        "LOT2501FEB"
+      ],
+      "notes": "Standard GS1 (01) 14-digit GTIN with (17)/(10) AI tail, two comma-separated models, and two lots."
+    },
+    {
+      "product_res_number": "Z-9002-2026",
+      "recalling_firm": "FluidFlow Devices Inc.",
+      "product_code": "KRA",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Central venous catheterization kit, triple lumen, 25 cm length. REF: CVT-234-50, CVT-267-15; Model No.: CVC-25, CVC-28.",
+      "code_info": "GTIN: 00861122334456, 00861122334463; Serial Numbers: SN-88101, SN-88102.",
+      "reason_for_recall": "Sterile barrier seal compromise detected during packaging integrity testing.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00861122334456",
+        "00861122334463"
+      ],
+      "expected_models": [
+        "CVC-25",
+        "CVC-28"
+      ],
+      "expected_catalogs": [
+        "CVT-234-50",
+        "CVT-267-15"
+      ],
+      "expected_lots": [],
+      "notes": "Multiple colon-labeled GTINs, multiple REF catalogs, multiple models; serial numbers must not be extracted as lots."
+    },
+    {
+      "product_res_number": "Z-9003-2026",
+      "recalling_firm": "BioSurg Innovations LLC",
+      "product_code": "LZP",
+      "openfda": {
+        "device_class": [
+          "1"
+        ]
+      },
+      "product_description": "Absorbable hemostatic surgical matrix pad, 5 cm x 5 cm. Model Number: HEMO-PAD-12.",
+      "code_info": "UDI: +H418HEMO120/$$7H2403-01/16D20260801; Lot Numbers: H2403-01, H2404-02.",
+      "reason_for_recall": "Excessive post-implantation swelling observed in surgical sites.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "+H418HEMO120"
+      ],
+      "expected_models": [
+        "HEMO-PAD-12"
+      ],
+      "expected_catalogs": [],
+      "expected_lots": [
+        "H2403-01",
+        "H2404-02"
+      ],
+      "notes": "HIBC primary DI starting with '+' followed by secondary /$$ lot and /16D date data (which must not be extracted as DIs)."
+    },
+    {
+      "product_res_number": "Z-9004-2026",
+      "recalling_firm": "RadiaVision Systems AG",
+      "product_code": "OWB",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Portable C-Arm fluoroscopy imaging system with touchscreen interface.",
+      "code_info": "\"Model No.; UDI\": [DSA-200;00841234567890], [DSA-201;00841987654321].",
+      "reason_for_recall": "Image reconstruction firmware defect causes fluoroscopic frame distortion.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00841234567890",
+        "00841987654321"
+      ],
+      "expected_models": [
+        "DSA-200",
+        "DSA-201"
+      ],
+      "expected_catalogs": [],
+      "expected_lots": [],
+      "notes": "Bracketed [MODEL;GTIN] pair format under quoted header; no lots."
+    },
+    {
+      "product_res_number": "Z-9005-2026",
+      "recalling_firm": "CriticalCare MedTech Inc.",
+      "product_code": "CBK",
+      "openfda": {
+        "device_class": [
+          "3"
+        ]
+      },
+      "product_description": "Mechanical ventilator heated circuit module with integrated humidifier. Model No.: VENT-300.",
+      "code_info": "Device Identifier (DI): 00845678901234; Secondary DI: 0088-4521-0987-12; Lot No.: V-3024AUG.",
+      "reason_for_recall": "Humidifier chamber housing crack may cause circuit leak and loss of ventilation.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00845678901234",
+        "0088-4521-0987-12"
+      ],
+      "expected_models": [
+        "VENT-300"
+      ],
+      "expected_catalogs": [],
+      "expected_lots": [
+        "V-3024AUG"
+      ],
+      "notes": "Hard unseen UDI label format: 'Device Identifier (DI):' and hyphenated secondary DI '0088-4521-0987-12' — intentionally tests blind generalization."
+    },
+    {
+      "product_res_number": "Z-9006-2026",
+      "recalling_firm": "SurgiDyne Inc.",
+      "product_code": "GDW",
+      "openfda": {
+        "device_class": [
+          "1"
+        ]
+      },
+      "product_description": "Endoscopic linear cutter stapler reloads, 60 mm cartridge.",
+      "code_info": "REF/UDI-DI/Lot:\nCVR-705/5060123456789/LOT202605A;\nSSR-803/5060123456796/LOT202605B, LOT202605C;",
+      "reason_for_recall": "Incomplete staple line formation during laparoscopic tissue transection.",
+      "category": "udi_mixed",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "5060123456789",
+        "5060123456796"
+      ],
+      "expected_models": [],
+      "expected_catalogs": [
+        "CVR-705",
+        "SSR-803"
+      ],
+      "expected_lots": [
+        "LOT202605A",
+        "LOT202605B",
+        "LOT202605C"
+      ],
+      "notes": "Slash-delimited REF/UDI-DI/Lot rows with 13-digit DIs kept verbatim and multi-lot second row."
+    },
+    {
+      "product_res_number": "Z-9007-2026",
+      "recalling_firm": "MedTech UK Ltd",
+      "product_code": "DXN",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Non-invasive oscillometric blood pressure monitor for clinical ward use. Cat. No. BPM-405.",
+      "code_info": "UDI-DI: (01)00856789012345; Batch: BP-2431, BP-2432, BP-2433.",
+      "reason_for_recall": "Pressure transducer drift produces falsely elevated systolic readings.",
+      "category": "edge_case",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00856789012345"
+      ],
+      "expected_models": [],
+      "expected_catalogs": [
+        "BPM-405"
+      ],
+      "expected_lots": [
+        "BP-2431",
+        "BP-2432",
+        "BP-2433"
+      ],
+      "notes": "Hard European/UK manufacturer format: abbreviated 'Cat. No.' and 'Batch:' instead of 'Catalog No.' / 'Lot:'."
+    },
+    {
+      "product_res_number": "Z-9008-2026",
+      "recalling_firm": "LifeFlow Medical Devices",
+      "product_code": "FRN",
+      "openfda": {
+        "device_class": [
+          "1"
+        ]
+      },
+      "product_description": "Volumetric infusion pump cassette cartridge. P/N: INF-2101-6; Model/Catalog Number: INF-2101-6.",
+      "code_info": "P/N: INF-2101-6; Lot Code: All Lots; UDI-DI: 00834567890123.",
+      "reason_for_recall": "Cassette valve seating defect may permit gravity free-flow.",
+      "category": "edge_case",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00834567890123"
+      ],
+      "expected_models": [
+        "INF-2101-6"
+      ],
+      "expected_catalogs": [
+        "INF-2101-6"
+      ],
+      "expected_lots": [],
+      "notes": "Hard edge case: 'P/N:' with slash plus shared 'Model/Catalog Number:' and 'Lot Code: All Lots' (must yield empty lots)."
+    },
+    {
+      "product_res_number": "Z-9009-2026",
+      "recalling_firm": "EquipMed Solutions Corp.",
+      "product_code": "HWC",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Orthopedic surgical cannulated drill bit kit. Order No. DBK-4050.; Part No. KIT-9090.",
+      "code_info": "GTIN: 00824681234567; Lot No.: LOT202601, LOT202602; Expiration Date: 2027-08-31.",
+      "reason_for_recall": "Flute tip micro-fracture during cortical bone drilling.",
+      "category": "edge_case",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00824681234567"
+      ],
+      "expected_models": [],
+      "expected_catalogs": [
+        "DBK-4050",
+        "KIT-9090"
+      ],
+      "expected_lots": [
+        "LOT202601",
+        "LOT202602"
+      ],
+      "notes": "Hard edge case: unseen 'Order No.' label alongside 'Part No.' with trailing periods; expiration date must not leak into lots."
+    },
+    {
+      "product_res_number": "Z-9010-2026",
+      "recalling_firm": "Nexus BioTech Inc.",
+      "product_code": "MHX",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Bedside vital signs monitoring module running embedded firmware v4.2.1. Model Number: VSM-400.",
+      "code_info": "UDI-DI: 00845123456789; Firmware Version: v4.2.1; Serial Numbers: SN-1001, SN-1002.",
+      "reason_for_recall": "Firmware race condition freezes SpO2 waveform under low perfusion.",
+      "category": "edge_case",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00845123456789"
+      ],
+      "expected_models": [
+        "VSM-400"
+      ],
+      "expected_catalogs": [],
+      "expected_lots": [],
+      "notes": "Software recall: firmware version v4.2.1 and serial numbers SN-1001/SN-1002 must not be extracted as models or lots."
+    },
+    {
+      "product_res_number": "Z-9011-2026",
+      "recalling_firm": "Global Surgical Devices Inc.",
+      "product_code": "FDT",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Reusable endoscopic biopsy forceps channel adapter. Catalog Number: CAT-88412.",
+      "code_info": "UDI-DI: N/A; Catalog Number: CAT-88412; Lot/Serial Number: Not Applicable.",
+      "reason_for_recall": "Silicone O-ring swelling after steam autoclave cycles.",
+      "category": "negative_non_udi",
+      "has_real_udi_di": false,
+      "expected_udi_dis": [],
+      "expected_models": [],
+      "expected_catalogs": [
+        "CAT-88412"
+      ],
+      "expected_lots": [],
+      "notes": "Negative non-UDI record with explicit 'UDI-DI: N/A' and 'Lot/Serial Number: Not Applicable'; catalog CAT-88412 is valid."
+    },
+    {
+      "product_res_number": "Z-9012-2026",
+      "recalling_firm": "Panorama Medical Supply",
+      "product_code": "KCY",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Disposable pneumatic tourniquet cuff for orthopedic procedural trays. All models currently in clinical use are affected.",
+      "code_info": "UPC: 719852401234; UDI: None; Lot/Serial Number: All Lots.",
+      "reason_for_recall": "Velcro fastener delamination causing cuff pressure drop.",
+      "category": "negative_non_udi",
+      "has_real_udi_di": false,
+      "expected_udi_dis": [],
+      "expected_models": [],
+      "expected_catalogs": [],
+      "expected_lots": [],
+      "notes": "Negative non-UDI record: 12-digit UPC is not a UDI-DI, 'UDI: None' must not capture 'NONE', prose 'all models currently' must not capture words."
+    },
+    {
+      "product_res_number": "Z-9013-2026",
+      "recalling_firm": "Legacy Instruments Co.",
+      "product_code": "BSZ",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Reusable stainless steel laryngeal airway introducer, non-sterile Class II instrument.",
+      "code_info": "All lots distributed between Jan 2024 and Jun 2025. Contact manufacturer for replacement.",
+      "reason_for_recall": "Inadequate reprocessing instructions for lumen brush cleaning.",
+      "category": "negative_non_udi",
+      "has_real_udi_di": false,
+      "expected_udi_dis": [],
+      "expected_models": [],
+      "expected_catalogs": [],
+      "expected_lots": [],
+      "notes": "Prose-only legacy recall with zero structured identifiers; exercises product_code_and_firm review-only fallback."
+    },
+    {
+      "product_res_number": "Z-9014-2026",
+      "recalling_firm": "CardioMed Systems, Inc.",
+      "product_code": "MKJ",
+      "openfda": {
+        "device_class": [
+          "1"
+        ]
+      },
+      "product_description": "Automated external defibrillator adult electrode pad family, pre-UDI legacy stock.",
+      "code_info": "Affected units distributed Q1 2025; no UDI assigned prior to transition.",
+      "reason_for_recall": "Hydrogel drying increases transthoracic impedance during defibrillation.",
+      "category": "near_miss",
+      "has_real_udi_di": false,
+      "expected_udi_dis": [],
+      "expected_models": [],
+      "expected_catalogs": [],
+      "expected_lots": [],
+      "notes": "Tricky firm/product-code near-miss: exact firm (case-insensitive) + MKJ must match as review_needed=true; different legal entity suffix ('CardioMed Systems LLC') must NOT match."
+    },
+    {
+      "product_res_number": "Z-9015-2026",
+      "recalling_firm": "NovaFlow Infusion Technologies, LLC",
+      "product_code": "FRN",
+      "openfda": {
+        "device_class": [
+          "2"
+        ]
+      },
+      "product_description": "Smart syringe infusion pump with integrated flow sensor. Catalog Number: INF-400.",
+      "code_info": "UDI-DI: 00814502003319; Lot: NF250411.",
+      "reason_for_recall": "Occlusion alarm threshold miscalibration at flow rates below 1 mL/hr.",
+      "category": "near_miss",
+      "has_real_udi_di": true,
+      "expected_udi_dis": [
+        "00814502003319"
+      ],
+      "expected_models": [],
+      "expected_catalogs": [
+        "INF-400"
+      ],
+      "expected_lots": [
+        "NF250411"
+      ],
+      "notes": "Near-miss hard negative matching case: inventory holds 1-digit-off UDI, INF-400A catalog prefix, and wrong product_code FTR."
+    }
+  ],
+  "matching_cases": [
+    {
+      "case_id": "BH01",
+      "type": "udi_di_exact",
+      "description": "GS1 (01) UDI-DI exact match over distractor asset",
+      "recall_id": "Z-9001-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T01",
+          "device_name": "Ambulatory Infusion Set",
+          "manufacturer": "MedTech Reliance Co.",
+          "model": null,
+          "catalog": null,
+          "udi_di": "00880123456789",
+          "product_code": "ZZZ",
+          "location": "Oncology Infusion",
+          "department": "Oncology"
+        },
+        {
+          "asset_id": "BH-D01",
+          "device_name": "Ambulatory Infusion Set",
+          "manufacturer": "MedTech Reliance Co.",
+          "model": null,
+          "catalog": null,
+          "udi_di": "00880123456780",
+          "product_code": "ZZZ",
+          "location": "ICU-A",
+          "department": "Critical Care"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T01"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH02",
+      "type": "udi_di_exact",
+      "description": "Second GTIN in multi-GTIN list matches target asset",
+      "recall_id": "Z-9002-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T02",
+          "device_name": "Triple Lumen CVC Kit",
+          "manufacturer": "FluidFlow Devices Inc.",
+          "model": null,
+          "catalog": null,
+          "udi_di": "00861122334463",
+          "product_code": "KRA",
+          "location": "Cath Lab 1",
+          "department": "Cardiology"
+        },
+        {
+          "asset_id": "BH-D02",
+          "device_name": "Other Catheter Kit",
+          "manufacturer": "FluidFlow Devices Inc.",
+          "model": "CVC-25",
+          "catalog": null,
+          "udi_di": "99999999999999",
+          "product_code": "KRA",
+          "location": "ICU-B",
+          "department": "Critical Care"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T02"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH03",
+      "type": "udi_di_exact",
+      "description": "HIBC primary DI +H418HEMO120 exact match",
+      "recall_id": "Z-9003-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T03",
+          "device_name": "Hemostatic Matrix Pad",
+          "manufacturer": "BioSurg Innovations LLC",
+          "model": null,
+          "catalog": null,
+          "udi_di": "+H418HEMO120",
+          "product_code": "LZP",
+          "location": "Main OR 2",
+          "department": "Surgery"
+        },
+        {
+          "asset_id": "BH-D03",
+          "device_name": "Hemostatic Matrix Pad",
+          "manufacturer": "BioSurg Innovations LLC",
+          "model": null,
+          "catalog": null,
+          "udi_di": "+H418HEMO999",
+          "product_code": "ZZZ",
+          "location": "Central Supply",
+          "department": "Surgery"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T03"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH04",
+      "type": "udi_di_exact",
+      "description": "Bracketed [MODEL;GTIN] pair matches by UDI-DI",
+      "recall_id": "Z-9004-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T04",
+          "device_name": "Portable C-Arm",
+          "manufacturer": "RadiaVision Systems AG",
+          "model": "DSA-201",
+          "catalog": null,
+          "udi_di": "00841987654321",
+          "product_code": "OWB",
+          "location": "Radiology Suite 1",
+          "department": "Radiology"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T04"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH05",
+      "type": "udi_di_exact",
+      "description": "Hard blind case: asset only carries the 'Device Identifier (DI):' 14-digit GTIN (no model on asset)",
+      "recall_id": "Z-9005-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T05",
+          "device_name": "Heated Ventilator Circuit",
+          "manufacturer": "CriticalCare MedTech Inc.",
+          "model": null,
+          "catalog": null,
+          "udi_di": "00845678901234",
+          "product_code": "ZZZ",
+          "location": "ICU-C",
+          "department": "Respiratory Therapy"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T05"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH06",
+      "type": "udi_di_exact",
+      "description": "Slash-delimited REF/UDI-DI/Lot 13-digit DI exact match",
+      "recall_id": "Z-9006-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T06",
+          "device_name": "Linear Stapler Reload",
+          "manufacturer": "SurgiDyne Inc.",
+          "model": null,
+          "catalog": "SSR-803",
+          "udi_di": "5060123456796",
+          "product_code": "GDW",
+          "location": "Main OR 3",
+          "department": "Surgery"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T06"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH07",
+      "type": "catalog_or_model_exact",
+      "description": "Hard blind case: asset only carries 'Cat. No.' BPM-405 (no UDI stored on legacy asset)",
+      "recall_id": "Z-9007-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T07",
+          "device_name": "Ward BP Monitor",
+          "manufacturer": "MedTech UK Ltd",
+          "model": null,
+          "catalog": "BPM-405",
+          "udi_di": null,
+          "product_code": "ZZZ",
+          "location": "Med/Surg 4E",
+          "department": "Internal Medicine"
+        }
+      ],
+      "expected_key": "catalog_or_model_exact",
+      "expected_hit_asset_ids": [
+        "BH-T07"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH08",
+      "type": "catalog_or_model_exact",
+      "description": "Catalog/model fallback when asset lacks UDI-DI (INF-2101-6)",
+      "recall_id": "Z-9008-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T08",
+          "device_name": "Infusion Cassette",
+          "manufacturer": "LifeFlow Medical Devices",
+          "model": "INF-2101-6",
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "ZZZ",
+          "location": "NICU",
+          "department": "Pediatrics"
+        }
+      ],
+      "expected_key": "catalog_or_model_exact",
+      "expected_hit_asset_ids": [
+        "BH-T08"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH09",
+      "type": "catalog_or_model_exact",
+      "description": "Part No. KIT-9090 matches after stripping trailing period",
+      "recall_id": "Z-9009-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T09",
+          "device_name": "Orthopedic Drill Kit",
+          "manufacturer": "EquipMed Solutions Corp.",
+          "model": null,
+          "catalog": "KIT-9090",
+          "udi_di": null,
+          "product_code": "ZZZ",
+          "location": "Main OR 1",
+          "department": "Orthopedics"
+        }
+      ],
+      "expected_key": "catalog_or_model_exact",
+      "expected_hit_asset_ids": [
+        "BH-T09"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH10",
+      "type": "udi_di_exact",
+      "description": "Software recall matches by UDI-DI while ignoring firmware version/serials",
+      "recall_id": "Z-9010-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T10",
+          "device_name": "Vital Signs Module",
+          "manufacturer": "Nexus BioTech Inc.",
+          "model": "VSM-400",
+          "catalog": null,
+          "udi_di": "00845123456789",
+          "product_code": "MHX",
+          "location": "ED Bay 2",
+          "department": "Emergency Medicine"
+        }
+      ],
+      "expected_key": "udi_di_exact",
+      "expected_hit_asset_ids": [
+        "BH-T10"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH11",
+      "type": "catalog_or_model_exact",
+      "description": "Non-UDI recall (UDI-DI: N/A) matches cleanly on Catalog Number CAT-88412",
+      "recall_id": "Z-9011-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T11",
+          "device_name": "Biopsy Channel Adapter",
+          "manufacturer": "Global Surgical Devices Inc.",
+          "model": null,
+          "catalog": "CAT-88412",
+          "udi_di": null,
+          "product_code": "ZZZ",
+          "location": "Endoscopy Suite",
+          "department": "Gastroenterology"
+        },
+        {
+          "asset_id": "BH-D11",
+          "device_name": "Distractor N/A Asset",
+          "manufacturer": "Other Corp",
+          "model": "N/A",
+          "catalog": "NONE",
+          "udi_di": "N/A",
+          "product_code": "ZZZ",
+          "location": "Biomed Storage",
+          "department": "Biomedical Engineering"
+        }
+      ],
+      "expected_key": "catalog_or_model_exact",
+      "expected_hit_asset_ids": [
+        "BH-T11"
+      ],
+      "expected_review_needed": false,
+      "expected_auto_routed": true
+    },
+    {
+      "case_id": "BH12",
+      "type": "hard_negative",
+      "description": "Non-UDI recall with 12-digit UPC and 'UDI: None' must not match UPC or prose words",
+      "recall_id": "Z-9012-2026",
+      "assets": [
+        {
+          "asset_id": "BH-D12A",
+          "device_name": "Tourniquet Cuff",
+          "manufacturer": "Different Firm LLC",
+          "model": "CURRENTLY",
+          "catalog": null,
+          "udi_di": "719852401234",
+          "product_code": "KCY",
+          "location": "Central Supply",
+          "department": "Orthopedics"
+        },
+        {
+          "asset_id": "BH-D12B",
+          "device_name": "Tourniquet Cuff",
+          "manufacturer": "Panorama Medical Supply",
+          "model": null,
+          "catalog": null,
+          "udi_di": "NONE",
+          "product_code": "ZZZ",
+          "location": "Main OR 2",
+          "department": "Surgery"
+        }
+      ],
+      "expected_key": null,
+      "expected_hit_asset_ids": [],
+      "expected_review_needed": false,
+      "expected_auto_routed": false
+    },
+    {
+      "case_id": "BH13",
+      "type": "product_code_and_firm",
+      "description": "Prose-only legacy recall falls back to product_code_and_firm (must be review_needed=true, auto_routed=false)",
+      "recall_id": "Z-9013-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T13",
+          "device_name": "Airway Introducer",
+          "manufacturer": "Legacy Instruments Co.",
+          "model": null,
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "BSZ",
+          "location": "Sterile Processing",
+          "department": "Anesthesia"
+        },
+        {
+          "asset_id": "BH-D13",
+          "device_name": "Different Firm Introducer",
+          "manufacturer": "Legacy Instruments International",
+          "model": null,
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "BSZ",
+          "location": "Main OR 1",
+          "department": "Anesthesia"
+        }
+      ],
+      "expected_key": "product_code_and_firm",
+      "expected_hit_asset_ids": [
+        "BH-T13"
+      ],
+      "expected_review_needed": true,
+      "expected_auto_routed": false
+    },
+    {
+      "case_id": "BH14",
+      "type": "product_code_and_firm",
+      "description": "Tricky firm near-miss: matches case-insensitive exact firm + MKJ (review_needed=true) while rejecting legal-suffix near-miss LLC and wrong product_code",
+      "recall_id": "Z-9014-2026",
+      "assets": [
+        {
+          "asset_id": "BH-T14",
+          "device_name": "AED Electrode Pad",
+          "manufacturer": "CARDIOMED SYSTEMS, INC.",
+          "model": null,
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "MKJ",
+          "location": "ED Crash Cart 1",
+          "department": "Emergency Medicine"
+        },
+        {
+          "asset_id": "BH-D14A",
+          "device_name": "AED Electrode Pad (near-miss firm suffix)",
+          "manufacturer": "CardioMed Systems LLC",
+          "model": null,
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "MKJ",
+          "location": "ED Crash Cart 2",
+          "department": "Emergency Medicine"
+        },
+        {
+          "asset_id": "BH-D14B",
+          "device_name": "Same firm wrong product code",
+          "manufacturer": "CardioMed Systems, Inc.",
+          "model": null,
+          "catalog": null,
+          "udi_di": null,
+          "product_code": "DRG",
+          "location": "ICU-A",
+          "department": "Cardiology"
+        }
+      ],
+      "expected_key": "product_code_and_firm",
+      "expected_hit_asset_ids": [
+        "BH-T14"
+      ],
+      "expected_review_needed": true,
+      "expected_auto_routed": false
+    },
+    {
+      "case_id": "BH15",
+      "type": "hard_negative",
+      "description": "Triple near-miss hard negative: 1-digit-off UDI, INF-400A catalog prefix, and same firm with wrong product_code FTR",
+      "recall_id": "Z-9015-2026",
+      "assets": [
+        {
+          "asset_id": "BH-D15A",
+          "device_name": "Syringe Pump (1-digit-off UDI)",
+          "manufacturer": "NovaFlow Infusion Technologies, LLC",
+          "model": null,
+          "catalog": "INF-400A",
+          "udi_di": "00814502003318",
+          "product_code": "FTR",
+          "location": "ICU-B",
+          "department": "Critical Care"
+        },
+        {
+          "asset_id": "BH-D15B",
+          "device_name": "Syringe Pump (different firm, same product_code FRN)",
+          "manufacturer": "NovaFlow Medical Corp.",
+          "model": "INF-4000",
+          "catalog": null,
+          "udi_di": "00814502003399",
+          "product_code": "FRN",
+          "location": "PACU",
+          "department": "Anesthesia"
+        }
+      ],
+      "expected_key": null,
+      "expected_hit_asset_ids": [],
+      "expected_review_needed": false,
+      "expected_auto_routed": false
+    }
+  ]
+}

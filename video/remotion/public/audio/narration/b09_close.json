@@ -1,0 +1,110 @@
+{
+ "id": "b09_close",
+ "tts": "RecallRouter. Thirty-five of thirty-five matching. Thirteen of fifteen blind. Zero false matches. The demo opens offline, with no keys.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "RecallRouter.",
+   "s": 0.0,
+   "e": 0.894
+  },
+  {
+   "w": "Thirty-five",
+   "s": 1.707,
+   "e": 2.334
+  },
+  {
+   "w": "of",
+   "s": 2.368,
+   "e": 2.426
+  },
+  {
+   "w": "thirty-five",
+   "s": 2.473,
+   "e": 2.972
+  },
+  {
+   "w": "matching.",
+   "s": 3.019,
+   "e": 3.506
+  },
+  {
+   "w": "Thirteen",
+   "s": 4.203,
+   "e": 4.632
+  },
+  {
+   "w": "of",
+   "s": 4.667,
+   "e": 4.714
+  },
+  {
+   "w": "fifteen",
+   "s": 4.76,
+   "e": 5.12
+  },
+  {
+   "w": "blind.",
+   "s": 5.19,
+   "e": 5.654
+  },
+  {
+   "w": "Zero",
+   "s": 5.805,
+   "e": 6.072
+  },
+  {
+   "w": "false",
+   "s": 6.142,
+   "e": 6.409
+  },
+  {
+   "w": "matches.",
+   "s": 6.455,
+   "e": 7.036
+  },
+  {
+   "w": "The",
+   "s": 7.639,
+   "e": 7.755
+  },
+  {
+   "w": "demo",
+   "s": 7.802,
+   "e": 8.046
+  },
+  {
+   "w": "opens",
+   "s": 8.115,
+   "e": 8.394
+  },
+  {
+   "w": "offline,",
+   "s": 8.452,
+   "e": 8.882
+  },
+  {
+   "w": "with",
+   "s": 8.905,
+   "e": 9.033
+  },
+  {
+   "w": "no",
+   "s": 9.091,
+   "e": 9.195
+  },
+  {
+   "w": "keys.",
+   "s": 9.265,
+   "e": 9.985
+  }
+ ]
+}

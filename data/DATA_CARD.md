@@ -95,5 +95,5 @@ seed.
 - The synthetic inventory does not represent any real hospital, patient, or
   biomedical engineering department. It is a test fixture.
 - `rules/match_rules.json` (matching keys, priority mapping, UDI-DI regex)
-  is pending clinical sign-off and is not edited by this data generation
-  code.
+  is signed by the clinical lead (priority follows the FDA recall class) and is not
+  edited by this data generation code.

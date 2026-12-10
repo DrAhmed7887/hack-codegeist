@@ -6,21 +6,22 @@
 // Rules come from rules/match_rules.json (never edited by code):
 //   - match_keys_in_order: ["udi_di_exact", "catalog_or_model_exact", "product_code_and_firm"]
 //   - product_code_only_match: "review_needed (never auto-route)"
-//   - priority_by_fda_class: {"Class I": "P1-same-day", ...}
+//   - priority_by_recall_class: {"Class I": "P1-same-day", ...} keyed by the FDA RECALL
+//     classification (enforcement record), never by device class. Missing -> "review_needed".
 //   - human_hold: work orders are drafts until a named biomed engineer approves.
 
 import matchRules from "../rules/match_rules.json" with { type: "json" };
 import { extractIdentifiers } from "./extract.js";
+import { normalizeRecallClass } from "./classification.js";
 
 const MATCH_KEYS_IN_ORDER = matchRules.match_keys_in_order;
-const PRIORITY_BY_FDA_CLASS = matchRules.priority_by_fda_class;
+const PRIORITY_BY_RECALL_CLASS = matchRules.priority_by_recall_class;
+// Priority when the recall classification is unknown: never a lower tier.
+const PRIORITY_REVIEW_NEEDED = "review_needed";
 
-// openFDA's openfda.device_class field uses "1"/"2"/"3" (plus occasional
-// "U"=unclassified, "N"=not classified, or missing). match_rules.json's
-// priority_by_fda_class is keyed by "Class I"/"Class II"/"Class III", so we
-// normalize before lookup. This mapping is an engineering default (not in
-// match_rules.json) pending clinical sign-off, consistent with the file's
-// "pending_signoff" status.
+// openFDA's openfda.device_class ("1"/"2"/"3", plus "U"/"N"/missing) is the
+// DEVICE risk class (Class III = highest-risk device). It is kept as an
+// informational field only and never feeds priority.
 const DEVICE_CLASS_NUMERAL_TO_LABEL = {
   "1": "Class I",
   "2": "Class II",
@@ -33,9 +34,14 @@ function normalizeDeviceClass(recall) {
   return DEVICE_CLASS_NUMERAL_TO_LABEL[value] ?? null;
 }
 
+/** FDA recall classification joined onto the recall (see src/classification.js), or null. */
+function recallClassOf(recall) {
+  return normalizeRecallClass(recall?.recall_classification);
+}
+
 function priorityForRecall(recall) {
-  const label = normalizeDeviceClass(recall);
-  return label ? PRIORITY_BY_FDA_CLASS[label] ?? null : null;
+  const label = recallClassOf(recall);
+  return (label && PRIORITY_BY_RECALL_CLASS[label]) || PRIORITY_REVIEW_NEEDED;
 }
 
 function upper(s) {
@@ -146,7 +152,8 @@ export function buildWorkOrderDraft(recall, asset, key) {
       recalling_firm: recall.recalling_firm,
       product_code: recall.product_code,
       reason_for_recall: recall.reason_for_recall ?? null,
-      device_class: normalizeDeviceClass(recall),
+      recall_class: recallClassOf(recall),
+      device_class: normalizeDeviceClass(recall), // informational only; never lowers priority
     },
     asset: {
       asset_id: asset.asset_id,
@@ -156,6 +163,8 @@ export function buildWorkOrderDraft(recall, asset, key) {
     },
     key,
     priority,
+    // Human flag: recall classification missing, so priority could not be set.
+    classification_review_needed: priority === PRIORITY_REVIEW_NEEDED,
     review_needed: reviewNeeded,
     // Never auto-routed: product_code-only matches always require review,
     // regardless of priority. Every draft requires human sign-off anyway
@@ -190,10 +199,30 @@ export function matchRecallsToInventory(recalls, assets) {
   return { index, perRecall, drafts };
 }
 
+/**
+ * Which extracted recall tokens matched which asset fields, for evidence in
+ * drafts, Jira tickets and Rovo explanations. Pure; does not affect matching.
+ * @returns {Array<{field: string, value: string}>}
+ */
+export function describeMatch(extracted, asset, key) {
+  const out = [];
+  if (key === "udi_di_exact") {
+    for (const u of extracted.udi_dis) if (upper(asset.udi_di) === upper(u)) out.push({ field: "udi_di", value: u });
+  } else if (key === "catalog_or_model_exact") {
+    for (const m of extracted.models) if (upper(asset.model) === upper(m)) out.push({ field: "model", value: m });
+    for (const c of extracted.catalogs) if (upper(asset.catalog) === upper(c)) out.push({ field: "catalog", value: c });
+  } else if (key === "product_code_and_firm") {
+    out.push({ field: "product_code", value: asset.product_code }, { field: "manufacturer", value: asset.manufacturer });
+  }
+  return out;
+}
+
 export const _internal = {
   MATCH_KEYS_IN_ORDER,
-  PRIORITY_BY_FDA_CLASS,
+  PRIORITY_BY_RECALL_CLASS,
+  PRIORITY_REVIEW_NEEDED,
   DEVICE_CLASS_NUMERAL_TO_LABEL,
   normalizeDeviceClass,
+  recallClassOf,
   priorityForRecall,
 };

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallRouter: logged-out demo</title>
+<style>
+  :root { --ink:#111827; --muted:#374151; --bg:#f8fafc; --card:#fff; --line:#1f2937; --accent:#0b4f9c; --bad:#9b1c1c; --badbg:#fde8e8; --ok:#14532d; --okbg:#dcfce7; --warn:#7c2d12; --warnbg:#ffedd5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header, main { max-width:1180px; margin:0 auto; padding:16px; }
+  h1 { margin:0 0 4px; font-size:1.7rem; } h2 { font-size:1.2rem; margin:0 0 8px; } h3 { font-size:1rem; margin:12px 0 4px; }
+  a, button, input, select, textarea { font:inherit; }
+  :focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+  .hero { background:var(--card); border:2px solid var(--line); border-radius:8px; padding:16px; }
+  .hero strong.buyer { color:var(--accent); }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px; margin:12px 0; }
+  .tile { border:2px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; }
+  .tile b { display:block; font-size:1.5rem; } .tile small { color:var(--muted); }
+  .banner { border-left:6px solid #b45309; background:var(--warnbg); color:var(--warn); padding:8px 12px; border-radius:4px; margin:8px 0; }
+  .grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:960px) { .grid { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); } }
+  section { background:var(--card); border:2px solid var(--line); border-radius:8px; padding:12px 14px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; }
+  label { font-weight:600; } input[type=text], select, textarea { border:2px solid var(--line); border-radius:6px; padding:6px 8px; background:#fff; color:var(--ink); max-width:100%; }
+  textarea { width:100%; min-height:90px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; }
+  button { border:2px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; padding:6px 12px; cursor:pointer; font-weight:600; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); } button.danger { background:var(--badbg); color:var(--bad); border-color:var(--bad); }
+  button:hover { filter:brightness(.95); }
+  .queue { list-style:none; padding:0; margin:0; max-height:360px; overflow:auto; border:2px solid var(--line); border-radius:6px; }
+  .queue li button { width:100%; text-align:left; border:0; border-bottom:1px solid #9ca3af; border-radius:0; background:#fff; font-weight:500; }
+  .queue li button[aria-current=true] { background:#dbeafe; }
+  .loz { display:inline-block; padding:0 8px; border-radius:4px; border:1px solid var(--line); font-size:.8rem; font-weight:700; margin-right:4px; background:#e5e7eb; }
+  .p1 { background:var(--badbg); color:var(--bad); border-color:var(--bad); } .p2 { background:var(--warnbg); color:var(--warn); border-color:var(--warn); } .p3 { background:#e0e7ff; } .review_needed { background:var(--warnbg); color:var(--warn); border-color:var(--warn); }
+  .strong { background:var(--okbg); color:var(--ok); border-color:var(--ok); } .weak { background:var(--warnbg); color:var(--warn); border-color:var(--warn); }
+  pre { background:#0f172a; color:#e2e8f0; padding:10px; border-radius:6px; overflow:auto; max-height:320px; font-size:.78rem; }
+  .msg { padding:8px 12px; border-radius:6px; border:2px solid var(--line); margin:8px 0; } .msg.blocked { background:var(--badbg); color:var(--bad); border-color:var(--bad); font-weight:700; } .msg.okay { background:var(--okbg); color:var(--ok); border-color:var(--ok); }
+  ul.audit { list-style:none; padding:0; margin:0; max-height:220px; overflow:auto; font-size:.85rem; } ul.audit li { padding:3px 0; border-bottom:1px solid #d1d5db; }
+  .small { font-size:.85rem; color:var(--muted); } .id { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; }
+  .skip { position:absolute; left:-999px; } .skip:focus { left:8px; top:8px; background:#fff; padding:6px; z-index:5; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to demo</a>
+<header>
+  <div class="hero">
+    <h1>RecallRouter</h1>
+    <p><strong class="buyer">Buyer: the Hospital Biomedical Engineering Manager.</strong>
+      Stop hand-matching FDA device recalls against a 500-asset fleet. RecallRouter catches Class I/II recalls by UDI-DI or model number and drafts a Jira work order, but
+      <strong>nothing reaches Jira until a named biomed engineer approves</strong>. It never quarantines or retires a device by itself.</p>
+    <div class="tiles" id="tiles" aria-label="Measured results"></div>
+    <p class="small" id="tiles-note"></p>
+    <div class="banner" role="note">Matching and priority rules (<span class="id">rules/match_rules.json</span>) are <strong>signed by the clinical lead (9 Dec 2026)</strong>: priority follows the FDA <em>recall</em> classification (21 CFR 7.3(m)), not the device class. Missing classification means review needed, never a low tier. Inventory is synthetic (no real hospital data). Recall data is openFDA: do not rely on it for medical-care decisions. Runs fully offline in your browser: no network calls, no accounts.</div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="grid">
+    <section aria-labelledby="h-queue">
+      <h2 id="h-queue">1. Recall work-order drafts (real openFDA recalls vs 500 synthetic assets)</h2>
+      <div class="row">
+        <label for="f-class">Priority</label>
+        <select id="f-class"><option value="">All</option><option value="review">Review needed (class unknown)</option><option value="P1">P1 (Class I recall)</option><option value="P2">P2 (Class II recall)</option><option value="P3">P3 (Class III recall)</option></select>
+        <label for="f-status">Status</label>
+        <select id="f-status"><option value="draft_awaiting_approval">Awaiting approval</option><option value="">All</option><option value="escalated_to_jira">Escalated</option><option value="rejected">Rejected</option></select>
+      </div>
+      <p class="small" id="queue-count" aria-live="polite"></p>
+      <ul class="queue" id="queue"></ul>
+
+      <h3>Draft detail and human approval</h3>
+      <div id="detail"><p class="small">Select a draft above.</p></div>
+    </section>
+
+    <div>
+      <section aria-labelledby="h-custom">
+        <h2 id="h-custom">2. Paste any openFDA recall text</h2>
+        <p class="small">Runs the same <span class="id">src/extract.js</span> and <span class="id">src/match.js</span> as the Forge app, live in your browser.</p>
+        <div class="row"><label for="ex">Load a real record</label><select id="ex"><option value="">(choose)</option></select></div>
+        <label for="ci">code_info</label><textarea id="ci" placeholder="e.g. Model Number: A70107006 UDI-DI: (01) 00885914035504 Lot Code: ..."></textarea>
+        <label for="pd">product_description (optional)</label><textarea id="pd" style="min-height:56px"></textarea>
+        <div class="row"><label for="firm">Recalling firm</label><input type="text" id="firm" size="26"> <label for="pc">Product code</label><input type="text" id="pc" size="5" maxlength="3"> <label for="cls">FDA recall class</label><select id="cls"><option value="">? (review needed)</option><option value="Class I">I</option><option value="Class II">II</option><option value="Class III">III</option></select></div>
+        <div class="row"><label for="asset-id">Test against a temporary asset with UDI-DI / model / catalog</label><input type="text" id="asset-id" size="20" placeholder="auto-filled from the first UDI-DI"></div>
+        <div class="row"><button class="primary" id="run">Extract &amp; match</button> <button id="add" disabled>Add match(es) to queue</button></div>
+        <div id="custom-out" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="h-audit" style="margin-top:16px">
+        <h2 id="h-audit">3. Immutable audit and safety-block log</h2>
+        <div class="row"><button class="danger" id="safety">Attempt Unapproved Escalation (Safety Test)</button><button class="danger" id="safety2">Attempt Unverified Product-Code Escalation</button></div>
+        <div id="safety-out" aria-live="assertive"></div>
+        <p class="small">Blocked attempts are appended here and cannot be edited or deleted.</p>
+        <ul class="audit" id="audit"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="demo_data.js"></script>
+<script src="demo_core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var D = window.RECALLROUTER_DATA, C = window.RecallRouterCore;
+  var $ = function (id) { return document.getElementById(id); };
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === "class") el.className = attrs[k]; else if (k === "text") el.textContent = attrs[k]; else el.setAttribute(k, attrs[k]); });
+    function add(c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) { for (var j = 0; j < c.length; j++) add(c[j]); return; }
+      el.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+    }
+    for (var i = 2; i < arguments.length; i++) add(arguments[i]);
+    return el;
+  }
+  function loz(text, cls) { return h("span", { class: "loz " + (cls || ""), text: text }); }
+  function pct(x) { return x == null ? "n/a" : (Math.round(x * 1000) / 10) + "%"; }
+  function prioClass(p) { return p ? p.split("-")[0].toLowerCase() : ""; }
+
+  // ---- measured numbers (generated from eval/results/eval_v1.json) ----
+  var E = D.eval, ex = E.extraction_sample30, u = ex.udi_di_record_level, mi = E.matching_independent, im = ex.identifier_level_micro;
+  var tiles = [
+    [ex.extracted_counts.with_udi_di + "/" + ex.total, "records with a UDI-DI found (was " + E.baseline_v0.with_udi_di + "/" + E.baseline_v0.of + "); hand-labelled gold has " + ex.gold_has_real_udi_di],
+    [pct(u.precision) + " / " + pct(u.recall), "record-level UDI-DI precision / recall vs gold (tp " + u.tp + ", fp " + u.fp + ", fn " + u.fn + ", tn " + u.tn + ")"],
+    [pct(im.udi_dis.recall) + " / " + pct(im.model_or_catalog.recall), "identifier-level recall: UDI-DI / model-or-catalog (" + ex.records_exactly_matching_gold + "/" + ex.total + " records exactly right)"],
+    [mi.cases_passed + "/" + mi.cases_total, "independent matching cases; " + mi.false_matches + " false matches; " + mi.hard_negatives_with_zero_hits + "/" + mi.negatives + " hard negatives clean"],
+    [String(E.safety.unapproved_auto_escalations), "Jira issues created without approval; " + mi.product_code_only_auto_routed_count + " product-code-only matches auto-routed"]
+  ];
+  tiles.forEach(function (t) { $("tiles").appendChild(h("div", { class: "tile" }, h("b", { text: t[0] }), h("small", { text: t[1] }))); });
+  $("tiles-note").textContent = "From eval/results/eval_v1.json (npm run eval). Extraction scores are development-set scores on 30 openFDA records hand-labelled by the author; the inventory is synthetic. The earlier 40/40 planted check is circular and is not shown as validation.";
+
+  // ---- state: same store, poll and resolver handlers as the Forge app ----
+  var store = C.createStore(C.createMemoryAdapter());
+  var issueCounter = 0, lastPayload = null;
+  var transport = {
+    getDefaultProjectKey: function () { return Promise.resolve("DEMO"); },
+    createIssue: function (payload) { lastPayload = payload; issueCounter++; return Promise.resolve({ key: "DEMO-" + issueCounter }); }
+  };
+  var handlers = C.createResolverHandlers({ store: store, transport: transport, fetchRecalls: C.createFixtureFetcher(D.recalls), projectKey: "DEMO" });
+  var selected = null, customDrafts = [];
+
+  function renderAudit() {
+    return store.listAudit().then(function (events) {
+      var ul = $("audit"); ul.textContent = "";
+      events.slice().reverse().slice(0, 60).forEach(function (e) {
+        var label = e.type + (e.gate ? " (" + e.gate + ")" : "");
+        ul.appendChild(h("li", {}, h("b", { text: "#" + e.seq + " " }), label + (e.draft_id ? " · " + e.draft_id : "") + (e.approver ? " · " + e.approver : "")));
+      });
+    });
+  }
+  function msg(target, kind, text) { var el = $(target); el.textContent = ""; el.appendChild(h("div", { class: "msg " + kind, role: kind === "blocked" ? "alert" : "status", text: text })); }
+
+  function renderQueue() {
+    return store.listDrafts().then(function (drafts) {
+      var fp = $("f-class").value, fs = $("f-status").value;
+      var rank = { re: 1, P1: 1, P2: 2, P3: 3 };
+      var list = drafts.filter(function (d) { return (!fp || (d.priority || "").indexOf(fp === "review" ? "review_needed" : fp) === 0) && (!fs || d.status === fs); })
+        .sort(function (a, b) { return (rank[(a.priority || "").slice(0, 2)] || 9) - (rank[(b.priority || "").slice(0, 2)] || 9) || a.id.localeCompare(b.id); });
+      $("queue-count").textContent = list.length + " draft(s) shown of " + drafts.length + " from " + D.recalls.length + " real recalls scanned against " + D.inventory.length + " synthetic assets.";
+      var ul = $("queue"); ul.textContent = "";
+      list.slice(0, 200).forEach(function (d) {
+        var b = h("button", { type: "button", "aria-current": selected === d.id ? "true" : "false" },
+          loz(d.priority === "review_needed" ? "review needed" : d.priority ? d.priority.split("-")[0] : "no class", prioClass(d.priority)), loz(d.key === "product_code_and_firm" ? "weak: product code + firm" : d.key, d.key === "product_code_and_firm" ? "weak" : "strong"),
+          h("span", { class: "id", text: d.recall.product_res_number }), " " + d.recall.recalling_firm + " → " + d.asset.asset_id + (d.status !== "draft_awaiting_approval" ? " [" + d.status + "]" : ""));
+        b.addEventListener("click", function () { selected = d.id; renderQueue(); renderDetail(); });
+        ul.appendChild(h("li", {}, b));
+      });
+    });
+  }
+
+  function idRow(label, arr) { return h("div", {}, h("b", { text: label + ": " }), (arr && arr.length) ? arr.slice(0, 10).join(", ") + (arr.length > 10 ? " (+" + (arr.length - 10) + " more)" : "") : "none"); }
+
+  function renderDetail() {
+    var box = $("detail"); box.textContent = "";
+    if (!selected) { box.appendChild(h("p", { class: "small", text: "Select a draft above." })); return Promise.resolve(); }
+    return store.getDraft(selected).then(function (d) {
+      if (!d) return;
+      var pending = d.status === "draft_awaiting_approval";
+      box.appendChild(h("p", {}, loz(d.priority || "no priority rule", prioClass(d.priority)), loz(d.key, d.review_needed ? "weak" : "strong"), loz(d.status)));
+      box.appendChild(h("p", {}, h("b", { text: d.recall.product_res_number }), " · " + d.recall.recalling_firm + " · FDA recall class " + (d.recall.recall_class || "unavailable") + " (device class " + (d.recall.device_class || "unknown") + ", info only) · product code " + d.recall.product_code));
+      box.appendChild(h("p", {}, "Asset ", h("b", { text: d.asset.asset_id }), " (" + d.asset.device_name + ") · " + d.asset.location + " · " + d.asset.department));
+      box.appendChild(h("p", { class: "small", text: "Matched on: " + (d.matched_on || []).map(function (m) { return m.field + "=" + m.value; }).join("; ") }));
+      var ids = d.extracted || {};
+      box.appendChild(idRow("UDI-DI", ids.udi_dis)); box.appendChild(idRow("Model", ids.models)); box.appendChild(idRow("Catalog", ids.catalogs)); box.appendChild(idRow("Lot", ids.lots));
+      if (d.review_needed) box.appendChild(h("div", { class: "banner", role: "note", text: "Weak match (product code + firm only). Manual identity verification of the physical device is MANDATORY before approval." }));
+      var row = h("div", { class: "row" });
+      var explainBtn = h("button", { type: "button", text: "Explain with Rovo Action" });
+      row.appendChild(explainBtn); box.appendChild(row);
+      var out = h("div", { "aria-live": "polite" }); box.appendChild(out);
+      explainBtn.addEventListener("click", function () {
+        handlers.explainDraft({ payload: { draftId: d.id } }).then(function (x) {
+          out.textContent = "";
+          out.appendChild(h("div", { class: "msg okay" }, h("b", { text: "rovo:agent action explain-recall-match (deterministic, no LLM)" }),
+            h("p", { text: x.why }), h("p", { text: "Key rank " + x.match_key_rank }), h("p", { text: "Priority rule: " + x.priority_rule.rule }),
+            h("p", { text: x.human_hold }), h("b", { text: "Biomed checklist" }), h("ol", {}, x.recommended_checklist.map(function (c) { return h("li", { text: c }); }))));
+        });
+      });
+      if (pending) {
+        box.appendChild(h("h3", { text: "Human approval gate" }));
+        var name = h("input", { type: "text", id: "approver", size: "28", placeholder: "Named biomed engineer / pharmacist" });
+        box.appendChild(h("div", { class: "row" }, h("label", { for: "approver", text: "Approver" }), name));
+        var ver = null;
+        if (d.review_needed) { ver = h("input", { type: "checkbox", id: "verified" }); box.appendChild(h("div", { class: "row" }, ver, h("label", { for: "verified", text: "I verified by hand that this physical device is the recalled product" }))); }
+        var reason = h("input", { type: "text", id: "reason", size: "22", placeholder: "Reason (to reject)" });
+        var approve = h("button", { type: "button", class: "primary", text: "Approve & Create Jira Draft Ticket" });
+        var reject = h("button", { type: "button", text: "Reject" });
+        box.appendChild(h("div", { class: "row" }, approve, reason, reject));
+        var res = h("div", { "aria-live": "assertive" }); box.appendChild(res);
+        approve.addEventListener("click", function () {
+          handlers.approveAndEscalateDraft({ payload: { draftId: d.id, approverName: name.value, decision: "approved", manualIdentityVerified: !!(ver && ver.checked) } }).then(function (r) {
+            res.textContent = "";
+            if (r.blocked) { res.appendChild(h("div", { class: "msg blocked", role: "alert", text: r.message })); }
+            else { res.appendChild(h("div", { class: "msg okay" }, h("b", { text: "Jira " + r.issue.key + " drafted. Request that the Forge app would send: POST /rest/api/3/issue" }), h("pre", { text: JSON.stringify(r.payload, null, 2) }))); }
+            return Promise.all([renderAudit(), r.blocked ? null : renderQueue()]);
+          });
+        });
+        reject.addEventListener("click", function () {
+          handlers.rejectDraft({ payload: { draftId: d.id, approverName: name.value, reason: reason.value } }).then(function (r) {
+            res.textContent = ""; res.appendChild(h("div", { class: "msg " + (r.blocked ? "blocked" : "okay"), text: r.blocked ? r.message : "Draft rejected and logged." }));
+            return Promise.all([renderAudit(), renderQueue()]);
+          });
+        });
+      }
+    });
+  }
+
+  // ---- safety test buttons ----
+  function safety(scenario) {
+    handlers.testSafetyGate({ payload: { scenario: scenario } }).then(function (r) {
+      if (r.blocked) msg("safety-out", "blocked", "BLOCKED (" + r.gate + "): " + r.message + " No Jira call was made. Logged below.");
+      else msg("safety-out", "blocked", "UNEXPECTED: " + r.message);
+      renderAudit(); renderQueue();
+    });
+  }
+  $("safety").addEventListener("click", function () { safety("missing_approver"); });
+  $("safety2").addEventListener("click", function () { safety("unverified_product_code"); });
+
+  // ---- custom paste ----
+  var byId = {}; D.recalls.forEach(function (r) { byId[r.product_res_number] = r; });
+  D.sample_ids.forEach(function (id) { $("ex").appendChild(h("option", { value: id, text: id + " · " + byId[id].recalling_firm })); });
+  $("ex").addEventListener("change", function () {
+    var r = byId[$("ex").value]; if (!r) return;
+    $("ci").value = r.code_info; $("pd").value = r.product_description; $("firm").value = r.recalling_firm; $("pc").value = r.product_code; $("cls").value = r.recall_classification || "";
+    $("asset-id").value = "";
+  });
+  var pendingCustom = [];
+  $("run").addEventListener("click", function () {
+    var recall = { product_res_number: "CUSTOM-1", code_info: $("ci").value, product_description: $("pd").value, recalling_firm: $("firm").value.trim(), product_code: $("pc").value.trim().toUpperCase(), reason_for_recall: "(pasted text)", recall_classification: $("cls").value || null, openfda: { device_class: null } };
+    var e = C.extractIdentifiers(recall);
+    var token = $("asset-id").value.trim() || (e.udi_dis[0] || e.models[0] || e.catalogs[0] || "");
+    var temp = { asset_id: "CUSTOM-ASSET", device_name: "Temporary test asset", manufacturer: recall.recalling_firm, product_code: recall.product_code, location: "Demo ward", department: "Biomedical Engineering", udi_di: null, model: null, catalog: null };
+    var T = token.toUpperCase();
+    if (e.udi_dis.indexOf(T) >= 0 || /^\+?[0-9A-Z]{8,}$/.test(T) && /\d{8}/.test(T)) temp.udi_di = token; else { temp.model = token; temp.catalog = token; }
+    var inv = D.inventory.concat(token ? [temp] : []);
+    var res = C.matchRecallToAssets(recall, C.buildAssetIndex(inv));
+    var out = $("custom-out"); out.textContent = "";
+    out.appendChild(h("h3", { text: "Extracted identifiers" }));
+    out.appendChild(idRow("UDI-DI", e.udi_dis)); out.appendChild(idRow("Model", e.models)); out.appendChild(idRow("Catalog", e.catalogs)); out.appendChild(idRow("Lot", e.lots));
+    out.appendChild(h("h3", { text: "Match against 500 synthetic assets" + (token ? " + 1 temporary asset" : "") }));
+    if (!res.hits.length) { out.appendChild(h("div", { class: "msg okay", text: "No asset matched (key order: udi_di_exact > catalog_or_model_exact > product_code_and_firm)." })); pendingCustom = []; $("add").disabled = true; return; }
+    out.appendChild(h("div", { class: "msg okay", text: res.hits.length + " asset(s) matched by " + res.key_used + (res.key_used === "product_code_and_firm" ? " (weak: review needed, never auto-routed)" : "") + ": " + res.hits.slice(0, 5).map(function (x) { return x.asset.asset_id; }).join(", ") }));
+    var now = new Date().toISOString();
+    pendingCustom = res.hits.map(function (x) { return C.enrichDraft(C.buildWorkOrderDraft(recall, x.asset, x.key), recall, x.asset, res.extracted, now); });
+    $("add").disabled = false;
+  });
+  $("add").addEventListener("click", function () {
+    Promise.all(pendingCustom.map(function (d) { return store.saveDraftIfNew(d); })).then(function () { $("add").disabled = true; selected = pendingCustom[0] && pendingCustom[0].id; return renderQueue(); }).then(renderDetail).then(renderAudit);
+  });
+
+  $("f-class").addEventListener("change", renderQueue); $("f-status").addEventListener("change", renderQueue);
+
+  // first poll = the same scheduledTrigger code path as the Forge app (drafts only, zero Jira calls)
+  C.runScheduledPoll({ store: store, fetchRecalls: C.createFixtureFetcher(D.recalls), seedInventory: function () { return Promise.resolve(D.inventory); } })
+    .then(function () { return store.listDrafts(); })
+    .then(function (ds) { var first = ds.filter(function (d) { return d.priority && d.priority.indexOf("P1") === 0; })[0] || ds[0]; selected = first && first.id; return renderQueue(); })
+    .then(renderDetail).then(renderAudit);
+})();
+</script>
+</body>
+</html>

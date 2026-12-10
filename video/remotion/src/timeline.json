@@ -1,0 +1,2223 @@
+{
+ "fps": 30,
+ "tempo": 1.06,
+ "total": 5157,
+ "shots": {
+  "b01_cold": {
+   "from": 0,
+   "duration": 384,
+   "segments": [
+    {
+     "cap": "A recall of a Class I device arrives.",
+     "start": 9,
+     "end": 73,
+     "words": [
+      {
+       "w": "A",
+       "f": 9
+      },
+      {
+       "w": "recall",
+       "f": 15
+      },
+      {
+       "w": "of",
+       "f": 27
+      },
+      {
+       "w": "a",
+       "f": 29
+      },
+      {
+       "w": "Class",
+       "f": 31
+      },
+      {
+       "w": "One",
+       "f": 41
+      },
+      {
+       "w": "device",
+       "f": 46
+      },
+      {
+       "w": "arrives.",
+       "f": 58
+      }
+     ]
+    },
+    {
+     "cap": "Its device identifiers are buried in free text.",
+     "start": 83,
+     "end": 155,
+     "words": [
+      {
+       "w": "Its",
+       "f": 83
+      },
+      {
+       "w": "device",
+       "f": 89
+      },
+      {
+       "w": "identifiers",
+       "f": 100
+      },
+      {
+       "w": "are",
+       "f": 119
+      },
+      {
+       "w": "buried",
+       "f": 122
+      },
+      {
+       "w": "in",
+       "f": 131
+      },
+      {
+       "w": "free",
+       "f": 134
+      },
+      {
+       "w": "text.",
+       "f": 140
+      }
+     ]
+    },
+    {
+     "cap": "openFDA lists 5,096 device recalls",
+     "start": 172,
+     "end": 272,
+     "words": [
+      {
+       "w": "Open",
+       "f": 172
+      },
+      {
+       "w": "F-D-A",
+       "f": 181
+      },
+      {
+       "w": "lists",
+       "f": 195
+      },
+      {
+       "w": "five",
+       "f": 207
+      },
+      {
+       "w": "thousand",
+       "f": 216
+      },
+      {
+       "w": "and",
+       "f": 228
+      },
+      {
+       "w": "ninety-six",
+       "f": 232
+      },
+      {
+       "w": "device",
+       "f": 248
+      },
+      {
+       "w": "recalls",
+       "f": 260
+      }
+     ]
+    },
+    {
+     "cap": "from January 2025 to November 2026.",
+     "start": 274,
+     "end": 367,
+     "words": [
+      {
+       "w": "from",
+       "f": 274
+      },
+      {
+       "w": "January",
+       "f": 279
+      },
+      {
+       "w": "2025",
+       "f": 292
+      },
+      {
+       "w": "to",
+       "f": 317
+      },
+      {
+       "w": "November",
+       "f": 320
+      },
+      {
+       "w": "2026.",
+       "f": 331
+      }
+     ]
+    }
+   ]
+  },
+  "b02_name": {
+   "from": 384,
+   "duration": 339,
+   "segments": [
+    {
+     "cap": "RecallRouter is for hospital biomedical engineering managers.",
+     "start": 387,
+     "end": 480,
+     "words": [
+      {
+       "w": "RecallRouter",
+       "f": 387
+      },
+      {
+       "w": "is",
+       "f": 410
+      },
+      {
+       "w": "for",
+       "f": 416
+      },
+      {
+       "w": "hospital",
+       "f": 422
+      },
+      {
+       "w": "biomedical",
+       "f": 434
+      },
+      {
+       "w": "engineering",
+       "f": 450
+      },
+      {
+       "w": "managers.",
+       "f": 463
+      }
+     ]
+    },
+    {
+     "cap": "It matches each recall to the device fleet",
+     "start": 486,
+     "end": 545,
+     "words": [
+      {
+       "w": "It",
+       "f": 486
+      },
+      {
+       "w": "matches",
+       "f": 491
+      },
+      {
+       "w": "each",
+       "f": 502
+      },
+      {
+       "w": "recall",
+       "f": 508
+      },
+      {
+       "w": "to",
+       "f": 521
+      },
+      {
+       "w": "the",
+       "f": 524
+      },
+      {
+       "w": "device",
+       "f": 527
+      },
+      {
+       "w": "fleet",
+       "f": 537
+      }
+     ]
+    },
+    {
+     "cap": "and drafts the Jira work order.",
+     "start": 550,
+     "end": 598,
+     "words": [
+      {
+       "w": "and",
+       "f": 550
+      },
+      {
+       "w": "drafts",
+       "f": 557
+      },
+      {
+       "w": "the",
+       "f": 567
+      },
+      {
+       "w": "Jira",
+       "f": 570
+      },
+      {
+       "w": "work",
+       "f": 579
+      },
+      {
+       "w": "order.",
+       "f": 587
+      }
+     ]
+    },
+    {
+     "cap": "Nothing reaches Jira until a named engineer approves.",
+     "start": 615,
+     "end": 702,
+     "words": [
+      {
+       "w": "Nothing",
+       "f": 615
+      },
+      {
+       "w": "reaches",
+       "f": 625
+      },
+      {
+       "w": "Jira",
+       "f": 635
+      },
+      {
+       "w": "until",
+       "f": 648
+      },
+      {
+       "w": "a",
+       "f": 656
+      },
+      {
+       "w": "named",
+       "f": 659
+      },
+      {
+       "w": "engineer",
+       "f": 668
+      },
+      {
+       "w": "approves.",
+       "f": 679
+      }
+     ]
+    }
+   ]
+  },
+  "card1": {
+   "from": 723,
+   "duration": 58
+  },
+  "b03_refusal": {
+   "from": 781,
+   "duration": 768,
+   "segments": [
+    {
+     "cap": "So start with what it refuses to do.",
+     "start": 789,
+     "end": 855,
+     "words": [
+      {
+       "w": "So",
+       "f": 789
+      },
+      {
+       "w": "start",
+       "f": 797
+      },
+      {
+       "w": "with",
+       "f": 809
+      },
+      {
+       "w": "what",
+       "f": 814
+      },
+      {
+       "w": "it",
+       "f": 819
+      },
+      {
+       "w": "refuses",
+       "f": 822
+      },
+      {
+       "w": "to",
+       "f": 840
+      },
+      {
+       "w": "do.",
+       "f": 845
+      }
+     ]
+    },
+    {
+     "cap": "Escalate a draft with no approver:",
+     "start": 865,
+     "end": 921,
+     "words": [
+      {
+       "w": "Escalate",
+       "f": 865
+      },
+      {
+       "w": "a",
+       "f": 882
+      },
+      {
+       "w": "draft",
+       "f": 884
+      },
+      {
+       "w": "with",
+       "f": 893
+      },
+      {
+       "w": "no",
+       "f": 899
+      },
+      {
+       "w": "approver:",
+       "f": 905
+      }
+     ]
+    },
+    {
+     "cap": "blocked. Approver required.",
+     "start": 926,
+     "end": 982,
+     "words": [
+      {
+       "w": "blocked.",
+       "f": 926
+      },
+      {
+       "w": "Approver",
+       "f": 947
+      },
+      {
+       "w": "required.",
+       "f": 964
+      }
+     ]
+    },
+    {
+     "cap": "No Jira call was made, and the attempt is logged.",
+     "start": 995,
+     "end": 1080,
+     "words": [
+      {
+       "w": "No",
+       "f": 995
+      },
+      {
+       "w": "Jira",
+       "f": 1003
+      },
+      {
+       "w": "call",
+       "f": 1011
+      },
+      {
+       "w": "was",
+       "f": 1018
+      },
+      {
+       "w": "made,",
+       "f": 1023
+      },
+      {
+       "w": "and",
+       "f": 1041
+      },
+      {
+       "w": "the",
+       "f": 1049
+      },
+      {
+       "w": "attempt",
+       "f": 1052
+      },
+      {
+       "w": "is",
+       "f": 1063
+      },
+      {
+       "w": "logged.",
+       "f": 1067
+      }
+     ]
+    },
+    {
+     "cap": "Now a weak product-code match nobody verified by hand:",
+     "start": 1090,
+     "end": 1186,
+     "words": [
+      {
+       "w": "Now,",
+       "f": 1090
+      },
+      {
+       "w": "a",
+       "f": 1101
+      },
+      {
+       "w": "weak",
+       "f": 1105
+      },
+      {
+       "w": "product-code",
+       "f": 1112
+      },
+      {
+       "w": "match",
+       "f": 1131
+      },
+      {
+       "w": "that",
+       "f": 1140
+      },
+      {
+       "w": "nobody",
+       "f": 1147
+      },
+      {
+       "w": "verified",
+       "f": 1157
+      },
+      {
+       "w": "by",
+       "f": 1170
+      },
+      {
+       "w": "hand:",
+       "f": 1176
+      }
+     ]
+    },
+    {
+     "cap": "blocked again. Manual identity verification required.",
+     "start": 1189,
+     "end": 1291,
+     "words": [
+      {
+       "w": "blocked",
+       "f": 1189
+      },
+      {
+       "w": "again.",
+       "f": 1200
+      },
+      {
+       "w": "Manual",
+       "f": 1228
+      },
+      {
+       "w": "identity",
+       "f": 1240
+      },
+      {
+       "w": "verification",
+       "f": 1254
+      },
+      {
+       "w": "required.",
+       "f": 1274
+      }
+     ]
+    },
+    {
+     "cap": "Across 216 offline drafts from 200 real recalls,",
+     "start": 1314,
+     "end": 1435,
+     "words": [
+      {
+       "w": "Across",
+       "f": 1314
+      },
+      {
+       "w": "two",
+       "f": 1327
+      },
+      {
+       "w": "hundred",
+       "f": 1332
+      },
+      {
+       "w": "and",
+       "f": 1339
+      },
+      {
+       "w": "sixteen",
+       "f": 1343
+      },
+      {
+       "w": "offline",
+       "f": 1357
+      },
+      {
+       "w": "drafts,",
+       "f": 1369
+      },
+      {
+       "w": "from",
+       "f": 1385
+      },
+      {
+       "w": "two",
+       "f": 1391
+      },
+      {
+       "w": "hundred",
+       "f": 1397
+      },
+      {
+       "w": "real",
+       "f": 1406
+      },
+      {
+       "w": "recalls,",
+       "f": 1415
+      }
+     ]
+    },
+    {
+     "cap": "zero Jira issues were created automatically.",
+     "start": 1444,
+     "end": 1525,
+     "words": [
+      {
+       "w": "zero",
+       "f": 1444
+      },
+      {
+       "w": "Jira",
+       "f": 1457
+      },
+      {
+       "w": "issues",
+       "f": 1466
+      },
+      {
+       "w": "were",
+       "f": 1479
+      },
+      {
+       "w": "created",
+       "f": 1484
+      },
+      {
+       "w": "automatically.",
+       "f": 1497
+      }
+     ]
+    }
+   ]
+  },
+  "card2": {
+   "from": 1549,
+   "duration": 58
+  },
+  "b04_rovo": {
+   "from": 1607,
+   "duration": 734,
+   "segments": [
+    {
+     "cap": "Drafts are sorted by FDA device class.",
+     "start": 1615,
+     "end": 1691,
+     "words": [
+      {
+       "w": "Drafts",
+       "f": 1615
+      },
+      {
+       "w": "are",
+       "f": 1626
+      },
+      {
+       "w": "sorted",
+       "f": 1630
+      },
+      {
+       "w": "by",
+       "f": 1639
+      },
+      {
+       "w": "F-D-A",
+       "f": 1646
+      },
+      {
+       "w": "device",
+       "f": 1663
+      },
+      {
+       "w": "class.",
+       "f": 1674
+      }
+     ]
+    },
+    {
+     "cap": "Device class I is P1, same day.",
+     "start": 1704,
+     "end": 1778,
+     "words": [
+      {
+       "w": "Device",
+       "f": 1704
+      },
+      {
+       "w": "class",
+       "f": 1715
+      },
+      {
+       "w": "One",
+       "f": 1725
+      },
+      {
+       "w": "is",
+       "f": 1735
+      },
+      {
+       "w": "P-one,",
+       "f": 1742
+      },
+      {
+       "w": "same",
+       "f": 1756
+      },
+      {
+       "w": "day.",
+       "f": 1765
+      }
+     ]
+    },
+    {
+     "cap": "This one matched on the exact UDI-DI, the strongest key.",
+     "start": 1789,
+     "end": 1908,
+     "words": [
+      {
+       "w": "This",
+       "f": 1789
+      },
+      {
+       "w": "one",
+       "f": 1797
+      },
+      {
+       "w": "matched",
+       "f": 1802
+      },
+      {
+       "w": "on",
+       "f": 1811
+      },
+      {
+       "w": "the",
+       "f": 1815
+      },
+      {
+       "w": "exact",
+       "f": 1819
+      },
+      {
+       "w": "U-D-I",
+       "f": 1834
+      },
+      {
+       "w": "D-I,",
+       "f": 1852
+      },
+      {
+       "w": "the",
+       "f": 1878
+      },
+      {
+       "w": "strongest",
+       "f": 1882
+      },
+      {
+       "w": "key.",
+       "f": 1896
+      }
+     ]
+    },
+    {
+     "cap": "Explain with Rovo runs the explain-recall-match action.",
+     "start": 1928,
+     "end": 2018,
+     "words": [
+      {
+       "w": "Explain",
+       "f": 1928
+      },
+      {
+       "w": "with",
+       "f": 1940
+      },
+      {
+       "w": "Rovo",
+       "f": 1946
+      },
+      {
+       "w": "runs",
+       "f": 1958
+      },
+      {
+       "w": "the",
+       "f": 1967
+      },
+      {
+       "w": "explain",
+       "f": 1971
+      },
+      {
+       "w": "recall",
+       "f": 1983
+      },
+      {
+       "w": "match",
+       "f": 1995
+      },
+      {
+       "w": "action.",
+       "f": 2003
+      }
+     ]
+    },
+    {
+     "cap": "It returns why it matched, the priority rule,",
+     "start": 2032,
+     "end": 2106,
+     "words": [
+      {
+       "w": "It",
+       "f": 2032
+      },
+      {
+       "w": "returns",
+       "f": 2037
+      },
+      {
+       "w": "why",
+       "f": 2048
+      },
+      {
+       "w": "it",
+       "f": 2054
+      },
+      {
+       "w": "matched,",
+       "f": 2058
+      },
+      {
+       "w": "the",
+       "f": 2076
+      },
+      {
+       "w": "priority",
+       "f": 2079
+      },
+      {
+       "w": "rule,",
+       "f": 2094
+      }
+     ]
+    },
+    {
+     "cap": "and a Biomed checklist for the engineer.",
+     "start": 2112,
+     "end": 2173,
+     "words": [
+      {
+       "w": "and",
+       "f": 2112
+      },
+      {
+       "w": "a",
+       "f": 2119
+      },
+      {
+       "w": "biomed",
+       "f": 2121
+      },
+      {
+       "w": "checklist",
+       "f": 2135
+      },
+      {
+       "w": "for",
+       "f": 2149
+      },
+      {
+       "w": "the",
+       "f": 2153
+      },
+      {
+       "w": "engineer.",
+       "f": 2157
+      }
+     ]
+    },
+    {
+     "cap": "Code decides. Rovo explains. Zero Forge LLM calls.",
+     "start": 2182,
+     "end": 2318,
+     "words": [
+      {
+       "w": "Code",
+       "f": 2182
+      },
+      {
+       "w": "decides.",
+       "f": 2190
+      },
+      {
+       "w": "Rovo",
+       "f": 2210
+      },
+      {
+       "w": "explains.",
+       "f": 2222
+      },
+      {
+       "w": "Zero",
+       "f": 2251
+      },
+      {
+       "w": "Forge",
+       "f": 2262
+      },
+      {
+       "w": "L-L-M",
+       "f": 2274
+      },
+      {
+       "w": "calls.",
+       "f": 2296
+      }
+     ]
+    }
+   ]
+  },
+  "card3": {
+   "from": 2341,
+   "duration": 58
+  },
+  "b05_extract": {
+   "from": 2399,
+   "duration": 719,
+   "segments": [
+    {
+     "cap": "The same extractor runs in the page, offline.",
+     "start": 2407,
+     "end": 2489,
+     "words": [
+      {
+       "w": "The",
+       "f": 2407
+      },
+      {
+       "w": "same",
+       "f": 2412
+      },
+      {
+       "w": "extractor",
+       "f": 2418
+      },
+      {
+       "w": "runs",
+       "f": 2432
+      },
+      {
+       "w": "right",
+       "f": 2440
+      },
+      {
+       "w": "in",
+       "f": 2445
+      },
+      {
+       "w": "the",
+       "f": 2447
+      },
+      {
+       "w": "page,",
+       "f": 2450
+      },
+      {
+       "w": "offline.",
+       "f": 2469
+      }
+     ]
+    },
+    {
+     "cap": "A UDI-DI/GTIN list.",
+     "start": 2495,
+     "end": 2567,
+     "words": [
+      {
+       "w": "A",
+       "f": 2495
+      },
+      {
+       "w": "U-D-I",
+       "f": 2500
+      },
+      {
+       "w": "D-I",
+       "f": 2516
+      },
+      {
+       "w": "and",
+       "f": 2531
+      },
+      {
+       "w": "G-tin",
+       "f": 2537
+      },
+      {
+       "w": "list.",
+       "f": 2556
+      }
+     ]
+    },
+    {
+     "cap": "A typo: UID/DI.",
+     "start": 2576,
+     "end": 2644,
+     "words": [
+      {
+       "w": "A",
+       "f": 2576
+      },
+      {
+       "w": "typo:",
+       "f": 2581
+      },
+      {
+       "w": "U-I-D",
+       "f": 2597
+      },
+      {
+       "w": "slash",
+       "f": 2615
+      },
+      {
+       "w": "D-I.",
+       "f": 2626
+      }
+     ]
+    },
+    {
+     "cap": "An HIBC barcode string.",
+     "start": 2650,
+     "end": 2708,
+     "words": [
+      {
+       "w": "An",
+       "f": 2650
+      },
+      {
+       "w": "H-I-B-C",
+       "f": 2656
+      },
+      {
+       "w": "barcode",
+       "f": 2681
+      },
+      {
+       "w": "string.",
+       "f": 2696
+      }
+     ]
+    },
+    {
+     "cap": "The counter-case: \u201cUDI-DI: None\u201d returns no UDI-DI.",
+     "start": 2716,
+     "end": 2866,
+     "words": [
+      {
+       "w": "And",
+       "f": 2716
+      },
+      {
+       "w": "the",
+       "f": 2722
+      },
+      {
+       "w": "counter-case:",
+       "f": 2725
+      },
+      {
+       "w": "U-D-I",
+       "f": 2744
+      },
+      {
+       "w": "D-I,",
+       "f": 2758
+      },
+      {
+       "w": "None,",
+       "f": 2778
+      },
+      {
+       "w": "returns",
+       "f": 2801
+      },
+      {
+       "w": "no",
+       "f": 2818
+      },
+      {
+       "w": "U-D-I",
+       "f": 2831
+      },
+      {
+       "w": "D-I.",
+       "f": 2850
+      }
+     ]
+    },
+    {
+     "cap": "Keys run in a fixed order: UDI-DI, then catalog or model,",
+     "start": 2878,
+     "end": 2993,
+     "words": [
+      {
+       "w": "Keys",
+       "f": 2878
+      },
+      {
+       "w": "run",
+       "f": 2886
+      },
+      {
+       "w": "in",
+       "f": 2891
+      },
+      {
+       "w": "a",
+       "f": 2893
+      },
+      {
+       "w": "fixed",
+       "f": 2895
+      },
+      {
+       "w": "order:",
+       "f": 2903
+      },
+      {
+       "w": "U-D-I",
+       "f": 2916
+      },
+      {
+       "w": "D-I,",
+       "f": 2933
+      },
+      {
+       "w": "then",
+       "f": 2954
+      },
+      {
+       "w": "catalog",
+       "f": 2960
+      },
+      {
+       "w": "or",
+       "f": 2976
+      },
+      {
+       "w": "model,",
+       "f": 2981
+      }
+     ]
+    },
+    {
+     "cap": "then product code plus firm: weak, never auto-routed.",
+     "start": 3000,
+     "end": 3098,
+     "words": [
+      {
+       "w": "then",
+       "f": 3000
+      },
+      {
+       "w": "product",
+       "f": 3007
+      },
+      {
+       "w": "code",
+       "f": 3018
+      },
+      {
+       "w": "plus",
+       "f": 3026
+      },
+      {
+       "w": "firm,",
+       "f": 3034
+      },
+      {
+       "w": "which",
+       "f": 3044
+      },
+      {
+       "w": "is",
+       "f": 3050
+      },
+      {
+       "w": "weak,",
+       "f": 3053
+      },
+      {
+       "w": "and",
+       "f": 3061
+      },
+      {
+       "w": "never",
+       "f": 3066
+      },
+      {
+       "w": "auto-routed.",
+       "f": 3075
+      }
+     ]
+    }
+   ]
+  },
+  "b06_approve": {
+   "from": 3118,
+   "duration": 475,
+   "segments": [
+    {
+     "cap": "Only a named human unlocks Jira.",
+     "start": 3126,
+     "end": 3196,
+     "words": [
+      {
+       "w": "Only",
+       "f": 3126
+      },
+      {
+       "w": "a",
+       "f": 3135
+      },
+      {
+       "w": "named",
+       "f": 3138
+      },
+      {
+       "w": "human",
+       "f": 3149
+      },
+      {
+       "w": "unlocks",
+       "f": 3167
+      },
+      {
+       "w": "Jira.",
+       "f": 3183
+      }
+     ]
+    },
+    {
+     "cap": "The engineer enters their name and approves.",
+     "start": 3213,
+     "end": 3277,
+     "words": [
+      {
+       "w": "The",
+       "f": 3213
+      },
+      {
+       "w": "engineer",
+       "f": 3219
+      },
+      {
+       "w": "enters",
+       "f": 3232
+      },
+      {
+       "w": "their",
+       "f": 3241
+      },
+      {
+       "w": "name,",
+       "f": 3247
+      },
+      {
+       "w": "and",
+       "f": 3255
+      },
+      {
+       "w": "approves.",
+       "f": 3258
+      }
+     ]
+    },
+    {
+     "cap": "Now the app builds the Jira REST v3 request",
+     "start": 3291,
+     "end": 3377,
+     "words": [
+      {
+       "w": "Now",
+       "f": 3291
+      },
+      {
+       "w": "the",
+       "f": 3299
+      },
+      {
+       "w": "app",
+       "f": 3303
+      },
+      {
+       "w": "builds",
+       "f": 3309
+      },
+      {
+       "w": "the",
+       "f": 3318
+      },
+      {
+       "w": "Jira",
+       "f": 3322
+      },
+      {
+       "w": "REST",
+       "f": 3334
+      },
+      {
+       "w": "v-three",
+       "f": 3344
+      },
+      {
+       "w": "request,",
+       "f": 3359
+      }
+     ]
+    },
+    {
+     "cap": "with an ADF evidence body.",
+     "start": 3383,
+     "end": 3434,
+     "words": [
+      {
+       "w": "with",
+       "f": 3383
+      },
+      {
+       "w": "an",
+       "f": 3389
+      },
+      {
+       "w": "A-D-F",
+       "f": 3393
+      },
+      {
+       "w": "evidence",
+       "f": 3410
+      },
+      {
+       "w": "body.",
+       "f": 3423
+      }
+     ]
+    },
+    {
+     "cap": "This is the offline harness. Live Forge deploy is pending.",
+     "start": 3449,
+     "end": 3568,
+     "words": [
+      {
+       "w": "This",
+       "f": 3449
+      },
+      {
+       "w": "is",
+       "f": 3456
+      },
+      {
+       "w": "the",
+       "f": 3459
+      },
+      {
+       "w": "offline",
+       "f": 3463
+      },
+      {
+       "w": "harness.",
+       "f": 3476
+      },
+      {
+       "w": "The",
+       "f": 3501
+      },
+      {
+       "w": "live",
+       "f": 3506
+      },
+      {
+       "w": "Forge",
+       "f": 3514
+      },
+      {
+       "w": "deploy",
+       "f": 3524
+      },
+      {
+       "w": "is",
+       "f": 3538
+      },
+      {
+       "w": "still",
+       "f": 3541
+      },
+      {
+       "w": "pending.",
+       "f": 3548
+      }
+     ]
+    }
+   ]
+  },
+  "card4": {
+   "from": 3593,
+   "duration": 58
+  },
+  "b07_proof": {
+   "from": 3651,
+   "duration": 622,
+   "segments": [
+    {
+     "cap": "Every number here comes from a committed eval file.",
+     "start": 3660,
+     "end": 3736,
+     "words": [
+      {
+       "w": "Every",
+       "f": 3660
+      },
+      {
+       "w": "number",
+       "f": 3669
+      },
+      {
+       "w": "here",
+       "f": 3676
+      },
+      {
+       "w": "comes",
+       "f": 3683
+      },
+      {
+       "w": "from",
+       "f": 3691
+      },
+      {
+       "w": "a",
+       "f": 3696
+      },
+      {
+       "w": "committed",
+       "f": 3698
+      },
+      {
+       "w": "eval",
+       "f": 3710
+      },
+      {
+       "w": "file.",
+       "f": 3722
+      }
+     ]
+    },
+    {
+     "cap": "26 of 26 UDI-bearing recalls, on the dev set it was tuned on.",
+     "start": 3746,
+     "end": 3887,
+     "words": [
+      {
+       "w": "Twenty-six",
+       "f": 3746
+      },
+      {
+       "w": "of",
+       "f": 3763
+      },
+      {
+       "w": "twenty-six",
+       "f": 3765
+      },
+      {
+       "w": "U-D-I-bearing",
+       "f": 3784
+      },
+      {
+       "w": "recalls,",
+       "f": 3814
+      },
+      {
+       "w": "on",
+       "f": 3841
+      },
+      {
+       "w": "the",
+       "f": 3847
+      },
+      {
+       "w": "dev",
+       "f": 3850
+      },
+      {
+       "w": "set",
+       "f": 3857
+      },
+      {
+       "w": "it",
+       "f": 3863
+      },
+      {
+       "w": "was",
+       "f": 3865
+      },
+      {
+       "w": "tuned",
+       "f": 3869
+      },
+      {
+       "w": "on.",
+       "f": 3879
+      }
+     ]
+    },
+    {
+     "cap": "35 of 35 non-circular matching cases.",
+     "start": 3904,
+     "end": 3994,
+     "words": [
+      {
+       "w": "Thirty-five",
+       "f": 3904
+      },
+      {
+       "w": "of",
+       "f": 3925
+      },
+      {
+       "w": "thirty-five",
+       "f": 3928
+      },
+      {
+       "w": "non-circular",
+       "f": 3945
+      },
+      {
+       "w": "matching",
+       "f": 3967
+      },
+      {
+       "w": "cases.",
+       "f": 3977
+      }
+     ]
+    },
+    {
+     "cap": "13 of 15 on an untuned blind holdout.",
+     "start": 4007,
+     "end": 4093,
+     "words": [
+      {
+       "w": "Thirteen",
+       "f": 4007
+      },
+      {
+       "w": "of",
+       "f": 4020
+      },
+      {
+       "w": "fifteen",
+       "f": 4023
+      },
+      {
+       "w": "on",
+       "f": 4041
+      },
+      {
+       "w": "an",
+       "f": 4048
+      },
+      {
+       "w": "untuned",
+       "f": 4052
+      },
+      {
+       "w": "blind",
+       "f": 4067
+      },
+      {
+       "w": "holdout.",
+       "f": 4077
+      }
+     ]
+    },
+    {
+     "cap": "Zero false matches. 65 of 65 tests pass.",
+     "start": 4108,
+     "end": 4249,
+     "words": [
+      {
+       "w": "Zero",
+       "f": 4108
+      },
+      {
+       "w": "false",
+       "f": 4121
+      },
+      {
+       "w": "matches.",
+       "f": 4130
+      },
+      {
+       "w": "And",
+       "f": 4163
+      },
+      {
+       "w": "sixty-five",
+       "f": 4172
+      },
+      {
+       "w": "of",
+       "f": 4195
+      },
+      {
+       "w": "sixty-five",
+       "f": 4199
+      },
+      {
+       "w": "tests",
+       "f": 4217
+      },
+      {
+       "w": "pass.",
+       "f": 4227
+      }
+     ]
+    }
+   ]
+  },
+  "b08_limit": {
+   "from": 4273,
+   "duration": 512,
+   "segments": [
+    {
+     "cap": "And here is what it misses.",
+     "start": 4281,
+     "end": 4319,
+     "words": [
+      {
+       "w": "And",
+       "f": 4281
+      },
+      {
+       "w": "here",
+       "f": 4288
+      },
+      {
+       "w": "is",
+       "f": 4294
+      },
+      {
+       "w": "what",
+       "f": 4297
+      },
+      {
+       "w": "it",
+       "f": 4302
+      },
+      {
+       "w": "misses.",
+       "f": 4304
+      }
+     ]
+    },
+    {
+     "cap": "Labels it had never seen: \u201cDevice Identifier (DI):\u201d",
+     "start": 4334,
+     "end": 4436,
+     "words": [
+      {
+       "w": "Labels",
+       "f": 4334
+      },
+      {
+       "w": "it",
+       "f": 4346
+      },
+      {
+       "w": "had",
+       "f": 4349
+      },
+      {
+       "w": "never",
+       "f": 4353
+      },
+      {
+       "w": "seen.",
+       "f": 4360
+      },
+      {
+       "w": "Device",
+       "f": 4384
+      },
+      {
+       "w": "Identifier,",
+       "f": 4396
+      },
+      {
+       "w": "D-I,",
+       "f": 4418
+      }
+     ]
+    },
+    {
+     "cap": "and \u201cCat. No.\u201d returned none.",
+     "start": 4437,
+     "end": 4492,
+     "words": [
+      {
+       "w": "and",
+       "f": 4437
+      },
+      {
+       "w": "Cat",
+       "f": 4442
+      },
+      {
+       "w": "number,",
+       "f": 4451
+      },
+      {
+       "w": "returned",
+       "f": 4463
+      },
+      {
+       "w": "none.",
+       "f": 4478
+      }
+     ]
+    },
+    {
+     "cap": "The holdout and the 500-asset fleet are synthetic,",
+     "start": 4509,
+     "end": 4591,
+     "words": [
+      {
+       "w": "The",
+       "f": 4509
+      },
+      {
+       "w": "holdout",
+       "f": 4514
+      },
+      {
+       "w": "and",
+       "f": 4526
+      },
+      {
+       "w": "the",
+       "f": 4530
+      },
+      {
+       "w": "five-hundred-asset",
+       "f": 4533
+      },
+      {
+       "w": "fleet",
+       "f": 4559
+      },
+      {
+       "w": "are",
+       "f": 4567
+      },
+      {
+       "w": "synthetic,",
+       "f": 4571
+      }
+     ]
+    },
+    {
+     "cap": "the rules await clinical sign-off,",
+     "start": 4598,
+     "end": 4650,
+     "words": [
+      {
+       "w": "the",
+       "f": 4598
+      },
+      {
+       "w": "rules",
+       "f": 4602
+      },
+      {
+       "w": "await",
+       "f": 4611
+      },
+      {
+       "w": "clinical",
+       "f": 4620
+      },
+      {
+       "w": "sign-off,",
+       "f": 4632
+      }
+     ]
+    },
+    {
+     "cap": "and it runs offline until the live Atlassian Cloud deploy.",
+     "start": 4656,
+     "end": 4760,
+     "words": [
+      {
+       "w": "and",
+       "f": 4656
+      },
+      {
+       "w": "it",
+       "f": 4662
+      },
+      {
+       "w": "runs",
+       "f": 4664
+      },
+      {
+       "w": "offline",
+       "f": 4672
+      },
+      {
+       "w": "until",
+       "f": 4689
+      },
+      {
+       "w": "the",
+       "f": 4698
+      },
+      {
+       "w": "live",
+       "f": 4702
+      },
+      {
+       "w": "Atlassian",
+       "f": 4712
+      },
+      {
+       "w": "Cloud",
+       "f": 4729
+      },
+      {
+       "w": "deploy.",
+       "f": 4739
+      }
+     ]
+    }
+   ]
+  },
+  "b09_close": {
+   "from": 4785,
+   "duration": 372,
+   "segments": [
+    {
+     "cap": "RecallRouter: 35 of 35 matching, 13 of 15 blind,",
+     "start": 4793,
+     "end": 4953,
+     "words": [
+      {
+       "w": "RecallRouter.",
+       "f": 4793
+      },
+      {
+       "w": "Thirty-five",
+       "f": 4841
+      },
+      {
+       "w": "of",
+       "f": 4860
+      },
+      {
+       "w": "thirty-five",
+       "f": 4862
+      },
+      {
+       "w": "matching.",
+       "f": 4878
+      },
+      {
+       "w": "Thirteen",
+       "f": 4911
+      },
+      {
+       "w": "of",
+       "f": 4925
+      },
+      {
+       "w": "fifteen",
+       "f": 4927
+      },
+      {
+       "w": "blind.",
+       "f": 4939
+      }
+     ]
+    },
+    {
+     "cap": "zero false matches. The demo opens offline, no keys.",
+     "start": 4957,
+     "end": 5075,
+     "words": [
+      {
+       "w": "Zero",
+       "f": 4957
+      },
+      {
+       "w": "false",
+       "f": 4966
+      },
+      {
+       "w": "matches.",
+       "f": 4975
+      },
+      {
+       "w": "The",
+       "f": 5009
+      },
+      {
+       "w": "demo",
+       "f": 5013
+      },
+      {
+       "w": "opens",
+       "f": 5022
+      },
+      {
+       "w": "offline,",
+       "f": 5032
+      },
+      {
+       "w": "with",
+       "f": 5045
+      },
+      {
+       "w": "no",
+       "f": 5050
+      },
+      {
+       "w": "keys.",
+       "f": 5055
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "captions": [
+  {
+   "from": 9,
+   "duration": 74,
+   "text": "A recall of a Class I device arrives.",
+   "shot": "b01_cold"
+  },
+  {
+   "from": 83,
+   "duration": 89,
+   "text": "Its device identifiers are buried in free text.",
+   "shot": "b01_cold"
+  },
+  {
+   "from": 172,
+   "duration": 102,
+   "text": "openFDA lists 5,096 device recalls",
+   "shot": "b01_cold"
+  },
+  {
+   "from": 274,
+   "duration": 107,
+   "text": "from January 2025 to November 2026.",
+   "shot": "b01_cold"
+  },
+  {
+   "from": 387,
+   "duration": 99,
+   "text": "RecallRouter is for hospital biomedical engineering managers.",
+   "shot": "b02_name"
+  },
+  {
+   "from": 486,
+   "duration": 64,
+   "text": "It matches each recall to the device fleet",
+   "shot": "b02_name"
+  },
+  {
+   "from": 550,
+   "duration": 65,
+   "text": "and drafts the Jira work order.",
+   "shot": "b02_name"
+  },
+  {
+   "from": 615,
+   "duration": 101,
+   "text": "Nothing reaches Jira until a named engineer approves.",
+   "shot": "b02_name"
+  },
+  {
+   "from": 789,
+   "duration": 76,
+   "text": "So start with what it refuses to do.",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 865,
+   "duration": 61,
+   "text": "Escalate a draft with no approver:",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 926,
+   "duration": 69,
+   "text": "blocked. Approver required.",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 995,
+   "duration": 95,
+   "text": "No Jira call was made, and the attempt is logged.",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 1090,
+   "duration": 99,
+   "text": "Now a weak product-code match nobody verified by hand:",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 1189,
+   "duration": 125,
+   "text": "blocked again. Manual identity verification required.",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 1314,
+   "duration": 130,
+   "text": "Across 216 offline drafts from 200 real recalls,",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 1444,
+   "duration": 95,
+   "text": "zero Jira issues were created automatically.",
+   "shot": "b03_refusal"
+  },
+  {
+   "from": 1615,
+   "duration": 89,
+   "text": "Drafts are sorted by FDA device class.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 1704,
+   "duration": 85,
+   "text": "Device class I is P1, same day.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 1789,
+   "duration": 139,
+   "text": "This one matched on the exact UDI-DI, the strongest key.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 1928,
+   "duration": 104,
+   "text": "Explain with Rovo runs the explain-recall-match action.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 2032,
+   "duration": 80,
+   "text": "It returns why it matched, the priority rule,",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 2112,
+   "duration": 70,
+   "text": "and a Biomed checklist for the engineer.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 2182,
+   "duration": 150,
+   "text": "Code decides. Rovo explains. Zero Forge LLM calls.",
+   "shot": "b04_rovo"
+  },
+  {
+   "from": 2407,
+   "duration": 88,
+   "text": "The same extractor runs in the page, offline.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 2495,
+   "duration": 81,
+   "text": "A UDI-DI/GTIN list.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 2576,
+   "duration": 74,
+   "text": "A typo: UID/DI.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 2650,
+   "duration": 66,
+   "text": "An HIBC barcode string.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 2716,
+   "duration": 162,
+   "text": "The counter-case: \u201cUDI-DI: None\u201d returns no UDI-DI.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 2878,
+   "duration": 122,
+   "text": "Keys run in a fixed order: UDI-DI, then catalog or model,",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 3000,
+   "duration": 112,
+   "text": "then product code plus firm: weak, never auto-routed.",
+   "shot": "b05_extract"
+  },
+  {
+   "from": 3126,
+   "duration": 87,
+   "text": "Only a named human unlocks Jira.",
+   "shot": "b06_approve"
+  },
+  {
+   "from": 3213,
+   "duration": 78,
+   "text": "The engineer enters their name and approves.",
+   "shot": "b06_approve"
+  },
+  {
+   "from": 3291,
+   "duration": 92,
+   "text": "Now the app builds the Jira REST v3 request",
+   "shot": "b06_approve"
+  },
+  {
+   "from": 3383,
+   "duration": 66,
+   "text": "with an ADF evidence body.",
+   "shot": "b06_approve"
+  },
+  {
+   "from": 3449,
+   "duration": 133,
+   "text": "This is the offline harness. Live Forge deploy is pending.",
+   "shot": "b06_approve"
+  },
+  {
+   "from": 3660,
+   "duration": 86,
+   "text": "Every number here comes from a committed eval file.",
+   "shot": "b07_proof"
+  },
+  {
+   "from": 3746,
+   "duration": 158,
+   "text": "26 of 26 UDI-bearing recalls, on the dev set it was tuned on.",
+   "shot": "b07_proof"
+  },
+  {
+   "from": 3904,
+   "duration": 103,
+   "text": "35 of 35 non-circular matching cases.",
+   "shot": "b07_proof"
+  },
+  {
+   "from": 4007,
+   "duration": 101,
+   "text": "13 of 15 on an untuned blind holdout.",
+   "shot": "b07_proof"
+  },
+  {
+   "from": 4108,
+   "duration": 155,
+   "text": "Zero false matches. 65 of 65 tests pass.",
+   "shot": "b07_proof"
+  },
+  {
+   "from": 4281,
+   "duration": 53,
+   "text": "And here is what it misses.",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4334,
+   "duration": 103,
+   "text": "Labels it had never seen: \u201cDevice Identifier (DI):\u201d",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4437,
+   "duration": 72,
+   "text": "and \u201cCat. No.\u201d returned none.",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4509,
+   "duration": 89,
+   "text": "The holdout and the 500-asset fleet are synthetic,",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4598,
+   "duration": 58,
+   "text": "the rules await clinical sign-off,",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4656,
+   "duration": 118,
+   "text": "and it runs offline until the live Atlassian Cloud deploy.",
+   "shot": "b08_limit"
+  },
+  {
+   "from": 4793,
+   "duration": 164,
+   "text": "RecallRouter: 35 of 35 matching, 13 of 15 blind,",
+   "shot": "b09_close"
+  },
+  {
+   "from": 4957,
+   "duration": 132,
+   "text": "zero false matches. The demo opens offline, no keys.",
+   "shot": "b09_close"
+  }
+ ]
+}

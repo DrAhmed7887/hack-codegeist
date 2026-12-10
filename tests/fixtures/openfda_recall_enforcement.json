@@ -1,0 +1,49 @@
+{
+  "_note": "Trimmed real openFDA records (queried 2026-12-09): recall records have no classification; enforcement records do. Join: recall.product_res_number == enforcement.recall_number.",
+  "recalls": [
+    {
+      "cfres_id": "215813",
+      "product_res_number": "Z-0009-2026",
+      "event_date_initiated": "2025-09-03",
+      "res_event_number": "97502",
+      "product_code": "OWB",
+      "recalling_firm": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.",
+      "reason_for_recall": "The BIOS battery may deplete faster than initially anticipated during the design phase. When the battery is depleted, the start-up process of the system will be halted, and the system will not start. No user messages are shown before the battery is low on power or depleted.",
+      "openfda": {
+        "device_class": "2",
+        "device_name": "Interventional Fluoroscopic X-Ray System"
+      }
+    },
+    {
+      "cfres_id": "201998",
+      "product_res_number": "Z-2372-2023",
+      "event_date_initiated": "2023-06-28",
+      "res_event_number": "92660",
+      "product_code": "NIE",
+      "recalling_firm": "Covidien LP",
+      "reason_for_recall": "Catheter center lumen was found to have an occlusion in the tip of the catheter; the source of the occlusion an excessive MDX, a silicone-based lubricant which coats the catheter tip. An occluded, partially or fully, and/or uncured or excessive MDX may dislodge from the catheter lead to  full catheter obstruction resulting in delay to treatment and partial obstruction resulting in reduced flow, or particulate dislodgement that may result in delay to treatment, hemolysis, embolism/embolus or thrombosis/thrombus",
+      "openfda": {
+        "device_class": "2",
+        "device_name": "Catheter, Hemodialysis, Triple Lumen, Non-Implanted"
+      }
+    }
+  ],
+  "enforcement": [
+    {
+      "recall_number": "Z-0009-2026",
+      "event_id": "97502",
+      "classification": "Class II",
+      "status": "Ongoing",
+      "product_type": "Devices",
+      "recalling_firm": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V."
+    },
+    {
+      "recall_number": "Z-2372-2023",
+      "event_id": "92660",
+      "classification": "Class I",
+      "status": "Ongoing",
+      "product_type": "Devices",
+      "recalling_firm": "Covidien LP"
+    }
+  ]
+}

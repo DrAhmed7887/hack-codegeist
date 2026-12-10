@@ -1,0 +1,76 @@
+{
+ "runs": [
+  {
+   "before": {
+    "checked_at": "2026-12-05T21:37:11+00:00",
+    "tier": "creator",
+    "character_count": 2193,
+    "character_limit": 171314,
+    "remaining": 169121,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "after": {
+    "checked_at": "2026-12-05T21:37:24+00:00",
+    "tier": "creator",
+    "character_count": 2193,
+    "character_limit": 171314,
+    "remaining": 169121,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "chars_requested": 2315,
+   "beats": [
+    "b01_cold",
+    "b02_name",
+    "b03_refusal",
+    "b04_rovo",
+    "b05_extract",
+    "b06_approve",
+    "b07_proof",
+    "b08_limit",
+    "b09_close"
+   ],
+   "settled_recheck": {
+    "checked_at": "2026-12-05T22:15:00+00:00",
+    "tier": "creator",
+    "character_count": 3211,
+    "character_limit": 171314,
+    "remaining": 168103,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false,
+    "note": "The counter had not updated 13 s after synthesis; re-read ~38 min later. Billed delta 1018 characters for 2315 requested; no overage possible (extension disabled)."
+   }
+  },
+  {
+   "before": {
+    "checked_at": "2026-12-05T22:40:58+00:00",
+    "tier": "creator",
+    "character_count": 5148,
+    "character_limit": 171314,
+    "remaining": 166166,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "after": {
+    "checked_at": "2026-12-05T22:41:03+00:00",
+    "tier": "creator",
+    "character_count": 5148,
+    "character_limit": 171314,
+    "remaining": 166166,
+    "can_extend_character_limit": false,
+    "allowed_to_extend_character_limit": false
+   },
+   "chars_requested": 517,
+   "beats": [
+    "b01_cold",
+    "b04_rovo"
+   ],
+   "chars_attempted": 517,
+   "beats_completed": [
+    "b01_cold",
+    "b04_rovo"
+   ]
+  }
+ ]
+}

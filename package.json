@@ -9,10 +9,23 @@
   "scripts": {
     "test": "vitest run",
     "eval": "node eval/run_eval.mjs",
+    "validate:manifest": "node scripts/validate_manifest.mjs",
+    "eval:holdout": "node eval/run_holdout.mjs",
+    "baseline:manual": "node scripts/time_manual_baseline.mjs",
     "fetch:recalls": "node scripts/fetch_recalls.mjs",
-    "make:inventory": "node scripts/make_inventory.mjs"
+    "make:inventory": "node scripts/make_inventory.mjs",
+    "build:demo": "node scripts/build_demo_data.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.21.5",
     "vitest": "^2.1.4"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
   }
 }

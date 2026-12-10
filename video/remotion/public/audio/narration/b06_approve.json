@@ -1,0 +1,210 @@
+{
+ "id": "b06_approve",
+ "tts": "Only a named human unlocks Jira. The engineer enters their name, and approves. Now the app builds the Jira REST v-three request, with an A-D-F evidence body. This is the offline harness. The live Forge deploy is still pending.",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model_id": "eleven_multilingual_v2",
+ "voice_settings": {
+  "stability": 0.6,
+  "similarity_boost": 0.8,
+  "style": 0.05,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words": [
+  {
+   "w": "Only",
+   "s": 0.0,
+   "e": 0.267
+  },
+  {
+   "w": "a",
+   "s": 0.325,
+   "e": 0.348
+  },
+  {
+   "w": "named",
+   "s": 0.43,
+   "e": 0.755
+  },
+  {
+   "w": "human",
+   "s": 0.824,
+   "e": 1.289
+  },
+  {
+   "w": "unlocks",
+   "s": 1.463,
+   "e": 1.974
+  },
+  {
+   "w": "Jira.",
+   "s": 2.032,
+   "e": 2.496
+  },
+  {
+   "w": "The",
+   "s": 3.1,
+   "e": 3.239
+  },
+  {
+   "w": "engineer",
+   "s": 3.309,
+   "e": 3.692
+  },
+  {
+   "w": "enters",
+   "s": 3.762,
+   "e": 4.063
+  },
+  {
+   "w": "their",
+   "s": 4.098,
+   "e": 4.249
+  },
+  {
+   "w": "name,",
+   "s": 4.296,
+   "e": 4.551
+  },
+  {
+   "w": "and",
+   "s": 4.574,
+   "e": 4.644
+  },
+  {
+   "w": "approves.",
+   "s": 4.679,
+   "e": 5.352
+  },
+  {
+   "w": "Now",
+   "s": 5.863,
+   "e": 6.084
+  },
+  {
+   "w": "the",
+   "s": 6.142,
+   "e": 6.223
+  },
+  {
+   "w": "app",
+   "s": 6.281,
+   "e": 6.444
+  },
+  {
+   "w": "builds",
+   "s": 6.49,
+   "e": 6.757
+  },
+  {
+   "w": "the",
+   "s": 6.803,
+   "e": 6.873
+  },
+  {
+   "w": "Jira",
+   "s": 6.954,
+   "e": 7.291
+  },
+  {
+   "w": "REST",
+   "s": 7.372,
+   "e": 7.663
+  },
+  {
+   "w": "v-three",
+   "s": 7.732,
+   "e": 8.185
+  },
+  {
+   "w": "request,",
+   "s": 8.243,
+   "e": 8.882
+  },
+  {
+   "w": "with",
+   "s": 9.091,
+   "e": 9.265
+  },
+  {
+   "w": "an",
+   "s": 9.3,
+   "e": 9.358
+  },
+  {
+   "w": "A-D-F",
+   "s": 9.439,
+   "e": 9.985
+  },
+  {
+   "w": "evidence",
+   "s": 10.066,
+   "e": 10.461
+  },
+  {
+   "w": "body.",
+   "s": 10.495,
+   "e": 10.913
+  },
+  {
+   "w": "This",
+   "s": 11.424,
+   "e": 11.622
+  },
+  {
+   "w": "is",
+   "s": 11.68,
+   "e": 11.749
+  },
+  {
+   "w": "the",
+   "s": 11.796,
+   "e": 11.865
+  },
+  {
+   "w": "offline",
+   "s": 11.923,
+   "e": 12.341
+  },
+  {
+   "w": "harness.",
+   "s": 12.388,
+   "e": 12.934
+  },
+  {
+   "w": "The",
+   "s": 13.259,
+   "e": 13.375
+  },
+  {
+   "w": "live",
+   "s": 13.444,
+   "e": 13.688
+  },
+  {
+   "w": "Forge",
+   "s": 13.735,
+   "e": 14.048
+  },
+  {
+   "w": "deploy",
+   "s": 14.094,
+   "e": 14.524
+  },
+  {
+   "w": "is",
+   "s": 14.582,
+   "e": 14.652
+  },
+  {
+   "w": "still",
+   "s": 14.687,
+   "e": 14.872
+  },
+  {
+   "w": "pending.",
+   "s": 14.942,
+   "e": 15.65
+  }
+ ]
+}
