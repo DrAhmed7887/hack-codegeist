@@ -1,0 +1,206 @@
+{
+ "id": "s4",
+ "say": "Here it is, live on Jira Cloud. We load a demo batch: two hundred real recalls against a five-hundred-device synthetic fleet. Two hundred and sixteen drafts land in the queue, P-one first.",
+ "voice": "George",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v4",
+ "duration": 14.32,
+ "char_end_duration": 14.32,
+ "ffprobe_duration": 14.24,
+ "mean_volume_db": -22.9,
+ "max_volume_db": -4.1,
+ "pauses": [
+  {
+   "start": 0.702,
+   "end": 0.972,
+   "mid": 0.837
+  },
+  {
+   "start": 2.502,
+   "end": 3.112,
+   "mid": 2.807
+  },
+  {
+   "start": 4.395,
+   "end": 4.872,
+   "mid": 4.634
+  },
+  {
+   "start": 9.051,
+   "end": 9.655,
+   "mid": 9.353
+  },
+  {
+   "start": 12.393,
+   "end": 12.748,
+   "mid": 12.571
+  },
+  {
+   "start": 13.772,
+   "end": 14.24,
+   "mid": 14.006
+  }
+ ],
+ "words": [
+  {
+   "w": "Here",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "w": "it",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "w": "is,",
+   "start": 0.4,
+   "end": 0.96
+  },
+  {
+   "w": "live",
+   "start": 1.04,
+   "end": 1.36
+  },
+  {
+   "w": "on",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "w": "Jira",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "w": "Cloud.",
+   "start": 2.08,
+   "end": 3.04
+  },
+  {
+   "w": "We",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "w": "load",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "w": "a",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "w": "demo",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "w": "batch:",
+   "start": 4.0,
+   "end": 4.8
+  },
+  {
+   "w": "two",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "w": "hundred",
+   "start": 5.12,
+   "end": 5.44
+  },
+  {
+   "w": "real",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "w": "recalls",
+   "start": 5.84,
+   "end": 6.4
+  },
+  {
+   "w": "against",
+   "start": 6.48,
+   "end": 6.8
+  },
+  {
+   "w": "a",
+   "start": 6.88,
+   "end": 6.96
+  },
+  {
+   "w": "five-hundred-device",
+   "start": 7.08,
+   "end": 8.0
+  },
+  {
+   "w": "synthetic",
+   "start": 8.08,
+   "end": 8.64
+  },
+  {
+   "w": "fleet.",
+   "start": 8.72,
+   "end": 9.6
+  },
+  {
+   "w": "Two",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "w": "hundred",
+   "start": 9.84,
+   "end": 10.08
+  },
+  {
+   "w": "and",
+   "start": 10.16,
+   "end": 10.24
+  },
+  {
+   "w": "sixteen",
+   "start": 10.32,
+   "end": 10.8
+  },
+  {
+   "w": "drafts",
+   "start": 10.88,
+   "end": 11.44
+  },
+  {
+   "w": "land",
+   "start": 11.52,
+   "end": 11.76
+  },
+  {
+   "w": "in",
+   "start": 11.8,
+   "end": 11.84
+  },
+  {
+   "w": "the",
+   "start": 11.92,
+   "end": 12.0
+  },
+  {
+   "w": "queue,",
+   "start": 12.08,
+   "end": 12.76
+  },
+  {
+   "w": "P-one",
+   "start": 12.8,
+   "end": 13.28
+  },
+  {
+   "w": "first.",
+   "start": 13.36,
+   "end": 14.32
+  }
+ ]
+}

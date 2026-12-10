@@ -1,0 +1,296 @@
+{
+ "id": "s3",
+ "say": "RecallRouter is an Atlassian Forge app. Every hour it pulls new recalls from open F-D-A. Plain code, not A-I, reads out the identifiers and matches them to the fleet. Each match becomes a draft work order. Priority follows the F-D-A recall class, signed off by our clinical lead.",
+ "voice": "George",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v4",
+ "duration": 20.72,
+ "char_end_duration": 20.72,
+ "ffprobe_duration": 20.64,
+ "mean_volume_db": -22.8,
+ "max_volume_db": -2.6,
+ "pauses": [
+  {
+   "start": 2.527,
+   "end": 3.181,
+   "mid": 2.854
+  },
+  {
+   "start": 6.511,
+   "end": 7.129,
+   "mid": 6.82
+  },
+  {
+   "start": 7.896,
+   "end": 8.102,
+   "mid": 7.999
+  },
+  {
+   "start": 8.972,
+   "end": 9.304,
+   "mid": 9.138
+  },
+  {
+   "start": 12.206,
+   "end": 12.834,
+   "mid": 12.52
+  },
+  {
+   "start": 14.971,
+   "end": 15.592,
+   "mid": 15.282
+  },
+  {
+   "start": 18.182,
+   "end": 18.395,
+   "mid": 18.289
+  },
+  {
+   "start": 20.115,
+   "end": 20.64,
+   "mid": 20.378
+  }
+ ],
+ "words": [
+  {
+   "w": "RecallRouter",
+   "start": 0.0,
+   "end": 0.88
+  },
+  {
+   "w": "is",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "w": "an",
+   "start": 1.16,
+   "end": 1.2
+  },
+  {
+   "w": "Atlassian",
+   "start": 1.28,
+   "end": 1.84
+  },
+  {
+   "w": "Forge",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "w": "app.",
+   "start": 2.32,
+   "end": 3.12
+  },
+  {
+   "w": "Every",
+   "start": 3.2,
+   "end": 3.44
+  },
+  {
+   "w": "hour",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "w": "it",
+   "start": 3.92,
+   "end": 4.08
+  },
+  {
+   "w": "pulls",
+   "start": 4.2,
+   "end": 4.4
+  },
+  {
+   "w": "new",
+   "start": 4.48,
+   "end": 4.64
+  },
+  {
+   "w": "recalls",
+   "start": 4.72,
+   "end": 5.2
+  },
+  {
+   "w": "from",
+   "start": 5.32,
+   "end": 5.44
+  },
+  {
+   "w": "open",
+   "start": 5.52,
+   "end": 5.76
+  },
+  {
+   "w": "F-D-A.",
+   "start": 6.0,
+   "end": 7.08
+  },
+  {
+   "w": "Plain",
+   "start": 7.12,
+   "end": 7.44
+  },
+  {
+   "w": "code,",
+   "start": 7.52,
+   "end": 8.12
+  },
+  {
+   "w": "not",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "w": "A-I,",
+   "start": 8.56,
+   "end": 9.32
+  },
+  {
+   "w": "reads",
+   "start": 9.36,
+   "end": 9.6
+  },
+  {
+   "w": "out",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "w": "the",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "w": "identifiers",
+   "start": 10.0,
+   "end": 10.8
+  },
+  {
+   "w": "and",
+   "start": 10.88,
+   "end": 11.04
+  },
+  {
+   "w": "matches",
+   "start": 11.2,
+   "end": 11.36
+  },
+  {
+   "w": "them",
+   "start": 11.44,
+   "end": 11.6
+  },
+  {
+   "w": "to",
+   "start": 11.64,
+   "end": 11.68
+  },
+  {
+   "w": "the",
+   "start": 11.76,
+   "end": 11.84
+  },
+  {
+   "w": "fleet.",
+   "start": 12.32,
+   "end": 12.84
+  },
+  {
+   "w": "Each",
+   "start": 12.88,
+   "end": 13.12
+  },
+  {
+   "w": "match",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "w": "becomes",
+   "start": 13.52,
+   "end": 13.76
+  },
+  {
+   "w": "a",
+   "start": 13.92,
+   "end": 14.053
+  },
+  {
+   "w": "draft",
+   "start": 14.187,
+   "end": 14.32
+  },
+  {
+   "w": "work",
+   "start": 14.44,
+   "end": 14.56
+  },
+  {
+   "w": "order.",
+   "start": 14.64,
+   "end": 15.56
+  },
+  {
+   "w": "Priority",
+   "start": 15.6,
+   "end": 16.24
+  },
+  {
+   "w": "follows",
+   "start": 16.4,
+   "end": 16.613
+  },
+  {
+   "w": "the",
+   "start": 16.667,
+   "end": 16.72
+  },
+  {
+   "w": "F-D-A",
+   "start": 16.88,
+   "end": 17.36
+  },
+  {
+   "w": "recall",
+   "start": 17.56,
+   "end": 17.76
+  },
+  {
+   "w": "class,",
+   "start": 18.08,
+   "end": 18.44
+  },
+  {
+   "w": "signed",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "w": "off",
+   "start": 18.8,
+   "end": 18.96
+  },
+  {
+   "w": "by",
+   "start": 19.04,
+   "end": 19.12
+  },
+  {
+   "w": "our",
+   "start": 19.2,
+   "end": 19.28
+  },
+  {
+   "w": "clinical",
+   "start": 19.36,
+   "end": 19.76
+  },
+  {
+   "w": "lead.",
+   "start": 20.2,
+   "end": 20.72
+  }
+ ]
+}

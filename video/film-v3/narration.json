@@ -1,0 +1,60 @@
+{
+  "source": "RecallRouter film v3 (Codegeist 2026). Facts: CLAIMS.md (claims 6, 8, 11), README.md (priority by recall class, signed 2026-12-09), data/recalls_200.json + data/recall_classifications.json (Z-1148-2025, Class I), data/inventory.json (AST-00035, ICU-B), CLAIMS.md claim 6 (216 drafts from 200 recalls x 500 assets, offline, same code), tests/forge_ui.test.js (KAN-1 from the live run), commit bb18988 (Resolver is not a constructor). House style: FOPDS v5 / SLAY reader-film-v2.",
+  "voice": {
+    "name": "George",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model_id": "eleven_v4",
+    "fallback_model_id": "eleven_multilingual_v2",
+    "speed": 1.0
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "chip": "THE RISK",
+      "title": "A recall, hiding in text",
+      "say": "Somewhere in this week's F-D-A device recalls is a Class One recall, the most serious kind, for a machine your hospital owns. Miss it, and a patient can get hurt. RecallRouter finds it inside Jira, and waits for a human to approve."
+    },
+    {
+      "id": "s2",
+      "chip": "BUG",
+      "title": "Matching by hand",
+      "say": "Meet Sam. Sam runs biomedical engineering at a hospital. Each recall names its devices in free text: a U-D-I D-I, a model, a catalog number, buried mid-paragraph. Sam's fleet sits in a separate asset register. So Sam matches them by hand. Slow. And one miss is all it takes."
+    },
+    {
+      "id": "s3",
+      "chip": "FIX",
+      "title": "Code reads, code matches",
+      "say": "RecallRouter is an Atlassian Forge app. Every hour it pulls new recalls from open F-D-A. Plain code, not A-I, reads out the identifiers and matches them to the fleet. Each match becomes a draft work order. Priority follows the F-D-A recall class, signed off by our clinical lead."
+    },
+    {
+      "id": "s4",
+      "chip": "LIVE",
+      "title": "Live on Jira Cloud",
+      "say": "Here it is, live on Jira Cloud. We load a demo batch: two hundred real recalls against a five-hundred-device synthetic fleet. Two hundred and sixteen drafts land in the queue, P-one first."
+    },
+    {
+      "id": "s5",
+      "chip": "SAFETY GATE",
+      "title": "Approve stays locked",
+      "say": "Now the safety gate. Approve stays grey until the signed-in engineer ticks: I checked the physical label. A weak match, on product code alone, needs a second tick: I checked the identity by hand. Skip it, and the server blocks the approval, and writes it to the audit log."
+    },
+    {
+      "id": "s6",
+      "chip": "REAL CASE",
+      "title": "One recall, one ticket",
+      "say": "One real case. Recall Z eleven forty-eight: a Philips Allura angiography system. Its U-D-I D-I matches asset thirty-five, in I-C-U B, exactly. It is a Class One recall, so it is P-one, same day. Sam checks the label, approves, and Jira issue Kan one is created."
+    },
+    {
+      "id": "s7",
+      "chip": "TWIST",
+      "title": "The deploy caught one",
+      "say": "The twist? Every offline test passed. Then the first real deploy crashed: Resolver is not a constructor. A bundling quirk that only the live Forge runtime could show. We fixed it, and tested again, where it actually runs."
+    },
+    {
+      "id": "s8",
+      "chip": "WHY IT MATTERS",
+      "title": "Code decides, human approves",
+      "say": "Honest limits: the fleet is synthetic, and the blind holdout matched thirteen of fifteen, with real misses. The Rovo agent is deployed, but not shown here. Code decides. A human approves. And no Class One recall stays buried in a paragraph."
+    }
+  ]
+}

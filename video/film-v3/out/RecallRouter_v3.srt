@@ -1,0 +1,191 @@
+1
+00:00:00,250 --> 00:00:04,796
+Somewhere in this week's FDA device recalls is a Class I recall,
+
+2
+00:00:04,816 --> 00:00:08,683
+the most serious kind, for a machine your hospital owns.
+
+3
+00:00:08,703 --> 00:00:11,249
+Miss it, and a patient can get hurt.
+
+4
+00:00:11,269 --> 00:00:13,664
+RecallRouter finds it inside Jira,
+
+5
+00:00:13,684 --> 00:00:16,051
+and waits for a human to approve.
+
+6
+00:00:16,417 --> 00:00:17,605
+Meet Sam.
+
+7
+00:00:17,625 --> 00:00:20,850
+Sam runs biomedical engineering at a hospital.
+
+8
+00:00:20,870 --> 00:00:25,730
+Each recall names its devices in free text: a UDI-DI,
+
+9
+00:00:25,750 --> 00:00:29,303
+a model, a catalog number, buried mid-paragraph.
+
+10
+00:00:29,323 --> 00:00:32,397
+Sam's fleet sits in a separate asset register.
+
+11
+00:00:32,417 --> 00:00:35,076
+So Sam matches them by hand.
+
+12
+00:00:35,096 --> 00:00:35,567
+Slow.
+
+13
+00:00:35,587 --> 00:00:38,331
+And one miss is all it takes.
+
+14
+00:00:38,450 --> 00:00:41,449
+RecallRouter is an Atlassian Forge app.
+
+15
+00:00:41,469 --> 00:00:45,147
+Every hour it pulls new recalls from openFDA.
+
+16
+00:00:45,167 --> 00:00:47,260
+Plain code, not AI,
+
+17
+00:00:47,280 --> 00:00:50,581
+reads out the identifiers and matches them to the fleet.
+
+18
+00:00:50,601 --> 00:00:53,147
+Each match becomes a draft work order.
+
+19
+00:00:53,167 --> 00:00:55,864
+Priority follows the FDA recall class,
+
+20
+00:00:55,884 --> 00:00:58,477
+signed off by our clinical lead.
+
+21
+00:00:58,517 --> 00:01:01,440
+Here it is, live on Jira Cloud.
+
+22
+00:01:01,460 --> 00:01:04,610
+We load a demo batch: 200 real recalls
+
+23
+00:01:04,630 --> 00:01:07,629
+against a 500-device synthetic fleet.
+
+24
+00:01:07,649 --> 00:01:12,506
+216 drafts land in the queue, P1 first.
+
+25
+00:01:12,850 --> 00:01:14,490
+Now the safety gate.
+
+26
+00:01:14,510 --> 00:01:17,887
+Approve stays grey until the signed-in engineer ticks:
+
+27
+00:01:17,907 --> 00:01:19,924
+I checked the physical label.
+
+28
+00:01:19,944 --> 00:01:22,264
+A weak match, on product code alone,
+
+29
+00:01:22,284 --> 00:01:25,962
+needs a second tick: I checked the identity by hand.
+
+30
+00:01:25,982 --> 00:01:28,478
+Skip it, and the server blocks the approval,
+
+31
+00:01:28,498 --> 00:01:30,839
+and writes it to the audit log.
+
+32
+00:01:30,883 --> 00:01:32,637
+One real case.
+
+33
+00:01:32,657 --> 00:01:37,693
+Recall Z-1148-2025: a Philips Allura angiography system.
+
+34
+00:01:37,713 --> 00:01:43,354
+Its UDI-DI matches AST-00035, in ICU-B, exactly.
+
+35
+00:01:43,374 --> 00:01:47,618
+It is a Class I recall, so it is P1, same day.
+
+36
+00:01:47,638 --> 00:01:52,872
+Sam checks the label, approves, and Jira issue KAN-1 is created.
+
+37
+00:01:54,917 --> 00:01:56,029
+The twist?
+
+38
+00:01:56,049 --> 00:01:58,369
+Every offline test passed.
+
+39
+00:01:58,389 --> 00:02:01,312
+Then the first real deploy crashed:
+
+40
+00:02:01,332 --> 00:02:03,350
+Resolver is not a constructor.
+
+41
+00:02:03,370 --> 00:02:07,274
+A bundling quirk that only the live Forge runtime could show.
+
+42
+00:02:07,294 --> 00:02:11,472
+We fixed it, and tested again, where it actually runs.
+
+43
+00:02:11,817 --> 00:02:14,627
+Honest limits: the fleet is synthetic,
+
+44
+00:02:14,647 --> 00:02:19,118
+and the blind holdout matched 13 of 15, with real misses.
+
+45
+00:02:19,138 --> 00:02:22,639
+The Rovo agent is deployed, but not shown here.
+
+46
+00:02:22,659 --> 00:02:23,722
+Code decides.
+
+47
+00:02:23,742 --> 00:02:25,457
+A human approves.
+
+48
+00:02:25,477 --> 00:02:29,505
+And no Class I recall stays buried in a paragraph.

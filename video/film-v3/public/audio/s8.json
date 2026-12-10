@@ -1,0 +1,266 @@
+{
+ "id": "s8",
+ "say": "Honest limits: the fleet is synthetic, and the blind holdout matched thirteen of fifteen, with real misses. The Rovo agent is deployed, but not shown here. Code decides. A human approves. And no Class One recall stays buried in a paragraph.",
+ "voice": "George",
+ "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+ "model_id": "eleven_v4",
+ "duration": 18.24,
+ "char_end_duration": 18.24,
+ "ffprobe_duration": 18.16,
+ "mean_volume_db": -22.8,
+ "max_volume_db": -4.3,
+ "pauses": [
+  {
+   "start": 0.936,
+   "end": 1.42,
+   "mid": 1.178
+  },
+  {
+   "start": 2.74,
+   "end": 3.01,
+   "mid": 2.875
+  },
+  {
+   "start": 5.872,
+   "end": 6.116,
+   "mid": 5.994
+  },
+  {
+   "start": 7.158,
+   "end": 7.759,
+   "mid": 7.458
+  },
+  {
+   "start": 9.349,
+   "end": 9.62,
+   "mid": 9.484
+  },
+  {
+   "start": 10.617,
+   "end": 11.286,
+   "mid": 10.951
+  },
+  {
+   "start": 12.311,
+   "end": 12.651,
+   "mid": 12.481
+  },
+  {
+   "start": 13.966,
+   "end": 14.471,
+   "mid": 14.218
+  },
+  {
+   "start": 17.828,
+   "end": 18.16,
+   "mid": 17.994
+  }
+ ],
+ "words": [
+  {
+   "w": "Honest",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "w": "limits:",
+   "start": 0.48,
+   "end": 1.36
+  },
+  {
+   "w": "the",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "w": "fleet",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "w": "is",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "w": "synthetic,",
+   "start": 2.12,
+   "end": 2.96
+  },
+  {
+   "w": "and",
+   "start": 3.0,
+   "end": 3.04
+  },
+  {
+   "w": "the",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "w": "blind",
+   "start": 3.36,
+   "end": 3.52
+  },
+  {
+   "w": "holdout",
+   "start": 3.6,
+   "end": 4.08
+  },
+  {
+   "w": "matched",
+   "start": 4.16,
+   "end": 4.48
+  },
+  {
+   "w": "thirteen",
+   "start": 4.56,
+   "end": 5.04
+  },
+  {
+   "w": "of",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "w": "fifteen,",
+   "start": 5.28,
+   "end": 6.16
+  },
+  {
+   "w": "with",
+   "start": 6.24,
+   "end": 6.32
+  },
+  {
+   "w": "real",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "w": "misses.",
+   "start": 6.76,
+   "end": 7.72
+  },
+  {
+   "w": "The",
+   "start": 7.76,
+   "end": 7.84
+  },
+  {
+   "w": "Rovo",
+   "start": 7.88,
+   "end": 8.24
+  },
+  {
+   "w": "agent",
+   "start": 8.32,
+   "end": 8.64
+  },
+  {
+   "w": "is",
+   "start": 8.68,
+   "end": 8.72
+  },
+  {
+   "w": "deployed,",
+   "start": 8.8,
+   "end": 9.56
+  },
+  {
+   "w": "but",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "w": "not",
+   "start": 9.88,
+   "end": 10.0
+  },
+  {
+   "w": "shown",
+   "start": 10.16,
+   "end": 10.32
+  },
+  {
+   "w": "here.",
+   "start": 10.8,
+   "end": 11.387
+  },
+  {
+   "w": "Code",
+   "start": 11.493,
+   "end": 11.6
+  },
+  {
+   "w": "decides.",
+   "start": 11.76,
+   "end": 12.6
+  },
+  {
+   "w": "A",
+   "start": 12.64,
+   "end": 12.8
+  },
+  {
+   "w": "human",
+   "start": 13.04,
+   "end": 13.28
+  },
+  {
+   "w": "approves.",
+   "start": 13.36,
+   "end": 14.44
+  },
+  {
+   "w": "And",
+   "start": 14.48,
+   "end": 14.64
+  },
+  {
+   "w": "no",
+   "start": 14.72,
+   "end": 14.96
+  },
+  {
+   "w": "Class",
+   "start": 15.12,
+   "end": 15.28
+  },
+  {
+   "w": "One",
+   "start": 15.36,
+   "end": 15.52
+  },
+  {
+   "w": "recall",
+   "start": 15.6,
+   "end": 16.08
+  },
+  {
+   "w": "stays",
+   "start": 16.16,
+   "end": 16.48
+  },
+  {
+   "w": "buried",
+   "start": 16.6,
+   "end": 16.88
+  },
+  {
+   "w": "in",
+   "start": 16.92,
+   "end": 16.96
+  },
+  {
+   "w": "a",
+   "start": 17.12,
+   "end": 17.467
+  },
+  {
+   "w": "paragraph.",
+   "start": 17.813,
+   "end": 18.24
+  }
+ ]
+}
