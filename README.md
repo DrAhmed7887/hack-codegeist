@@ -1,5 +1,7 @@
 # RecallRouter
 
+![RecallRouter workflow: openFDA recall to approved Jira work order](docs/workflow.png)
+
 **Buyer & stake:** A **hospital biomedical engineering manager** risks missed Class I/II FDA device recalls—and burns manual search hours per recall—because openFDA embeds UDI-DI, model, and catalog numbers inside unstructured free text (`code_info`) while the hospital fleet sits in a separate asset register.
 
 RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI Kit 2, Forge KVS, and `rovo:agent`) that polls openFDA device recalls, matches them deterministically against a hospital asset inventory, explains each match via Rovo actions, and enforces a **hard human-in-the-loop approval gate** before creating a Jira work-order ticket.
