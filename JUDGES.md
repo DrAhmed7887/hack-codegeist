@@ -5,7 +5,7 @@
 ## 30-Second Judge Verification
 **Live (Jira Cloud):**
 1. Open the install link from the Devpost "Judges' Install Link" field and install on a Jira Cloud site (a Jira project must exist; issues go to the first project).
-2. Open **Apps -> RecallRouter — FDA Recall Queue** and click **Load demo batch** (229 pending drafts live from 200 real openFDA recalls x 500 synthetic assets; the offline eval reports 216 from its own run).
+2. Open **Apps -> RecallRouter — FDA Recall Queue** and click **Load demo batch** (216 drafts from 200 real openFDA recalls x 500 synthetic assets, the same count the offline eval reproduces; the hourly live openFDA poll can add more).
 3. Click **Test gate: unverified match** to see a server-side block in the audit log; approve a draft (signed-in user + physical-label check) to create a real Jira issue.
 
 **Offline fallback (no login, no setup):**

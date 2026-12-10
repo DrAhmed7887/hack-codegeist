@@ -8,7 +8,7 @@ RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI
 
 ## Live on Jira Cloud
 
-RecallRouter is deployed (Forge `production` environment, app id `5834b7ae-b589-4d38-b72a-909b7e21148b`) and installed on a Jira Cloud developer site. **Load demo batch** queues **229 pending drafts** from the 200 bundled real openFDA recalls x the 500-asset synthetic fleet. Approving Z-1148-2025 (Philips Allura Xper FD20/10, `udi_di_exact`, Class I recall -> P1) created Jira issue **KAN-1**. Server-side gates were exercised live: a `manual_identity_verification_required` block is in the audit log, and approval requires the signed-in Atlassian user plus the physical-label check. Evidence: live captures of 10 Dec 2026 and `CLAIMS.md` claims 15-17.
+RecallRouter is deployed (Forge `production` environment, app id `5834b7ae-b589-4d38-b72a-909b7e21148b`) and installed on a Jira Cloud developer site. **Load demo batch** queues **216 drafts** from the 200 bundled real openFDA recalls x the 500-asset synthetic fleet (the same count `npm run eval` reproduces offline; the hourly live openFDA poll can add more to the queue). Approving Z-1148-2025 (Philips Allura Xper FD20/10, `udi_di_exact`, Class I recall -> P1) created Jira issue **KAN-1**. Server-side gates were exercised live: a `manual_identity_verification_required` block is in the audit log, and approval requires the signed-in Atlassian user plus the physical-label check. Evidence: live captures of 10 Dec 2026 and `CLAIMS.md` claims 15-17.
 
 **What deploying taught us:** a production-only bug (`Resolver is not a constructor`, a CommonJS default-export mismatch under the Forge bundle) passed all offline tests and was found only by deploying; fixed in commit `bb18988` (`src/forge/interop.js`).
 
