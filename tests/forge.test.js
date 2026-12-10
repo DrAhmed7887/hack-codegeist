@@ -113,23 +113,33 @@ describe("scheduledTrigger (runScheduledPoll)", () => {
 
     const capped = await createOpenFdaFetcher({ fetchImpl, limit: 3, maxPages: 2 })({ sinceDate: "2026-11-01" });
     expect(capped).toHaveLength(6);
-    expect(capped.truncated).toBe(true);
-    expect(got.truncated).toBeUndefined();
+    expect(capped.nextSkip).toBe(6);
+    expect(got.nextSkip).toBeUndefined();
+    const rest = await createOpenFdaFetcher({ fetchImpl, limit: 3, maxPages: 2 })({ sinceDate: "2026-11-01", skip: 6 });
+    expect(rest.map((r) => r.product_res_number)).toEqual(["Z-6"]);
+    expect(rest.nextSkip).toBeUndefined();
     expect(urls[0]).toContain("sort=event_date_posted:asc");
   });
 
-  it("resumes a capped poll from the last date fetched instead of skipping the rest of the window", async () => {
+  it("resumes a capped poll at the next unfetched offset, even when every result shares one posting date", async () => {
     const store = createStore(createMemoryAdapter(), { now: FIXED_NOW });
-    const page = [
-      { product_res_number: "Z-A", event_date_posted: "2026-11-02" },
-      { product_res_number: "Z-B", event_date_posted: "2026-11-05" },
-    ];
-    const capped = Object.defineProperty([...page], "truncated", { value: true });
-    const m1 = await runScheduledPoll({ store, fetchRecalls: async () => capped, now: () => "2026-12-10T08:00:00.000Z" });
+    const calls = [];
+    const page1 = Object.defineProperty(
+      [{ product_res_number: "Z-A", event_date_posted: "2026-11-02" }, { product_res_number: "Z-B", event_date_posted: "2026-11-02" }],
+      "nextSkip",
+      { value: 2 },
+    );
+    const fetchRecalls = async (args) => {
+      calls.push(args);
+      return calls.length === 1 ? page1 : [{ product_res_number: "Z-C", event_date_posted: "2026-11-02" }];
+    };
+    const m1 = await runScheduledPoll({ store, fetchRecalls, now: () => "2026-12-10T08:00:00.000Z" });
     expect(m1.window_truncated).toBe(true);
-    expect(m1.last_poll_date).toBe("2026-11-05");
-    const m2 = await runScheduledPoll({ store, fetchRecalls: async () => [...page], now: () => "2026-12-10T09:00:00.000Z" });
+    expect(m1.resume_skip).toBe(2);
+    const m2 = await runScheduledPoll({ store, fetchRecalls, now: () => "2026-12-10T09:00:00.000Z" });
+    expect(calls[1]).toEqual({ sinceDate: calls[0].sinceDate, skip: 2 });
     expect(m2.window_truncated).toBe(false);
+    expect(m2.resume_skip).toBe(0);
     expect(m2.last_poll_date).toBe("2026-12-10");
   });
 
@@ -406,5 +416,58 @@ describe("Rovo agent actions (rovo.js) and UI Kit 2 resolver (resolver.js)", () 
     expect(stateAfter.summary.pending_p1).toBe(0);
     expect(stateAfter.summary.pending_p2).toBe(0);
     expect(stateAfter.summary.escalated).toBe(1);
+  });
+
+  it("on Forge, requires the signed-in accountId and refuses a second concurrent approval of one draft", async () => {
+    const store = createStore(createMemoryAdapter(), { now: FIXED_NOW });
+    const createIssue = vi.fn().mockResolvedValue({ id: "20002", key: "BIO-100" });
+    const handlers = createResolverHandlers({
+      store,
+      transport: { getDefaultProjectKey: async () => "BIO", createIssue },
+      fetchRecalls: createFixtureFetcher(sampleRecalls()),
+      seedInventory: async () => sampleInventory(),
+      projectKey: "BIO",
+      now: FIXED_NOW,
+      requireAccountId: true,
+    });
+    await handlers.runPollNow();
+    const id = draftId("Z-1001-2026", "AST-00001");
+    const payload = { draftId: id, approverName: "Samira Patel, CBET", decision: "approved" };
+
+    const noIdentity = await handlers.approveAndEscalateDraft({ payload, context: {} });
+    expect(noIdentity.blocked).toBe(true);
+    expect(noIdentity.gate).toBe("approver_identity_required");
+    expect(createIssue).not.toHaveBeenCalled();
+
+    const [a, b] = await Promise.all([
+      handlers.approveAndEscalateDraft({ payload, context: { accountId: "acct-1" } }),
+      handlers.approveAndEscalateDraft({ payload, context: { accountId: "acct-2" } }),
+    ]);
+    expect([a, b].filter((r) => r.ok)).toHaveLength(1);
+    expect([a, b].filter((r) => r.blocked && r.gate === "already_processed")).toHaveLength(1);
+    expect(createIssue).toHaveBeenCalledTimes(1);
+    const done = await store.getDraft(id);
+    expect(done.status).toBe("escalated_to_jira");
+    expect(["acct-1", "acct-2"]).toContain(done.approved_by_account_id);
+  });
+
+  it("releases the claim when Jira refuses, so the draft can be approved again", async () => {
+    const store = createStore(createMemoryAdapter(), { now: FIXED_NOW });
+    const createIssue = vi.fn().mockRejectedValueOnce(new Error("HTTP 503")).mockResolvedValue({ key: "BIO-101" });
+    const handlers = createResolverHandlers({
+      store,
+      transport: { getDefaultProjectKey: async () => "BIO", createIssue },
+      fetchRecalls: createFixtureFetcher(sampleRecalls()),
+      seedInventory: async () => sampleInventory(),
+      projectKey: "BIO",
+      now: FIXED_NOW,
+    });
+    await handlers.runPollNow();
+    const payload = { draftId: draftId("Z-1001-2026", "AST-00001"), approverName: "Samira Patel, CBET", decision: "approved" };
+    await expect(handlers.approveAndEscalateDraft({ payload })).rejects.toThrow("HTTP 503");
+    expect((await store.getDraft(payload.draftId)).status).toBe("draft_awaiting_approval");
+    const retry = await handlers.approveAndEscalateDraft({ payload });
+    expect(retry.ok).toBe(true);
+    expect(retry.issue.key).toBe("BIO-101");
   });
 });

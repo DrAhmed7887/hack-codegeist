@@ -30,7 +30,7 @@ const bullets = (items) => ({
 });
 const idList = (arr) => (arr?.length ? arr.slice(0, 12).join(", ") + (arr.length > 12 ? ` (+${arr.length - 12} more)` : "") : "none");
 
-export function buildJiraPayload(draft, { approverName, projectKey, issueType = "Task", approvedAt }) {
+export function buildJiraPayload(draft, { approverName, approverAccountId = null, projectKey, issueType = "Task", approvedAt }) {
   const priority = draft.priority ?? "review_needed";
   const labels = ["recall-router", "fda-recall", priority, draft.key];
   const ex = draft.extracted ?? {};
@@ -57,7 +57,7 @@ export function buildJiraPayload(draft, { approverName, projectKey, issueType = 
       heading("Identifiers extracted from the recall text"),
       bullets([`UDI-DI: ${idList(ex.udi_dis)}`, `Model: ${idList(ex.models)}`, `Catalog: ${idList(ex.catalogs)}`, `Lot: ${idList(ex.lots)}`]),
       heading("Approval"),
-      para(text(`Approved by ${approverName} at ${approvedAt}.`)),
+      para(text(`Approved by ${approverName}${approverAccountId ? ` (Atlassian account ${approverAccountId})` : ""} at ${approvedAt}.`)),
       para(text(OPENFDA_DISCLAIMER, [{ type: "em" }])),
     ],
   };
@@ -111,7 +111,10 @@ async function block(store, draft, gate, message, approverName) {
 
 /**
  * Create a Jira issue from an approved draft, or refuse.
- *   Gate 1: a named approver and decision === "approved".
+ *   Gate 1: a named approver and decision === "approved". When
+ *           requireAccountId is set (the Forge runtime), the approver must also
+ *           carry the Atlassian accountId from the Forge request context, which
+ *           the client cannot forge; it is stored on the draft, audit and ticket.
  *   Gate 2: a product_code_and_firm draft needs manualIdentityVerified === true.
  *   Gate 3 (structural): this function only ever creates an issue; there is no
  *           code path that closes, retires or quarantines a device.
@@ -119,6 +122,8 @@ async function block(store, draft, gate, message, approverName) {
 export async function escalateDraftToJira({
   draft,
   approverName,
+  approverAccountId = null,
+  requireAccountId = false,
   decision,
   manualIdentityVerified = false,
   store,
@@ -129,6 +134,9 @@ export async function escalateDraftToJira({
   if (!draft) await block(store, draft, "draft_not_found", "BLOCKED: draft not found.", approverName);
   if (typeof approverName !== "string" || approverName.trim() === "") {
     await block(store, draft, "approver_required", "BLOCKED: a named biomedical engineer or pharmacist must approve before any Jira ticket is created.", approverName);
+  }
+  if (requireAccountId && (typeof approverAccountId !== "string" || approverAccountId.trim() === "")) {
+    await block(store, draft, "approver_identity_required", "BLOCKED: approval must come from a signed-in Atlassian user (no accountId in the request context).", approverName);
   }
   if (decision !== "approved") {
     await block(store, draft, "decision_not_approved", `BLOCKED: decision is "${decision}", only "approved" can escalate.`, approverName);
@@ -143,12 +151,37 @@ export async function escalateDraftToJira({
   const approvedAt = now();
   const key = projectKey ?? (await transport.getDefaultProjectKey?.());
   if (!key) throw new Error("No Jira project key configured or discoverable.");
-  const payload = buildJiraPayload(draft, { approverName: approverName.trim(), projectKey: key, approvedAt });
-  const issue = await transport.createIssue(payload);
+
+  // Claim the draft before calling Jira so a second approval of the same draft
+  // (double click, two reviewers) is refused instead of creating a duplicate
+  // work order. Best effort: the KVS adapter has no compare-and-set, so the
+  // claim is written, re-read and only the last writer proceeds.
+  const claim = `${approvedAt}#${Math.random().toString(36).slice(2)}`;
+  const current = await store.getDraft(draft.id);
+  if (!current || current.status !== "draft_awaiting_approval") {
+    await block(store, draft, "already_processed", `BLOCKED: draft is already ${current?.status ?? "missing"}.`, approverName);
+  }
+  await store.updateDraft(draft.id, { status: "escalating", escalation_claim: claim });
+  await Promise.resolve();
+  const claimed = await store.getDraft(draft.id);
+  if (claimed?.escalation_claim !== claim) {
+    await block(store, draft, "already_processed", "BLOCKED: another approval of this draft is already in progress.", approverName);
+  }
+
+  const payload = buildJiraPayload(draft, { approverName: approverName.trim(), approverAccountId, projectKey: key, approvedAt });
+  let issue;
+  try {
+    issue = await transport.createIssue(payload);
+  } catch (e) {
+    // Jira refused: release the claim so the draft can be approved again.
+    await store.updateDraft(draft.id, { status: "draft_awaiting_approval", escalation_claim: null });
+    throw e;
+  }
 
   const updated = await store.updateDraft(draft.id, {
     status: "escalated_to_jira",
     approved_by: approverName.trim(),
+    approved_by_account_id: approverAccountId,
     approved_at: approvedAt,
     manual_identity_verified: manualIdentityVerified === true,
     jira_issue_key: issue?.key ?? null,
@@ -159,6 +192,7 @@ export async function escalateDraftToJira({
     recall_id: draft.recall.product_res_number,
     asset_id: draft.asset.asset_id,
     approver: approverName.trim(),
+    approver_account_id: approverAccountId,
     manual_identity_verified: manualIdentityVerified === true,
     jira_issue_key: issue?.key ?? null,
   });
@@ -166,10 +200,13 @@ export async function escalateDraftToJira({
 }
 
 /** Record a rejection. Does not touch Jira. */
-export async function rejectDraft({ draft, approverName, reason, store }) {
+export async function rejectDraft({ draft, approverName, approverAccountId = null, requireAccountId = false, reason, store }) {
   if (!draft) await block(store, draft, "draft_not_found", "BLOCKED: draft not found.", approverName);
   if (typeof approverName !== "string" || approverName.trim() === "") {
     await block(store, draft, "approver_required", "BLOCKED: a named reviewer is required to reject a draft.", approverName);
+  }
+  if (requireAccountId && (typeof approverAccountId !== "string" || approverAccountId.trim() === "")) {
+    await block(store, draft, "approver_identity_required", "BLOCKED: rejection must come from a signed-in Atlassian user (no accountId in the request context).", approverName);
   }
   if (draft.status !== "draft_awaiting_approval") {
     await block(store, draft, "already_processed", `BLOCKED: draft is already ${draft.status}.`, approverName);
@@ -177,6 +214,7 @@ export async function rejectDraft({ draft, approverName, reason, store }) {
   const updated = await store.updateDraft(draft.id, {
     status: "rejected",
     rejected_by: approverName.trim(),
+    rejected_by_account_id: approverAccountId,
     rejection_reason: reason?.trim?.() || "no reason given",
   });
   await store.appendAudit({
@@ -185,6 +223,7 @@ export async function rejectDraft({ draft, approverName, reason, store }) {
     recall_id: draft.recall.product_res_number,
     asset_id: draft.asset.asset_id,
     approver: approverName.trim(),
+    approver_account_id: approverAccountId,
     reason: reason?.trim?.() || "no reason given",
   });
   return { ok: true, draft: updated };

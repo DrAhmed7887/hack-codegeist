@@ -43,8 +43,8 @@ BEATS = [
     {
         "id": "b04_rovo",
         "segments": [
-            {"cap": "Drafts are sorted by FDA device class.", "tts": "Drafts are sorted by F-D-A device class."},
-            {"cap": "Device class I is P1, same day.", "tts": "Device class One is P-one, same day."},
+            {"cap": "Drafts are sorted by the FDA recall class.", "tts": "Drafts are sorted by the F-D-A recall class."},
+            {"cap": "A Class I recall is P1, same day; unknown class goes to review.", "tts": "A Class One recall is P-one, same day. An unknown class goes to human review."},
             {"cap": "This one matched on the exact UDI-DI, the strongest key.", "tts": "This one matched on the exact U-D-I D-I, the strongest key."},
             {"cap": "Explain with Rovo runs the explain-recall-match action.", "tts": "Explain with Rovo runs the explain recall match action."},
             {"cap": "It returns why it matched, the priority rule,", "tts": "It returns why it matched, the priority rule,"},
@@ -81,7 +81,7 @@ BEATS = [
             {"cap": "26 of 26 UDI-bearing recalls, on the dev set it was tuned on.", "tts": "Twenty-six of twenty-six U-D-I-bearing recalls, on the dev set it was tuned on."},
             {"cap": "35 of 35 non-circular matching cases.", "tts": "Thirty-five of thirty-five non-circular matching cases."},
             {"cap": "13 of 15 on an untuned blind holdout.", "tts": "Thirteen of fifteen on an untuned blind holdout."},
-            {"cap": "Zero false matches. 65 of 65 tests pass.", "tts": "Zero false matches. And sixty-five of sixty-five tests pass."},
+            {"cap": "Zero false matches. 81 of 81 tests pass.", "tts": "Zero false matches. And eighty-one of eighty-one tests pass."},
         ],
     },
     {
@@ -91,7 +91,7 @@ BEATS = [
             {"cap": "Labels it had never seen: \u201cDevice Identifier (DI):\u201d", "tts": "Labels it had never seen. Device Identifier, D-I,"},
             {"cap": "and \u201cCat. No.\u201d returned none.", "tts": "and Cat number, returned none."},
             {"cap": "The holdout and the 500-asset fleet are synthetic,", "tts": "The holdout and the five-hundred-asset fleet are synthetic,"},
-            {"cap": "the rules await clinical sign-off,", "tts": "the rules await clinical sign-off,"},
+            {"cap": "the rules are signed but not yet validated on a real fleet,", "tts": "the rules are signed, but not yet validated on a real fleet,"},
             {"cap": "and it runs offline until the live Atlassian Cloud deploy.", "tts": "and it runs offline until the live Atlassian Cloud deploy."},
         ],
     },

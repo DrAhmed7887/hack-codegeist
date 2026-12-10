@@ -31,7 +31,7 @@ export async function pollRecalls() {
 /** jira:globalPage resolver. Uses @forge/resolver when present, else the same call protocol directly. */
 export async function resolverHandler(req, backendContext) {
   const deps = await runtime();
-  const handlers = createResolverHandlers(deps);
+  const handlers = createResolverHandlers({ ...deps, requireAccountId: true });
   try {
     const { default: Resolver } = await import("@forge/resolver");
     const resolver = new Resolver();

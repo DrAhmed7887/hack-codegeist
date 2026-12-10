@@ -8,7 +8,7 @@ const S = 'b08_limit';
 
 const ROWS = [
   { title: 'Synthetic data', body: '15-record blind holdout and 500-asset fleet. No real hospital data.', src: 'eval/blind_holdout.json meta · data/inventory.json' },
-  { title: 'Pending clinical sign-off', body: 'Matching and priority rules are engineering defaults.', src: 'rules/match_rules.json · status pending_signoff' },
+  { title: 'Signed, not field-validated', body: 'Priority follows the FDA recall class; unknown class goes to human review.', src: 'rules/match_rules.json · status signed' },
   { title: 'Offline harness', body: 'Live Atlassian Cloud (Forge) deploy still pending.', src: 'web/demo.html · manifest.yml' },
 ];
 

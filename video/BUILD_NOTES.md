@@ -1,5 +1,7 @@
 # RecallRouter demo film: build notes (v2, Remotion)
 
+> **STALE RENDER (10 Dec 2026): do not upload `video/RecallRouter_Demo.mp4` as is.** It was rendered before the signed recall-class rules (3acec3b). Its Rovo beat says drafts are sorted by FDA *device* class ("Device class I is P1"), its limits beat says the rules await sign-off, and its proof board shows 65/65 tests. The sources (`scripts/beats.py`, `SceneLimit.tsx`, `SceneProof.tsx`, `DEMO_SCRIPT_3M.md`) now say recall class, signed rules and 81/81, but the narration (ElevenLabs), `src/timeline.json`, the captures and the MP4 still need a re-render per "How it was built" below. The sha256 and verification table describe the stale render.
+
 - **Output:** `video/RecallRouter_Demo.mp4` (untracked, gitignored). Drive copy: hackathon Drive folder `2026-12-codegeist/video/RecallRouter_Demo.mp4` (identical sha256).
 - **SHA-256:** `13fc080f2b8f8f6d355933e984ae81f2046722e31d3bcbbd18086b732fe41eb7`
 - **Size / duration:** 19,943,919 B, 172.0 s (cap 180 s; Devpost limit 5:00)

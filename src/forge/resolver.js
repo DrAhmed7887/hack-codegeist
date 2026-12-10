@@ -18,7 +18,9 @@ const emptyTransport = (msg) => ({
   },
 });
 
-export function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now }) {
+// requireAccountId: true on Forge, where context.accountId identifies the
+// signed-in Atlassian user; the offline demo and tests have no such context.
+export function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now, requireAccountId = false }) {
   const blocked = (e) => ({ ok: false, blocked: true, gate: e.gate, message: e.message });
 
   return {
@@ -52,12 +54,14 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
       return runScheduledPoll({ store, fetchRecalls, seedInventory, now });
     },
 
-    async approveAndEscalateDraft({ payload }) {
+    async approveAndEscalateDraft({ payload, context }) {
       const draft = await store.getDraft(payload?.draftId);
       try {
         return await escalateDraftToJira({
           draft,
           approverName: payload?.approverName,
+          approverAccountId: context?.accountId ?? null,
+          requireAccountId,
           decision: payload?.decision ?? "approved",
           manualIdentityVerified: payload?.manualIdentityVerified === true,
           store,
@@ -71,10 +75,10 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
       }
     },
 
-    async rejectDraft({ payload }) {
+    async rejectDraft({ payload, context }) {
       const draft = await store.getDraft(payload?.draftId);
       try {
-        return await rejectDraft({ draft, approverName: payload?.approverName, reason: payload?.reason, store });
+        return await rejectDraft({ draft, approverName: payload?.approverName, approverAccountId: context?.accountId ?? null, requireAccountId, reason: payload?.reason, store });
       } catch (e) {
         if (e instanceof SafetyGateError) return blocked(e);
         throw e;

@@ -23,27 +23,28 @@ export function buildOpenFdaUrl(sinceDate, { limit = 100, skip = 0, base = OPENF
  * Live openFDA fetcher. `fetchImpl` is injectable; default is Forge's egress-aware fetch.
  * Pages through every result in the window (openFDA caps one response at
  * `limit`), up to maxPages so one poll stays inside the Forge time limit.
- * When the cap cuts the window short, the returned array carries
- * `truncated: true` and runScheduledPoll resumes from the last date fetched.
+ * Paging starts at `skip` (default 0). When the cap cuts the window short,
+ * the returned array carries `nextSkip` (the offset of the first unfetched
+ * result) and runScheduledPoll resumes the same window from there.
  * Recall records carry no classification, so a second lookup against
  * /device/enforcement.json (by recall number) joins the FDA recall class on.
  * If that lookup fails the recalls are returned unclassified, which the matcher
  * turns into priority "review_needed" (never a low tier).
  */
 export function createOpenFdaFetcher({ fetchImpl, limit = 100, maxPages = 5 } = {}) {
-  return async function fetchRecalls({ sinceDate }) {
+  return async function fetchRecalls({ sinceDate, skip = 0 }) {
     const f = fetchImpl ?? (await import("@forge/api")).fetch;
     const recalls = [];
     let truncated = false;
     for (let page = 0; page < maxPages; page++) {
-      const res = await f(buildOpenFdaUrl(sinceDate, { limit, skip: page * limit }));
+      const res = await f(buildOpenFdaUrl(sinceDate, { limit, skip: skip + page * limit }));
       if (res.status === 404) break; // openFDA answers 404 when there are no (more) results
       if (!res.ok) throw new Error(`openFDA request failed: HTTP ${res.status}`);
       const body = await res.json();
       const results = body.results ?? [];
       recalls.push(...results);
-      const total = body.meta?.results?.total ?? recalls.length;
-      if (results.length < limit || recalls.length >= total) break;
+      const total = body.meta?.results?.total ?? skip + recalls.length;
+      if (results.length < limit || skip + recalls.length >= total) break;
       if (page === maxPages - 1) truncated = true;
     }
     const numbers = [...new Set(recalls.map((r) => r.product_res_number).filter(Boolean))];
@@ -57,7 +58,7 @@ export function createOpenFdaFetcher({ fetchImpl, limit = 100, maxPages = 5 } = 
       }
     }
     const joined = joinRecallClassification(recalls, enforcement);
-    if (truncated) Object.defineProperty(joined, "truncated", { value: true });
+    if (truncated) Object.defineProperty(joined, "nextSkip", { value: skip + recalls.length });
     return joined;
   };
 }
@@ -91,9 +92,10 @@ export async function runScheduledPoll({ store, fetchRecalls, seedInventory, now
   }
   const previous = await store.getPollState();
   const sinceDate = previous?.last_poll_date ?? new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const resumeSkip = Number.isInteger(previous?.resume_skip) ? previous.resume_skip : 0;
   const startedAt = now();
 
-  const recalls = await fetchRecalls({ sinceDate });
+  const recalls = await fetchRecalls({ sinceDate, skip: resumeSkip });
   const { perRecall, drafts } = matchRecallsToInventory(recalls, inventory);
   const byId = new Map(recalls.map((r) => [r.product_res_number, r]));
   const assetsById = new Map(inventory.map((a) => [a.asset_id, a]));
@@ -108,15 +110,14 @@ export async function runScheduledPoll({ store, fetchRecalls, seedInventory, now
     (await store.saveDraftIfNew(draft)) ? created++ : duplicates++;
   }
 
-  // A capped poll resumes next time from the newest date it fetched (results
-  // are oldest first; saveDraftIfNew makes the overlap harmless).
-  const lastFetchedDate = recalls.truncated
-    ? recalls.map((r) => r.event_date_posted).filter(Boolean).sort().at(-1)
-    : null;
+  // A capped poll keeps the same window and resumes at the next unfetched
+  // offset (results are oldest first; saveDraftIfNew makes any overlap harmless).
+  const truncated = Number.isInteger(recalls.nextSkip);
   const metrics = {
     last_poll_at: startedAt,
-    last_poll_date: lastFetchedDate ?? startedAt.slice(0, 10),
-    window_truncated: Boolean(recalls.truncated),
+    last_poll_date: truncated ? sinceDate : startedAt.slice(0, 10),
+    resume_skip: truncated ? recalls.nextSkip : 0,
+    window_truncated: truncated,
     recalls_fetched: recalls.length,
     recalls_with_match: perRecall.filter((p) => p.hits.length > 0).length,
     drafts_created: created,
