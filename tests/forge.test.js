@@ -433,7 +433,7 @@ describe("Rovo agent actions (rovo.js) and UI Kit 2 resolver (resolver.js)", () 
     });
     await handlers.runPollNow();
     const id = draftId("Z-1001-2026", "AST-00001");
-    const payload = { draftId: id, approverName: "Samira Patel, CBET", decision: "approved" };
+    const payload = { draftId: id, approverName: "Samira Patel, CBET", decision: "approved", physicalLabelChecked: true };
 
     const noIdentity = await handlers.approveAndEscalateDraft({ payload, context: {} });
     expect(noIdentity.blocked).toBe(true);
@@ -465,7 +465,7 @@ describe("Rovo agent actions (rovo.js) and UI Kit 2 resolver (resolver.js)", () 
       requireAccountId: true,
     });
     await handlers.runPollNow();
-    const payload = { draftId: draftId("Z-1001-2026", "AST-00001"), approverName: "Someone Else, CBET", decision: "approved" };
+    const payload = { draftId: draftId("Z-1001-2026", "AST-00001"), approverName: "Someone Else, CBET", decision: "approved", physicalLabelChecked: true };
     const r = await handlers.approveAndEscalateDraft({ payload, context: { accountId: "acct-9" } });
     expect(r.ok).toBe(true);
     expect(r.draft.approved_by).toBe("Real Engineer");

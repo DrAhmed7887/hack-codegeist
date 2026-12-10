@@ -80,6 +80,59 @@ export function enrichDraft(draft, recall, asset, extracted, createdAt) {
   };
 }
 
+/** Match recalls to inventory and save NEW drafts (deduplicated by draft id). Shared by the live poll and the bundled demo batch. */
+async function matchAndSave({ recalls, inventory, store, startedAt }) {
+  const { perRecall, drafts } = matchRecallsToInventory(recalls, inventory);
+  const byId = new Map(recalls.map((r) => [r.product_res_number, r]));
+  const assetsById = new Map(inventory.map((a) => [a.asset_id, a]));
+  const extractedById = new Map(perRecall.map((p) => [p.recall_id, p.extracted]));
+  let created = 0;
+  let duplicates = 0;
+  for (const d of drafts) {
+    const recall = byId.get(d.recall.product_res_number);
+    const asset = assetsById.get(d.asset.asset_id);
+    const draft = enrichDraft(d, recall, asset, extractedById.get(d.recall.product_res_number), startedAt);
+    (await store.saveDraftIfNew(draft)) ? created++ : duplicates++;
+  }
+  return { perRecall, created, duplicates };
+}
+
+/**
+ * Demo batch: the same deterministic extract/match/draft pipeline over the
+ * bundled snapshot of real openFDA recalls (data/recalls_200.json) with the
+ * cached FDA recall classes (data/recall_classifications.json). No network.
+ * The live poll state is left untouched. Duplicates are skipped exactly like
+ * a live poll (saveDraftIfNew by recall::asset id). Never creates Jira issues.
+ * @param {{recallsFile: {meta: object, results: object[]}, classFile: {classifications: object}}} snapshot
+ */
+export async function runBundledDemoBatch({ store, snapshot, seedInventory, now = () => new Date().toISOString() }) {
+  let inventory = await store.getInventory();
+  if (inventory.length === 0 && seedInventory) {
+    inventory = await seedInventory();
+    await store.setInventory(inventory);
+  }
+  const startedAt = now();
+  const classes = snapshot.classFile?.classifications ?? {};
+  const recalls = snapshot.recallsFile.results.map((r) => ({ ...r, recall_classification: classes[r.product_res_number] ?? null }));
+  const posted = recalls.map((r) => r.event_date_posted).filter(Boolean).sort();
+  const { perRecall, created, duplicates } = await matchAndSave({ recalls, inventory, store, startedAt });
+  const metrics = {
+    ran_at: startedAt,
+    source: "bundled snapshot data/recalls_200.json (real openFDA device recalls, no network)",
+    snapshot_generated_at: snapshot.recallsFile.meta?.generated_at ?? null,
+    posted_from: posted[0] ?? null,
+    posted_to: posted[posted.length - 1] ?? null,
+    recalls_processed: recalls.length,
+    recalls_with_match: perRecall.filter((p) => p.hits.length > 0).length,
+    drafts_created: created,
+    duplicates_skipped: duplicates,
+    jira_issues_created: 0,
+  };
+  await store.setDemoBatchState(metrics);
+  await store.appendAudit({ type: "demo_batch", ...metrics });
+  return metrics;
+}
+
 /**
  * One poll cycle.
  * @param {{store: object, fetchRecalls: Function, seedInventory?: Function, now?: Function}} deps
@@ -96,19 +149,7 @@ export async function runScheduledPoll({ store, fetchRecalls, seedInventory, now
   const startedAt = now();
 
   const recalls = await fetchRecalls({ sinceDate, skip: resumeSkip });
-  const { perRecall, drafts } = matchRecallsToInventory(recalls, inventory);
-  const byId = new Map(recalls.map((r) => [r.product_res_number, r]));
-  const assetsById = new Map(inventory.map((a) => [a.asset_id, a]));
-  const extractedById = new Map(perRecall.map((p) => [p.recall_id, p.extracted]));
-
-  let created = 0;
-  let duplicates = 0;
-  for (const d of drafts) {
-    const recall = byId.get(d.recall.product_res_number);
-    const asset = assetsById.get(d.asset.asset_id);
-    const draft = enrichDraft(d, recall, asset, extractedById.get(d.recall.product_res_number), startedAt);
-    (await store.saveDraftIfNew(draft)) ? created++ : duplicates++;
-  }
+  const { perRecall, created, duplicates } = await matchAndSave({ recalls, inventory, store, startedAt });
 
   // A capped poll keeps the same window and resumes at the next unfetched
   // offset (results are oldest first; saveDraftIfNew makes any overlap harmless).

@@ -5,7 +5,7 @@
 // same handlers run on Forge, in tests and in the browser demo.
 
 import matchRules from "../../rules/match_rules.json" with { type: "json" };
-import { runScheduledPoll } from "./trigger.js";
+import { runScheduledPoll, runBundledDemoBatch } from "./trigger.js";
 import { escalateDraftToJira, rejectDraft, SafetyGateError } from "./jira.js";
 import { explainDraft } from "./rovo.js";
 
@@ -20,7 +20,7 @@ const emptyTransport = (msg) => ({
 
 // requireAccountId: true on Forge, where context.accountId identifies the
 // signed-in Atlassian user; the offline demo and tests have no such context.
-export function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now, requireAccountId = false }) {
+export function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, loadDemoSnapshot, projectKey, now, requireAccountId = false }) {
   const blocked = (e) => ({ ok: false, blocked: true, gate: e.gate, message: e.message });
 
   // On Forge the approver shown in the audit log and the ticket is the signed-in
@@ -58,7 +58,23 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
         drafts,
         audit: audit.slice(-50),
         poll_state: await store.getPollState(),
+        demo_batch_state: await store.getDemoBatchState(),
       };
+    },
+
+    /** Signed-in user's display name for the read-only "Approving as" line (Forge only). */
+    async getCurrentApprover({ context }) {
+      const accountId = context?.accountId ?? null;
+      if (!requireAccountId || !accountId || !transport?.getCurrentUser) return { signedIn: false, displayName: null };
+      const me = await transport.getCurrentUser();
+      if (!me?.accountId || me.accountId !== accountId) return { signedIn: false, displayName: null };
+      return { signedIn: true, displayName: me.displayName || accountId };
+    },
+
+    /** Offline demo batch over the bundled 200-recall snapshot: same pipeline, no network, live poll untouched. */
+    async loadDemoBatch() {
+      if (!loadDemoSnapshot) return { ok: false, message: "No bundled demo snapshot available." };
+      return runBundledDemoBatch({ store, snapshot: await loadDemoSnapshot(), seedInventory, now });
     },
 
     async runPollNow() {
@@ -75,6 +91,8 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
           requireAccountId,
           decision: payload?.decision ?? "approved",
           manualIdentityVerified: payload?.manualIdentityVerified === true,
+          requirePhysicalCheck: requireAccountId,
+          physicalLabelChecked: payload?.physicalLabelChecked === true,
           store,
           transport,
           projectKey,

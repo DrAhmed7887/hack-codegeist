@@ -380,6 +380,9 @@ var RecallRouterCore = (() => {
       async delete(key) {
         data.delete(key);
       },
+      async listByPrefix(prefix) {
+        return [...data.entries()].filter(([k]) => k.startsWith(prefix)).map(([, v]) => structuredClone(v));
+      },
       _dump: () => Object.fromEntries(data)
     };
   }
@@ -396,6 +399,7 @@ var RecallRouterCore = (() => {
         return await adapter.get(`draft:${id}`) ?? null;
       },
       async listDrafts() {
+        if (adapter.listByPrefix) return (await adapter.listByPrefix("draft:")).filter(Boolean);
         const ids = await adapter.get("draft_index") ?? [];
         const drafts = await Promise.all(ids.map((id) => adapter.get(`draft:${id}`)));
         return drafts.filter(Boolean);
@@ -436,6 +440,12 @@ var RecallRouterCore = (() => {
       },
       async setPollState(state) {
         await adapter.set("poll_state", state);
+      },
+      async getDemoBatchState() {
+        return await adapter.get("demo_batch_state") ?? null;
+      },
+      async setDemoBatchState(state) {
+        await adapter.set("demo_batch_state", state);
       }
     };
   }
@@ -455,17 +465,7 @@ var RecallRouterCore = (() => {
       matched_on: describeMatch(extracted, asset, draft.key)
     };
   }
-  async function runScheduledPoll({ store, fetchRecalls, seedInventory, now = () => (/* @__PURE__ */ new Date()).toISOString() }) {
-    let inventory = await store.getInventory();
-    if (inventory.length === 0 && seedInventory) {
-      inventory = await seedInventory();
-      await store.setInventory(inventory);
-    }
-    const previous = await store.getPollState();
-    const sinceDate = previous?.last_poll_date ?? new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-    const resumeSkip = Number.isInteger(previous?.resume_skip) ? previous.resume_skip : 0;
-    const startedAt = now();
-    const recalls = await fetchRecalls({ sinceDate, skip: resumeSkip });
+  async function matchAndSave({ recalls, inventory, store, startedAt }) {
     const { perRecall, drafts } = matchRecallsToInventory(recalls, inventory);
     const byId = new Map(recalls.map((r) => [r.product_res_number, r]));
     const assetsById = new Map(inventory.map((a) => [a.asset_id, a]));
@@ -478,6 +478,47 @@ var RecallRouterCore = (() => {
       const draft = enrichDraft(d, recall, asset, extractedById.get(d.recall.product_res_number), startedAt);
       await store.saveDraftIfNew(draft) ? created++ : duplicates++;
     }
+    return { perRecall, created, duplicates };
+  }
+  async function runBundledDemoBatch({ store, snapshot, seedInventory, now = () => (/* @__PURE__ */ new Date()).toISOString() }) {
+    let inventory = await store.getInventory();
+    if (inventory.length === 0 && seedInventory) {
+      inventory = await seedInventory();
+      await store.setInventory(inventory);
+    }
+    const startedAt = now();
+    const classes = snapshot.classFile?.classifications ?? {};
+    const recalls = snapshot.recallsFile.results.map((r) => ({ ...r, recall_classification: classes[r.product_res_number] ?? null }));
+    const posted = recalls.map((r) => r.event_date_posted).filter(Boolean).sort();
+    const { perRecall, created, duplicates } = await matchAndSave({ recalls, inventory, store, startedAt });
+    const metrics = {
+      ran_at: startedAt,
+      source: "bundled snapshot data/recalls_200.json (real openFDA device recalls, no network)",
+      snapshot_generated_at: snapshot.recallsFile.meta?.generated_at ?? null,
+      posted_from: posted[0] ?? null,
+      posted_to: posted[posted.length - 1] ?? null,
+      recalls_processed: recalls.length,
+      recalls_with_match: perRecall.filter((p) => p.hits.length > 0).length,
+      drafts_created: created,
+      duplicates_skipped: duplicates,
+      jira_issues_created: 0
+    };
+    await store.setDemoBatchState(metrics);
+    await store.appendAudit({ type: "demo_batch", ...metrics });
+    return metrics;
+  }
+  async function runScheduledPoll({ store, fetchRecalls, seedInventory, now = () => (/* @__PURE__ */ new Date()).toISOString() }) {
+    let inventory = await store.getInventory();
+    if (inventory.length === 0 && seedInventory) {
+      inventory = await seedInventory();
+      await store.setInventory(inventory);
+    }
+    const previous = await store.getPollState();
+    const sinceDate = previous?.last_poll_date ?? new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const resumeSkip = Number.isInteger(previous?.resume_skip) ? previous.resume_skip : 0;
+    const startedAt = now();
+    const recalls = await fetchRecalls({ sinceDate, skip: resumeSkip });
+    const { perRecall, created, duplicates } = await matchAndSave({ recalls, inventory, store, startedAt });
     const truncated = Number.isInteger(recalls.nextSkip);
     const metrics = {
       last_poll_at: startedAt,
@@ -578,6 +619,8 @@ var RecallRouterCore = (() => {
     requireAccountId = false,
     decision,
     manualIdentityVerified = false,
+    requirePhysicalCheck = false,
+    physicalLabelChecked = false,
     store,
     transport,
     projectKey,
@@ -595,6 +638,9 @@ var RecallRouterCore = (() => {
     }
     if (draft.status !== "draft_awaiting_approval") {
       await block(store, draft, "already_processed", `BLOCKED: draft is already ${draft.status}.`, approverName);
+    }
+    if (requirePhysicalCheck && physicalLabelChecked !== true) {
+      await block(store, draft, "physical_label_check_required", "BLOCKED: the approver must confirm they checked the physical device label / manufacturer notice before approving.", approverName);
     }
     if ((draft.key === "product_code_and_firm" || draft.review_needed === true) && manualIdentityVerified !== true) {
       await block(store, draft, "manual_identity_verification_required", "BLOCKED: this is a weak product-code + firm match. The approver must confirm manual identity verification of the physical device first.", approverName);
@@ -635,6 +681,7 @@ var RecallRouterCore = (() => {
       approver_typed_name: approverTypedName,
       approved_at: approvedAt,
       manual_identity_verified: manualIdentityVerified === true,
+      physical_label_checked: physicalLabelChecked === true,
       jira_issue_key: issue?.key ?? null
     });
     await store.appendAudit({
@@ -646,6 +693,7 @@ var RecallRouterCore = (() => {
       approver_account_id: approverAccountId,
       approver_typed_name: approverTypedName,
       manual_identity_verified: manualIdentityVerified === true,
+      physical_label_checked: physicalLabelChecked === true,
       jira_issue_key: issue?.key ?? null
     });
     return { ok: true, issue, payload, draft: updated };
@@ -769,7 +817,7 @@ var RecallRouterCore = (() => {
       throw new Error(msg);
     }
   });
-  function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now, requireAccountId = false }) {
+  function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, loadDemoSnapshot, projectKey, now, requireAccountId = false }) {
     const blocked = (e) => ({ ok: false, blocked: true, gate: e.gate, message: e.message });
     async function approverIdentity(payload, context) {
       const typed = payload?.approverName;
@@ -800,8 +848,22 @@ var RecallRouterCore = (() => {
           },
           drafts,
           audit: audit.slice(-50),
-          poll_state: await store.getPollState()
+          poll_state: await store.getPollState(),
+          demo_batch_state: await store.getDemoBatchState()
         };
+      },
+      /** Signed-in user's display name for the read-only "Approving as" line (Forge only). */
+      async getCurrentApprover({ context }) {
+        const accountId = context?.accountId ?? null;
+        if (!requireAccountId || !accountId || !transport?.getCurrentUser) return { signedIn: false, displayName: null };
+        const me = await transport.getCurrentUser();
+        if (!me?.accountId || me.accountId !== accountId) return { signedIn: false, displayName: null };
+        return { signedIn: true, displayName: me.displayName || accountId };
+      },
+      /** Offline demo batch over the bundled 200-recall snapshot: same pipeline, no network, live poll untouched. */
+      async loadDemoBatch() {
+        if (!loadDemoSnapshot) return { ok: false, message: "No bundled demo snapshot available." };
+        return runBundledDemoBatch({ store, snapshot: await loadDemoSnapshot(), seedInventory, now });
       },
       async runPollNow() {
         return runScheduledPoll({ store, fetchRecalls, seedInventory, now });
@@ -816,6 +878,8 @@ var RecallRouterCore = (() => {
             requireAccountId,
             decision: payload?.decision ?? "approved",
             manualIdentityVerified: payload?.manualIdentityVerified === true,
+            requirePhysicalCheck: requireAccountId,
+            physicalLabelChecked: payload?.physicalLabelChecked === true,
             store,
             transport,
             projectKey,

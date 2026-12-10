@@ -135,6 +135,8 @@ async function block(store, draft, gate, message, approverName) {
  *           requireAccountId is set (the Forge runtime), the approver must also
  *           carry the Atlassian accountId from the Forge request context, which
  *           the client cannot forge; it is stored on the draft, audit and ticket.
+ *   Gate 1b (requirePhysicalCheck, set on Forge): physicalLabelChecked === true,
+ *           i.e. the approver attests they checked the physical label / manufacturer notice.
  *   Gate 2: a product_code_and_firm draft needs manualIdentityVerified === true.
  *   Gate 3 (structural): this function only ever creates an issue; there is no
  *           code path that closes, retires or quarantines a device.
@@ -147,6 +149,8 @@ export async function escalateDraftToJira({
   requireAccountId = false,
   decision,
   manualIdentityVerified = false,
+  requirePhysicalCheck = false,
+  physicalLabelChecked = false,
   store,
   transport,
   projectKey,
@@ -164,6 +168,9 @@ export async function escalateDraftToJira({
   }
   if (draft.status !== "draft_awaiting_approval") {
     await block(store, draft, "already_processed", `BLOCKED: draft is already ${draft.status}.`, approverName);
+  }
+  if (requirePhysicalCheck && physicalLabelChecked !== true) {
+    await block(store, draft, "physical_label_check_required", "BLOCKED: the approver must confirm they checked the physical device label / manufacturer notice before approving.", approverName);
   }
   if ((draft.key === "product_code_and_firm" || draft.review_needed === true) && manualIdentityVerified !== true) {
     await block(store, draft, "manual_identity_verification_required", "BLOCKED: this is a weak product-code + firm match. The approver must confirm manual identity verification of the physical device first.", approverName);
@@ -218,6 +225,7 @@ export async function escalateDraftToJira({
     approver_typed_name: approverTypedName,
     approved_at: approvedAt,
     manual_identity_verified: manualIdentityVerified === true,
+    physical_label_checked: physicalLabelChecked === true,
     jira_issue_key: issue?.key ?? null,
   });
   await store.appendAudit({
@@ -229,6 +237,7 @@ export async function escalateDraftToJira({
     approver_account_id: approverAccountId,
     approver_typed_name: approverTypedName,
     manual_identity_verified: manualIdentityVerified === true,
+    physical_label_checked: physicalLabelChecked === true,
     jira_issue_key: issue?.key ?? null,
   });
   return { ok: true, issue, payload, draft: updated };

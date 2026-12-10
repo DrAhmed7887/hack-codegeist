@@ -8,11 +8,11 @@ RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI
 
 | Benchmark | Measured Result | Baseline / Reference | Source |
 |---|---|---|---|
-| **UDI-DI extraction** (30 real openFDA recalls, `sample30_seed42.json`, hand-labelled gold — *dev-set disclosure below*) | **26/26** UDI-bearing recalls (**83/83** UDI-DIs, P=1.00, R=1.00); **4/4** UDI-absent recalls left blank | v0 baseline: **12/26** recalls (**19/83** UDI-DIs, R=0.229) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
+| **UDI-DI extraction** (30 real openFDA recalls, `sample30_seed42.json`, hand-labelled gold — *dev-set disclosure below*) | **26/26** UDI-bearing recalls (**92/92** UDI-DIs, P=1.00, R=1.00); **4/4** UDI-absent recalls left blank | v0 baseline: **12/26** recalls (**19/83** UDI-DIs, R=0.229) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
 | **Independent non-circular matching** (35 hand-built cases incl. 10 hard negatives) | **35/35** passed (P=1.00, R=1.00, **0** false matches, **0** auto-routed `product_code_and_firm` hits) | Built independently of `scripts/make_inventory.mjs` | [`eval/independent_gold.json`](eval/independent_gold.json) |
 | **Offline safety gate** (200 real openFDA recalls × 500-asset synthetic fleet) | **216** drafts queued, **0** auto-created Jira tickets, **3/3** unsafe escalation probes blocked & logged | Repeat poll creates **0** duplicate drafts (216 skipped) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
 | **Untuned blind holdout** (15 LLM-synthesized, hand-audited records; never used to tune `src/extract.js`) | UDI-DI record level **10/11** (P=1.00, R=0.9091); blind matching **13/15** (hit P=1.00, R=0.8462, F1=0.9167, **0** false matches, **2/2** hard negatives clean, **0** auto-routed weak matches) | Real misses disclosed: `Device Identifier (DI):`, `Cat. No.`, `Order No.`, 7 lot substring FPs | [`eval/results/holdout_v1.json`](eval/results/holdout_v1.json) |
-| **Offline test suite** (zero network calls) | **83/83** Vitest tests passing (7 files) | Extractor, matcher, Forge handlers, holdout, manual-baseline timer, manifest/JSX integrity | `npm test` |
+| **Offline test suite** (zero network calls) | **92/92** Vitest tests passing (8 files) | Extractor, matcher, Forge handlers, holdout, manual-baseline timer, manifest/JSX integrity | `npm test` |
 
 ## Try It in 30 Seconds (Logged Out, Zero Setup)
 
@@ -26,7 +26,7 @@ RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI
 
 ```bash
 npm ci
-npm test        # 83/83 offline Vitest tests, 7 files (0 network calls)
+npm test        # 92/92 offline Vitest tests, 8 files (0 network calls)
 npm run validate:manifest  # offline Forge Node 22 schema check of manifest.yml (scripts/validate_manifest.mjs)
 npm run eval    # Regenerates eval/results/eval_v1.json (dev set + matching + safety, 0 network calls)
 node eval/run_holdout.mjs  # Regenerates eval/results/holdout_v1.json (untuned blind holdout)

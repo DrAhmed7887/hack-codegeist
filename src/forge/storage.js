@@ -10,6 +10,7 @@
 //   audit:<000001>       -> one audit event (append-only: never rewritten or deleted)
 //   audit_count          -> number of audit events
 //   poll_state           -> metrics of the last scheduled poll
+//   demo_batch_state     -> metrics of the last bundled demo batch
 
 export const draftId = (recallId, assetId) => `${recallId}::${assetId}`;
 
@@ -25,6 +26,9 @@ export function createMemoryAdapter(seed = {}) {
     },
     async delete(key) {
       data.delete(key);
+    },
+    async listByPrefix(prefix) {
+      return [...data.entries()].filter(([k]) => k.startsWith(prefix)).map(([, v]) => structuredClone(v));
     },
     _dump: () => Object.fromEntries(data),
   };
@@ -42,6 +46,20 @@ export async function createForgeAdapter() {
       get: (k) => kvs.get(k),
       set: (k, v) => kvs.set(k, v),
       delete: (k) => kvs.delete(k),
+      // One paged query (100 per page) instead of one get per key.
+      async listByPrefix(prefix) {
+        const { WhereConditions } = await import("@forge/kvs");
+        const out = [];
+        let cursor;
+        do {
+          let q = kvs.query().where("key", WhereConditions.beginsWith(prefix)).limit(100);
+          if (cursor) q = q.cursor(cursor);
+          const page = await q.getMany();
+          out.push(...page.results.map((r) => r.value));
+          cursor = page.nextCursor;
+        } while (cursor);
+        return out;
+      },
     };
   } catch {
     const { storage } = await import("@forge/api");
@@ -68,6 +86,7 @@ export function createStore(adapter, { now = () => new Date().toISOString() } = 
       return (await adapter.get(`draft:${id}`)) ?? null;
     },
     async listDrafts() {
+      if (adapter.listByPrefix) return (await adapter.listByPrefix("draft:")).filter(Boolean);
       const ids = (await adapter.get("draft_index")) ?? [];
       const drafts = await Promise.all(ids.map((id) => adapter.get(`draft:${id}`)));
       return drafts.filter(Boolean);
@@ -110,6 +129,12 @@ export function createStore(adapter, { now = () => new Date().toISOString() } = 
     },
     async setPollState(state) {
       await adapter.set("poll_state", state);
+    },
+    async getDemoBatchState() {
+      return (await adapter.get("demo_batch_state")) ?? null;
+    },
+    async setDemoBatchState(state) {
+      await adapter.set("demo_batch_state", state);
     },
   };
 }
