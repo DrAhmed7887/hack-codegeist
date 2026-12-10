@@ -9,6 +9,7 @@ import { createStore, createForgeAdapter } from "./storage.js";
 import { createForgeJiraTransport } from "./jira.js";
 import { runScheduledPoll, createOpenFdaFetcher } from "./trigger.js";
 import { createResolverHandlers } from "./resolver.js";
+import { resolverClass } from "./interop.js";
 import { explainRecallMatch, listPendingDrafts, checkAssetRecallStatus } from "./rovo.js";
 
 async function runtime() {
@@ -43,7 +44,7 @@ export async function resolverHandler(req, backendContext) {
   const deps = await runtime();
   const handlers = createResolverHandlers({ ...deps, requireAccountId: true });
   try {
-    const { default: Resolver } = await import("@forge/resolver");
+    const Resolver = resolverClass(await import("@forge/resolver"));
     const resolver = new Resolver();
     for (const [name, fn] of Object.entries(handlers)) resolver.define(name, ({ payload, context }) => fn({ payload, context }));
     return resolver.getDefinitions()(req, backendContext);

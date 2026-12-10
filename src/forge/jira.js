@@ -4,6 +4,8 @@
 // quarantines a device: it only creates a Jira work-order issue after a named
 // approver signs off, and refuses (and logs) otherwise.
 
+import { forgeApi } from "./interop.js";
+
 export class SafetyGateError extends Error {
   constructor(gate, message) {
     super(message);
@@ -80,7 +82,7 @@ export function buildJiraPayload(draft, { approverName, approverAccountId = null
 export function createForgeJiraTransport() {
   return {
     async getDefaultProjectKey() {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeMod.route ?? forgeMod.default?.route;
       const res = await api.asApp().requestJira(route`/rest/api/3/project/search?maxResults=1`);
       if (!res.ok) throw new Error(`Jira project lookup failed: HTTP ${res.status}`);
       const body = await res.json();
@@ -88,7 +90,7 @@ export function createForgeJiraTransport() {
     },
     /** Existing issue carrying this draft's idempotency label, or null. */
     async findIssueByLabel(label) {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeMod.route ?? forgeMod.default?.route;
       const jql = `labels = "${label}"`;
       const res = await api.asApp().requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=1`);
       if (!res.ok) throw new Error(`Jira idempotency search failed: HTTP ${res.status}`);
@@ -97,14 +99,14 @@ export function createForgeJiraTransport() {
     },
     /** The signed-in user, from Jira itself (trusted display name for the audit trail). */
     async getCurrentUser() {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeMod.route ?? forgeMod.default?.route;
       const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
       if (!res.ok) throw new Error(`Jira user lookup failed: HTTP ${res.status}`);
       const me = await res.json();
       return { accountId: me.accountId, displayName: me.displayName };
     },
     async createIssue(payload) {
-      const { default: api, route } = await import("@forge/api");
+      const forgeMod = await import("@forge/api"); const api = forgeApi(forgeMod); const route = forgeMod.route ?? forgeMod.default?.route;
       const res = await api.asApp().requestJira(route`/rest/api/3/issue`, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
