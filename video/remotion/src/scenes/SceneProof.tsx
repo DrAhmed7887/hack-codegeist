@@ -20,7 +20,7 @@ export const SceneProof: React.FC = () => {
     { value: '35/35', label: 'non-circular matching cases', scope: 'INDEPENDENT GOLD', scopeTone: 'accent', src: 'eval/results/eval_v1.json', key: 'matching_independent', at: wordAt(S, 2, 0), x: 680, y: 190, w: W3 },
     { value: '13/15', label: 'blind-holdout cases', scope: 'UNTUNED BLIND HOLDOUT', scopeTone: 'accent', src: 'eval/results/holdout_v1.json', key: 'matching_blind_holdout', at: wordAt(S, 3, 0), x: 1280, y: 190, w: W3 },
     { value: '0', label: 'false matches, both benchmarks', scope: 'INDEPENDENT + BLIND', scopeTone: 'accent', src: 'eval_v1.json · holdout_v1.json', key: 'false_matches', at: wordAt(S, 4, 0), x: 80, y: 580, w: 860 },
-    { value: '81/81', label: 'tests pass, 7 files', scope: 'OFFLINE · 0 NETWORK CALLS', scopeTone: 'accent', src: 'npm test (vitest)', key: 'Tests 81 passed (65)', at: wordAt(S, 4, 4), x: 980, y: 580, w: 860 },
+    { value: '83/83', label: 'tests pass, 7 files', scope: 'OFFLINE · 0 NETWORK CALLS', scopeTone: 'accent', src: 'npm test (vitest)', key: 'Tests 83 passed (83)', at: wordAt(S, 4, 4), x: 980, y: 580, w: 860 },
   ];
   return (
     <AbsoluteFill style={{ background: T.bg }}>

@@ -1,5 +1,7 @@
 # RecallRouter demo film: storyboard
 
+> **Describes the stale v2 render (10 Dec 2026).** Shots 1, 6, 11 and 12 show device-class priority, "pending sign-off" and 65/65 tests. The signed rules now key priority on the FDA recall class (missing class = `review_needed`; Z-2699-2026 is a Class II recall, so P2), and `npm test` is 83/83 in 7 files. Re-render before upload; see `video/BUILD_NOTES.md`.
+
 1920x1080, 30 fps, 5157 frames = **171.9 s** (cap 180 s). Shot boundaries come
 from `src/timeline.json`, built by `scripts/build_audio.py` from the ElevenLabs
 word timestamps; every reveal below fires on the frame its word is spoken.
@@ -48,5 +50,5 @@ sequence numbers, `DEMO-1`) are whatever the real page rendered.
 "Class I" in the app and in this film is the FDA **device** class (`openfda.device_class`),
 which `rules/match_rules.json` `priority_by_fda_class` maps to P1. It is not the recall
 classification: openFDA lists Z-0135-2026 and Z-2699-2026 as Class II recalls. The film
-says "device class" everywhere. Whether priority should key on device class or recall
-class is an open question for the clinical sign-off of `rules/match_rules.json`.
+says "device class" everywhere. Resolved 9 Dec 2026: the signed `rules/match_rules.json`
+keys priority on the recall class (`priority_by_recall_class`); the re-render must follow it.

@@ -23,6 +23,17 @@ const emptyTransport = (msg) => ({
 export function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now, requireAccountId = false }) {
   const blocked = (e) => ({ ok: false, blocked: true, gate: e.gate, message: e.message });
 
+  // On Forge the approver shown in the audit log and the ticket is the signed-in
+  // user's Jira display name, not the typed name (kept only as approver_typed_name).
+  async function approverIdentity(payload, context) {
+    const typed = payload?.approverName;
+    const accountId = context?.accountId ?? null;
+    if (!requireAccountId || !accountId || !transport?.getCurrentUser) return { approverName: typed, approverAccountId: accountId };
+    const me = await transport.getCurrentUser();
+    if (!me?.accountId || me.accountId !== accountId) return { approverName: typed, approverAccountId: null };
+    return { approverName: me.displayName || accountId, approverAccountId: accountId, approverTypedName: typed ?? null };
+  }
+
   return {
     async getDashboardState() {
       const drafts = await store.listDrafts();
@@ -57,10 +68,10 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
     async approveAndEscalateDraft({ payload, context }) {
       const draft = await store.getDraft(payload?.draftId);
       try {
+        const who = await approverIdentity(payload, context);
         return await escalateDraftToJira({
           draft,
-          approverName: payload?.approverName,
-          approverAccountId: context?.accountId ?? null,
+          ...who,
           requireAccountId,
           decision: payload?.decision ?? "approved",
           manualIdentityVerified: payload?.manualIdentityVerified === true,
@@ -78,7 +89,8 @@ export function createResolverHandlers({ store, transport, fetchRecalls, seedInv
     async rejectDraft({ payload, context }) {
       const draft = await store.getDraft(payload?.draftId);
       try {
-        return await rejectDraft({ draft, approverName: payload?.approverName, approverAccountId: context?.accountId ?? null, requireAccountId, reason: payload?.reason, store });
+        const who = await approverIdentity(payload, context);
+        return await rejectDraft({ draft, ...who, requireAccountId, reason: payload?.reason, store });
       } catch (e) {
         if (e instanceof SafetyGateError) return blocked(e);
         throw e;

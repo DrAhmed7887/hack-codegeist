@@ -515,9 +515,10 @@ var RecallRouterCore = (() => {
     content: items.map((i) => ({ type: "listItem", content: [para(text(i))] }))
   });
   var idList = (arr) => arr?.length ? arr.slice(0, 12).join(", ") + (arr.length > 12 ? ` (+${arr.length - 12} more)` : "") : "none";
+  var escalationLabel = (id) => `rr-draft-${String(id).replace(/[^A-Za-z0-9_-]/g, "-")}`;
   function buildJiraPayload(draft, { approverName, approverAccountId = null, projectKey, issueType = "Task", approvedAt }) {
     const priority = draft.priority ?? "review_needed";
-    const labels = ["recall-router", "fda-recall", priority, draft.key];
+    const labels = ["recall-router", "fda-recall", priority, draft.key, escalationLabel(draft.id)];
     const ex = draft.extracted ?? {};
     const description = {
       type: "doc",
@@ -573,6 +574,7 @@ var RecallRouterCore = (() => {
     draft,
     approverName,
     approverAccountId = null,
+    approverTypedName = null,
     requireAccountId = false,
     decision,
     manualIdentityVerified = false,
@@ -612,17 +614,25 @@ var RecallRouterCore = (() => {
       await block(store, draft, "already_processed", "BLOCKED: another approval of this draft is already in progress.", approverName);
     }
     const payload = buildJiraPayload(draft, { approverName: approverName.trim(), approverAccountId, projectKey: key, approvedAt });
+    const label = escalationLabel(draft.id);
+    const findExisting = async () => transport.findIssueByLabel ? transport.findIssueByLabel(label) : null;
     let issue;
     try {
-      issue = await transport.createIssue(payload);
+      issue = await findExisting() ?? await transport.createIssue(payload);
     } catch (e) {
-      await store.updateDraft(draft.id, { status: "draft_awaiting_approval", escalation_claim: null });
-      throw e;
+      const found = await findExisting().catch(() => null);
+      if (found) {
+        issue = found;
+      } else {
+        await store.updateDraft(draft.id, { status: "draft_awaiting_approval", escalation_claim: null });
+        throw e;
+      }
     }
     const updated = await store.updateDraft(draft.id, {
       status: "escalated_to_jira",
       approved_by: approverName.trim(),
       approved_by_account_id: approverAccountId,
+      approver_typed_name: approverTypedName,
       approved_at: approvedAt,
       manual_identity_verified: manualIdentityVerified === true,
       jira_issue_key: issue?.key ?? null
@@ -634,12 +644,13 @@ var RecallRouterCore = (() => {
       asset_id: draft.asset.asset_id,
       approver: approverName.trim(),
       approver_account_id: approverAccountId,
+      approver_typed_name: approverTypedName,
       manual_identity_verified: manualIdentityVerified === true,
       jira_issue_key: issue?.key ?? null
     });
     return { ok: true, issue, payload, draft: updated };
   }
-  async function rejectDraft({ draft, approverName, approverAccountId = null, requireAccountId = false, reason, store }) {
+  async function rejectDraft({ draft, approverName, approverAccountId = null, approverTypedName = null, requireAccountId = false, reason, store }) {
     if (!draft) await block(store, draft, "draft_not_found", "BLOCKED: draft not found.", approverName);
     if (typeof approverName !== "string" || approverName.trim() === "") {
       await block(store, draft, "approver_required", "BLOCKED: a named reviewer is required to reject a draft.", approverName);
@@ -654,6 +665,7 @@ var RecallRouterCore = (() => {
       status: "rejected",
       rejected_by: approverName.trim(),
       rejected_by_account_id: approverAccountId,
+      rejected_by_typed_name: approverTypedName,
       rejection_reason: reason?.trim?.() || "no reason given"
     });
     await store.appendAudit({
@@ -759,6 +771,14 @@ var RecallRouterCore = (() => {
   });
   function createResolverHandlers({ store, transport, fetchRecalls, seedInventory, projectKey, now, requireAccountId = false }) {
     const blocked = (e) => ({ ok: false, blocked: true, gate: e.gate, message: e.message });
+    async function approverIdentity(payload, context) {
+      const typed = payload?.approverName;
+      const accountId = context?.accountId ?? null;
+      if (!requireAccountId || !accountId || !transport?.getCurrentUser) return { approverName: typed, approverAccountId: accountId };
+      const me = await transport.getCurrentUser();
+      if (!me?.accountId || me.accountId !== accountId) return { approverName: typed, approverAccountId: null };
+      return { approverName: me.displayName || accountId, approverAccountId: accountId, approverTypedName: typed ?? null };
+    }
     return {
       async getDashboardState() {
         const drafts = await store.listDrafts();
@@ -789,10 +809,10 @@ var RecallRouterCore = (() => {
       async approveAndEscalateDraft({ payload, context }) {
         const draft = await store.getDraft(payload?.draftId);
         try {
+          const who = await approverIdentity(payload, context);
           return await escalateDraftToJira({
             draft,
-            approverName: payload?.approverName,
-            approverAccountId: context?.accountId ?? null,
+            ...who,
             requireAccountId,
             decision: payload?.decision ?? "approved",
             manualIdentityVerified: payload?.manualIdentityVerified === true,
@@ -809,7 +829,8 @@ var RecallRouterCore = (() => {
       async rejectDraft({ payload, context }) {
         const draft = await store.getDraft(payload?.draftId);
         try {
-          return await rejectDraft({ draft, approverName: payload?.approverName, approverAccountId: context?.accountId ?? null, requireAccountId, reason: payload?.reason, store });
+          const who = await approverIdentity(payload, context);
+          return await rejectDraft({ draft, ...who, requireAccountId, reason: payload?.reason, store });
         } catch (e) {
           if (e instanceof SafetyGateError) return blocked(e);
           throw e;

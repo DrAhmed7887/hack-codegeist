@@ -81,7 +81,7 @@ BEATS = [
             {"cap": "26 of 26 UDI-bearing recalls, on the dev set it was tuned on.", "tts": "Twenty-six of twenty-six U-D-I-bearing recalls, on the dev set it was tuned on."},
             {"cap": "35 of 35 non-circular matching cases.", "tts": "Thirty-five of thirty-five non-circular matching cases."},
             {"cap": "13 of 15 on an untuned blind holdout.", "tts": "Thirteen of fifteen on an untuned blind holdout."},
-            {"cap": "Zero false matches. 81 of 81 tests pass.", "tts": "Zero false matches. And eighty-one of eighty-one tests pass."},
+            {"cap": "Zero false matches. 83 of 83 tests pass.", "tts": "Zero false matches. And eighty-three of eighty-three tests pass."},
         ],
     },
     {

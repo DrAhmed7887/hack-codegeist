@@ -30,9 +30,12 @@ const bullets = (items) => ({
 });
 const idList = (arr) => (arr?.length ? arr.slice(0, 12).join(", ") + (arr.length > 12 ? ` (+${arr.length - 12} more)` : "") : "none");
 
+/** Deterministic Jira label for one draft: the idempotency key for escalation. */
+export const escalationLabel = (id) => `rr-draft-${String(id).replace(/[^A-Za-z0-9_-]/g, "-")}`;
+
 export function buildJiraPayload(draft, { approverName, approverAccountId = null, projectKey, issueType = "Task", approvedAt }) {
   const priority = draft.priority ?? "review_needed";
-  const labels = ["recall-router", "fda-recall", priority, draft.key];
+  const labels = ["recall-router", "fda-recall", priority, draft.key, escalationLabel(draft.id)];
   const ex = draft.extracted ?? {};
   const description = {
     type: "doc",
@@ -83,6 +86,23 @@ export function createForgeJiraTransport() {
       const body = await res.json();
       return body.values?.[0]?.key ?? null;
     },
+    /** Existing issue carrying this draft's idempotency label, or null. */
+    async findIssueByLabel(label) {
+      const { default: api, route } = await import("@forge/api");
+      const jql = `labels = "${label}"`;
+      const res = await api.asApp().requestJira(route`/rest/api/3/search/jql?jql=${jql}&fields=key&maxResults=1`);
+      if (!res.ok) throw new Error(`Jira idempotency search failed: HTTP ${res.status}`);
+      const body = await res.json();
+      return body.issues?.[0] ?? null;
+    },
+    /** The signed-in user, from Jira itself (trusted display name for the audit trail). */
+    async getCurrentUser() {
+      const { default: api, route } = await import("@forge/api");
+      const res = await api.asUser().requestJira(route`/rest/api/3/myself`);
+      if (!res.ok) throw new Error(`Jira user lookup failed: HTTP ${res.status}`);
+      const me = await res.json();
+      return { accountId: me.accountId, displayName: me.displayName };
+    },
     async createIssue(payload) {
       const { default: api, route } = await import("@forge/api");
       const res = await api.asApp().requestJira(route`/rest/api/3/issue`, {
@@ -123,6 +143,7 @@ export async function escalateDraftToJira({
   draft,
   approverName,
   approverAccountId = null,
+  approverTypedName = null,
   requireAccountId = false,
   decision,
   manualIdentityVerified = false,
@@ -152,10 +173,14 @@ export async function escalateDraftToJira({
   const key = projectKey ?? (await transport.getDefaultProjectKey?.());
   if (!key) throw new Error("No Jira project key configured or discoverable.");
 
-  // Claim the draft before calling Jira so a second approval of the same draft
-  // (double click, two reviewers) is refused instead of creating a duplicate
-  // work order. Best effort: the KVS adapter has no compare-and-set, so the
-  // claim is written, re-read and only the last writer proceeds.
+  // Two layers against duplicate work orders:
+  //  1. Claim the draft before calling Jira, so a second approval of the same
+  //     draft (double click, two reviewers) is refused. Best effort: the KVS
+  //     adapter has no compare-and-set, so the claim is written, re-read and
+  //     only the last writer proceeds.
+  //  2. Every issue carries the draft's deterministic label; before creating,
+  //     and after any create error, Jira is searched for it, so a retry after
+  //     a timeout-after-create reuses the issue instead of making a second.
   const claim = `${approvedAt}#${Math.random().toString(36).slice(2)}`;
   const current = await store.getDraft(draft.id);
   if (!current || current.status !== "draft_awaiting_approval") {
@@ -169,19 +194,28 @@ export async function escalateDraftToJira({
   }
 
   const payload = buildJiraPayload(draft, { approverName: approverName.trim(), approverAccountId, projectKey: key, approvedAt });
+  const label = escalationLabel(draft.id);
+  const findExisting = async () => (transport.findIssueByLabel ? transport.findIssueByLabel(label) : null);
   let issue;
   try {
-    issue = await transport.createIssue(payload);
+    issue = (await findExisting()) ?? (await transport.createIssue(payload));
   } catch (e) {
-    // Jira refused: release the claim so the draft can be approved again.
-    await store.updateDraft(draft.id, { status: "draft_awaiting_approval", escalation_claim: null });
-    throw e;
+    // The create may have succeeded before the error (e.g. a timeout): look again.
+    const found = await findExisting().catch(() => null);
+    if (found) {
+      issue = found;
+    } else {
+      // Jira has no issue for this draft: release the claim so it can be approved again.
+      await store.updateDraft(draft.id, { status: "draft_awaiting_approval", escalation_claim: null });
+      throw e;
+    }
   }
 
   const updated = await store.updateDraft(draft.id, {
     status: "escalated_to_jira",
     approved_by: approverName.trim(),
     approved_by_account_id: approverAccountId,
+    approver_typed_name: approverTypedName,
     approved_at: approvedAt,
     manual_identity_verified: manualIdentityVerified === true,
     jira_issue_key: issue?.key ?? null,
@@ -193,6 +227,7 @@ export async function escalateDraftToJira({
     asset_id: draft.asset.asset_id,
     approver: approverName.trim(),
     approver_account_id: approverAccountId,
+    approver_typed_name: approverTypedName,
     manual_identity_verified: manualIdentityVerified === true,
     jira_issue_key: issue?.key ?? null,
   });
@@ -200,7 +235,7 @@ export async function escalateDraftToJira({
 }
 
 /** Record a rejection. Does not touch Jira. */
-export async function rejectDraft({ draft, approverName, approverAccountId = null, requireAccountId = false, reason, store }) {
+export async function rejectDraft({ draft, approverName, approverAccountId = null, approverTypedName = null, requireAccountId = false, reason, store }) {
   if (!draft) await block(store, draft, "draft_not_found", "BLOCKED: draft not found.", approverName);
   if (typeof approverName !== "string" || approverName.trim() === "") {
     await block(store, draft, "approver_required", "BLOCKED: a named reviewer is required to reject a draft.", approverName);
@@ -215,6 +250,7 @@ export async function rejectDraft({ draft, approverName, approverAccountId = nul
     status: "rejected",
     rejected_by: approverName.trim(),
     rejected_by_account_id: approverAccountId,
+    rejected_by_typed_name: approverTypedName,
     rejection_reason: reason?.trim?.() || "no reason given",
   });
   await store.appendAudit({

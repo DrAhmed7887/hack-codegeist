@@ -12,7 +12,7 @@ RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI
 | **Independent non-circular matching** (35 hand-built cases incl. 10 hard negatives) | **35/35** passed (P=1.00, R=1.00, **0** false matches, **0** auto-routed `product_code_and_firm` hits) | Built independently of `scripts/make_inventory.mjs` | [`eval/independent_gold.json`](eval/independent_gold.json) |
 | **Offline safety gate** (200 real openFDA recalls × 500-asset synthetic fleet) | **216** drafts queued, **0** auto-created Jira tickets, **3/3** unsafe escalation probes blocked & logged | Repeat poll creates **0** duplicate drafts (216 skipped) | [`eval/results/eval_v1.json`](eval/results/eval_v1.json) |
 | **Untuned blind holdout** (15 LLM-synthesized, hand-audited records; never used to tune `src/extract.js`) | UDI-DI record level **10/11** (P=1.00, R=0.9091); blind matching **13/15** (hit P=1.00, R=0.8462, F1=0.9167, **0** false matches, **2/2** hard negatives clean, **0** auto-routed weak matches) | Real misses disclosed: `Device Identifier (DI):`, `Cat. No.`, `Order No.`, 7 lot substring FPs | [`eval/results/holdout_v1.json`](eval/results/holdout_v1.json) |
-| **Offline test suite** (zero network calls) | **81/81** Vitest tests passing (7 files) | Extractor, matcher, Forge handlers, holdout, manual-baseline timer, manifest/JSX integrity | `npm test` |
+| **Offline test suite** (zero network calls) | **83/83** Vitest tests passing (7 files) | Extractor, matcher, Forge handlers, holdout, manual-baseline timer, manifest/JSX integrity | `npm test` |
 
 ## Try It in 30 Seconds (Logged Out, Zero Setup)
 
@@ -26,7 +26,7 @@ RecallRouter is an **Atlassian Forge** app (Node 22, `scheduledTrigger`, Jira UI
 
 ```bash
 npm ci
-npm test        # 81/81 offline Vitest tests, 7 files (0 network calls)
+npm test        # 83/83 offline Vitest tests, 7 files (0 network calls)
 npm run validate:manifest  # offline Forge Node 22 schema check of manifest.yml (scripts/validate_manifest.mjs)
 npm run eval    # Regenerates eval/results/eval_v1.json (dev set + matching + safety, 0 network calls)
 node eval/run_holdout.mjs  # Regenerates eval/results/holdout_v1.json (untuned blind holdout)
@@ -67,7 +67,7 @@ Forge KVS Draft Queue (src/forge/storage.js) — status: draft_awaiting_approval
 - **Priority follows the FDA recall classification, not device class:** `rules/match_rules.json` (`status: "signed"`, Dr Ahmed Zayed as clinical lead, 2026-12-09) maps the recall class (21 CFR 7.3(m)) via `priority_by_recall_class`: Class I recall -> P1-same-day, Class II -> P2-7-days, Class III -> P3-30-days. The recall class is read from the openFDA `/device/enforcement.json` record and joined on `recall.product_res_number == enforcement.recall_number` (`src/classification.js`); `/device/recall.json` records carry no classification. `openfda.device_class` (the device risk class, where Class III is the highest-risk device) is shown for information only and never changes priority. If the recall class is missing or the lookup fails, the draft gets priority `review_needed` with a human warning, never a low tier. Cached classifications for the demo data: `data/recall_classifications.json` (`node scripts/fetch_classifications.mjs`).
 - **Dev-set disclosure on `sample30`:** Extraction patterns in `src/extract.js` were tuned on the 30 hand-labelled recalls in `eval/independent_gold.json` (1 known catalog miss remains: `Z-0127-2026` `REF E NRT-05055-I`); matching precision/recall is verified on 35 independent cases.
 - **Forge deployment awaiting HITL login:** `manifest.yml` carries a placeholder `app.id` until `forge login`, `forge register`, and `forge deploy` are executed on an Atlassian Cloud developer site.
-- **Approver identity, not yet role-based:** on Forge, approval and rejection require the signed-in user's Atlassian `accountId` from the request context (recorded on the draft, the audit log and the ticket), and a second concurrent approval of one draft is refused. Restricting approval to a Jira project role or group is not built yet.
+- **Approver identity, not yet role-based:** on Forge, approval and rejection require the signed-in user's Atlassian `accountId` from the request context; the approver recorded on the draft, the audit log and the ticket is that user's Jira display name (`/rest/api/3/myself`, scope `read:jira-user`), not the typed name. A second concurrent approval of one draft is refused, and each ticket carries a per-draft label that is checked before any create or retry. The claim is best effort (Forge KVS here has no compare-and-set), so two approvals landing in the same instant could still race. Restricting approval to a Jira project role or group is not built yet.
 - **Zero Forge LLM calls:** All matching and priority routing are deterministic JS; Rovo uses read-only `action` handlers so no paid Forge LLM quota is consumed.
 
 CI (`.github/workflows/ci.yml`, Node 22) runs all of the above plus a `rules/match_rules.json` signed-rules check and a gitleaks scan. Demo video plan: [`video/DEMO_SCRIPT_3M.md`](video/DEMO_SCRIPT_3M.md). Manual-lookup baseline (human-timed, not yet run): `node scripts/time_manual_baseline.mjs`.

@@ -6,6 +6,7 @@ import {
   buildJiraPayload,
   SafetyGateError,
   OPENFDA_DISCLAIMER,
+  escalationLabel,
 } from "../src/forge/jira.js";
 import { runScheduledPoll, createFixtureFetcher, buildOpenFdaUrl, createOpenFdaFetcher } from "../src/forge/trigger.js";
 import { explainRecallMatch, listPendingDrafts, checkAssetRecallStatus } from "../src/forge/rovo.js";
@@ -449,6 +450,59 @@ describe("Rovo agent actions (rovo.js) and UI Kit 2 resolver (resolver.js)", () 
     const done = await store.getDraft(id);
     expect(done.status).toBe("escalated_to_jira");
     expect(["acct-1", "acct-2"]).toContain(done.approved_by_account_id);
+  });
+
+  it("records the signed-in user's Jira display name as approver, not the typed name", async () => {
+    const store = createStore(createMemoryAdapter(), { now: FIXED_NOW });
+    const createIssue = vi.fn().mockResolvedValue({ key: "BIO-102" });
+    const handlers = createResolverHandlers({
+      store,
+      transport: { getDefaultProjectKey: async () => "BIO", createIssue, getCurrentUser: async () => ({ accountId: "acct-9", displayName: "Real Engineer" }) },
+      fetchRecalls: createFixtureFetcher(sampleRecalls()),
+      seedInventory: async () => sampleInventory(),
+      projectKey: "BIO",
+      now: FIXED_NOW,
+      requireAccountId: true,
+    });
+    await handlers.runPollNow();
+    const payload = { draftId: draftId("Z-1001-2026", "AST-00001"), approverName: "Someone Else, CBET", decision: "approved" };
+    const r = await handlers.approveAndEscalateDraft({ payload, context: { accountId: "acct-9" } });
+    expect(r.ok).toBe(true);
+    expect(r.draft.approved_by).toBe("Real Engineer");
+    expect(r.draft.approver_typed_name).toBe("Someone Else, CBET");
+    expect(JSON.stringify(r.payload)).toContain("Approved by Real Engineer (Atlassian account acct-9)");
+    expect(JSON.stringify(r.payload)).not.toContain("Approved by Someone Else");
+
+    const mismatch = await handlers.rejectDraft({ payload: { draftId: draftId("Z-1002-2026", "AST-00002"), approverName: "X", reason: "r" }, context: { accountId: "acct-other" } });
+    expect(mismatch.blocked).toBe(true);
+    expect(mismatch.gate).toBe("approver_identity_required");
+  });
+
+  it("reuses the labelled Jira issue after a timeout-after-create instead of creating a second one", async () => {
+    const store = createStore(createMemoryAdapter(), { now: FIXED_NOW });
+    const jira = [];
+    const createIssue = vi.fn(async (p) => {
+      jira.push({ key: "BIO-200", labels: p.fields.labels });
+      throw new Error("socket timeout"); // Jira created it, the response was lost
+    });
+    const findIssueByLabel = vi.fn(async (label) => jira.find((i) => i.labels.includes(label)) ?? null);
+    const handlers = createResolverHandlers({
+      store,
+      transport: { getDefaultProjectKey: async () => "BIO", createIssue, findIssueByLabel },
+      fetchRecalls: createFixtureFetcher(sampleRecalls()),
+      seedInventory: async () => sampleInventory(),
+      projectKey: "BIO",
+      now: FIXED_NOW,
+    });
+    await handlers.runPollNow();
+    const id = draftId("Z-1001-2026", "AST-00001");
+    const r = await handlers.approveAndEscalateDraft({ payload: { draftId: id, approverName: "Samira Patel, CBET", decision: "approved" } });
+    expect(r.ok).toBe(true);
+    expect(r.issue.key).toBe("BIO-200");
+    expect(createIssue).toHaveBeenCalledTimes(1);
+    expect(jira).toHaveLength(1);
+    expect(jira[0].labels).toContain(escalationLabel(id));
+    expect((await store.getDraft(id)).jira_issue_key).toBe("BIO-200");
   });
 
   it("releases the claim when Jira refuses, so the draft can be approved again", async () => {

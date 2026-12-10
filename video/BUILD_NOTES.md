@@ -1,6 +1,6 @@
 # RecallRouter demo film: build notes (v2, Remotion)
 
-> **STALE RENDER (10 Dec 2026): do not upload `video/RecallRouter_Demo.mp4` as is.** It was rendered before the signed recall-class rules (3acec3b). Its Rovo beat says drafts are sorted by FDA *device* class ("Device class I is P1"), its limits beat says the rules await sign-off, and its proof board shows 65/65 tests. The sources (`scripts/beats.py`, `SceneLimit.tsx`, `SceneProof.tsx`, `DEMO_SCRIPT_3M.md`) now say recall class, signed rules and 81/81, but the narration (ElevenLabs), `src/timeline.json`, the captures and the MP4 still need a re-render per "How it was built" below. The sha256 and verification table describe the stale render.
+> **STALE RENDER (10 Dec 2026): do not upload `video/RecallRouter_Demo.mp4` as is.** It was rendered before the signed recall-class rules (3acec3b). Its Rovo beat says drafts are sorted by FDA *device* class ("Device class I is P1"), its limits beat says the rules await sign-off, and its proof board shows 65/65 tests. The sources (`scripts/beats.py`, `SceneLimit.tsx`, `SceneProof.tsx`, `DEMO_SCRIPT_3M.md`) now say recall class, signed rules and 83/83, but the narration (ElevenLabs), `src/timeline.json`, the captures and the MP4 still need a re-render per "How it was built" below. The sha256 and verification table describe the stale render.
 
 - **Output:** `video/RecallRouter_Demo.mp4` (untracked, gitignored). Drive copy: hackathon Drive folder `2026-12-codegeist/video/RecallRouter_Demo.mp4` (identical sha256).
 - **SHA-256:** `13fc080f2b8f8f6d355933e984ae81f2046722e31d3bcbbd18086b732fe41eb7`
@@ -11,6 +11,8 @@
 - **Old films:** archived, not deleted, in `video/archive/` and Drive `video/archive/`: `RecallRouter_Demo_v1_static.mp4` (static capture) and `RecallRouter_Demo_v2_recall_class_label.mp4` (v2, 169.2 s, sha256 `2147c45e...7723`; its cold open called Z-0135-2026 a "Class I device recall", but openFDA classifies that recall as Class II)
 
 ## Verification (raw output in `video/remotion/qa/verification.txt`)
+
+_Describes the stale render (see the note at the top), not the current sources._
 
 | Check | Result |
 |---|---|
@@ -32,6 +34,8 @@
 
 ## Scene table
 
+_Describes the stale render (see the note at the top), not the current sources._
+
 | Time | Scene | What is on screen |
 |---|---|---|
 | 0:00.0-0:12.8 | Cold open | Real `code_info` of recall Z-0135-2026, labelled "device class I" (HIBC string); VO "A recall of a Class I device arrives."; "Identifiers buried in free text."; 5,096 openFDA device recalls, Jan 2025 to Nov 2026 |
@@ -49,6 +53,8 @@
 | 2:39.5-2:51.9 | End card | RecallRouter; 35/35 (INDEPENDENT GOLD) · 13/15 untuned blind holdout (BLIND HOLDOUT) · 0 false matches (INDEPENDENT + BLIND); github.com/DrAhmed7887/hack-codegeist; web/demo.html opens offline, no keys (held 2.6 s after the last word) |
 
 ## Every on-screen number and its source
+
+_Describes the stale render (see the note at the top), not the current sources._
 
 | Number | File | Key |
 |---|---|---|
@@ -77,7 +83,7 @@ Full list with STORYBOARD cues: `video/remotion/STORYBOARD.md`.
 ## Still pending (human)
 
 - Live Forge deploy (`forge login`, `forge register`, `forge deploy`, `forge install`).
-- Clinical sign-off of `rules/match_rules.json`, including whether `priority_by_fda_class` should key on the FDA **device** class (`openfda.device_class`, what the app uses today, where device class I is the lowest-risk class yet gets P1) or on the **recall** classification (Class I = most serious). Agents do not edit the rules file.
+- Re-render the film (re-capture, ElevenLabs narration, `timeline.json`, render, master) so it matches the signed recall-class rules (priority by FDA recall class; Z-0135-2026 and Z-2699-2026 are Class II recalls, so Z-2699-2026 is P2, not P1) and 83/83 tests; see the STALE RENDER note at the top.
 - **Flip the repo public before the YouTube/Devpost upload**: the end card shows `github.com/DrAhmed7887/hack-codegeist`, which returns 404 while the repo is private.
 - Review and YouTube upload of this film.
 
