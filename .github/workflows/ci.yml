@@ -1,14 +1,30 @@
 name: ci
-on: [push, pull_request]
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  test-and-eval:
+    name: Tests, Eval & Demo Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm ci
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - name: Unit + integrity tests
         run: npm test
       - name: Forge manifest schema validation (offline)
@@ -23,4 +39,13 @@ jobs:
         run: |
           node -e 'const r=JSON.parse(require("fs").readFileSync("rules/match_rules.json","utf8"));if(r.status!=="signed"||!r.signed_by||!r.priority_by_recall_class||r.priority_by_fda_class){console.error("rules/match_rules.json is not the signed recall-class rule set");process.exit(1)}'
           git diff --exit-code -- rules/match_rules.json
+
+  gitleaks:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo -v --redact
